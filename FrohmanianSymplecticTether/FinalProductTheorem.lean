@@ -407,11 +407,63 @@ public theorem constantin_fefferman_near_far_cutoff_bridge
               show (ν / 2) * G ^ 2 * M ^ 2 = (ν / 2) * M ^ 2 * G ^ 2 by ring]
   linarith
 
+/-- Saturation of the quadratic form and polarization of `B` and of `TetherKernel` force
+`B = TetherKernel`. Symmetry and C1–C3 are not used. -/
+public theorem uniqueness_of_saturation_and_polarization
+    (B : CoadjointOrbit → Functional → Functional → ℝ)
+    (h_sat : SaturatesTetherQuadratic kappa B)
+    (h_polarB : Polarizes B) (h_polarT : Polarizes (TetherKernel kappa)) :
+    ∀ (ω : CoadjointOrbit) (F G : Functional), B ω F G = TetherKernel kappa ω F G := by
+  intro ω F G
+  have hB := h_polarB ω F G
+  have hT := h_polarT ω F G
+  have hFF := h_sat F ω
+  have hGG := h_sat G ω
+  have hFG := h_sat (fun ω' => F ω' + G ω') ω
+  linarith
+
+/-- `TetherKernel` is symmetric in its two functional slots. -/
+public theorem tetherKernel_symm (ω : CoadjointOrbit) (F G : Functional) :
+    TetherKernel kappa ω F G = TetherKernel kappa ω G F := by
+  unfold TetherKernel
+  congr 1
+  congr 1
+  funext x
+  rw [real_inner_comm]
+
+/-- **The hypothesis class of the first conjunct of (P1).** A correction `B` with symmetry,
+C1, C2, C3, saturation, polarization of `B` and polarization of `TetherKernel` exists if and
+only if `TetherKernel` itself satisfies C2 and polarizes. (Any such `B` equals `TetherKernel`;
+`TetherKernel` is symmetric, satisfies C1 because `CoadjointAction g ω = ω`, and satisfies C3
+and saturation with equality.) -/
+public theorem p1_hypothesis_class_nonempty_iff :
+    (∃ B : CoadjointOrbit → Functional → Functional → ℝ,
+      (∀ ω F G, B ω F G = B ω G F) ∧ InvariantUnderCoadjointAction B ∧
+      DegenerateWRTKineticEnergy B ∧ ProducesControllableNegativeFeedback kappa B ∧
+      SaturatesTetherQuadratic kappa B ∧ Polarizes B ∧ Polarizes (TetherKernel kappa)) ↔
+    DegenerateWRTKineticEnergy (TetherKernel kappa) ∧ Polarizes (TetherKernel kappa) := by
+  constructor
+  · rintro ⟨B, _hs, _h1, h2, _h3, hsat, hpB, hpT⟩
+    have hBT : B = TetherKernel kappa := by
+      funext ω F G
+      exact uniqueness_of_saturation_and_polarization B hsat hpB hpT ω F G
+    rw [hBT] at h2
+    exact ⟨h2, hpT⟩
+  · rintro ⟨h2, hpT⟩
+    refine ⟨TetherKernel kappa, tetherKernel_symm, ?_, h2, ?_, ?_, hpT, hpT⟩
+    · intro g F G ω
+      rfl
+    · intro F ω
+      exact le_of_eq (tetherKernel_quadratic_form F ω)
+    · intro F ω
+      rfl
+
 /-! ## Section 3. The Four Components $P_1, P_2, P_3, P_4$ and the Master Product Theorem -/
 
 /-- **Scaffolding (ψ-slot).** C2 fails for this form (`shear_C2_fails`); the model is `TetherKernelVel` (VelocityTether.lean). **Component $P_1$ (Canonical 5-Step Uniqueness & Quadratic Degree on $\mathrm{SDiff}(\mathbb{T}^3)^*$):**
-Every bilinear correction $B$ satisfying C1–C3, quadratic saturation, and polarization (under
-metriplectic symmetry), or having the canonical kernel density $\alpha_{\mathrm{can}}(\omega,x) = -\kappa\|\omega(x)\|^2$,
+Every bilinear correction $B$ satisfying symmetry, C1–C3, quadratic saturation, and polarization of $B$
+and of `TetherKernel` equals `TetherKernel`; saturation and the two polarization identities alone already
+force this (the second conjunct), so symmetry and C1–C3 are not used. Every $B$ having the canonical kernel density $\alpha_{\mathrm{can}}(\omega,x) = -\kappa\|\omega(x)\|^2$,
 equals `TetherKernel`, and `TetherKernel` has exact quadratic homogeneity $c^2$ under $\omega \mapsto c\omega$ with no
 degree $\ge 3$ remainder. -/
 @[expose] public def P1_CanonicalFiveStepUniqueness (kappa : ℝ) : Prop :=
@@ -425,10 +477,6 @@ degree $\ge 3$ remainder. -/
     Polarizes (TetherKernel kappa) →
     ∀ (ω : CoadjointOrbit) (F G : Functional), B ω F G = TetherKernel kappa ω F G) ∧
   (∀ (B : CoadjointOrbit → Functional → Functional → ℝ),
-    (∀ ω F G, B ω F G = B ω G F) →
-    InvariantUnderCoadjointAction B →
-    DegenerateWRTKineticEnergy B →
-    ProducesControllableNegativeFeedback kappa B →
     SaturatesTetherQuadratic kappa B →
     Polarizes B →
     Polarizes (TetherKernel kappa) →
@@ -534,7 +582,7 @@ public theorem frohmanian_metriplectic_system_canonical_uniqueness_and_global_re
   refine ⟨?_, ?_, ?_, ?_⟩
   · -- P1: 5-step canonical uniqueness and quadratic degree
     exact ⟨uniqueness_of_minimal_tether hκ,
-      uniqueness_of_minimal_symmetric_tether,
+      uniqueness_of_saturation_and_polarization,
       FrohmanianTether.uniqueness_of_kernel_density,
       step2_degree_of_ne_zero⟩
   · -- P2: Metriplectic split, KKS skew-symmetry & Jacobi, Casimir/Beltrami conservation, strict transverse damping
@@ -572,6 +620,9 @@ end -- noncomputable section
 #print axioms nonzero_smooth_ns_solution_exists
 #print axioms near_field_stretching_absorbed_by_viscous_direction_damping
 #print axioms constantin_fefferman_near_far_cutoff_bridge
+#print axioms uniqueness_of_saturation_and_polarization
+#print axioms tetherKernel_symm
+#print axioms p1_hypothesis_class_nonempty_iff
 #print axioms frohmanian_metriplectic_system_canonical_uniqueness_and_global_regularity_product_theorem
 
 end FrohmanianSymplecticTether.FinalProductTheorem
