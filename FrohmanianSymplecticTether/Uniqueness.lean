@@ -147,7 +147,7 @@ lemma step4_coefficient
 /-- The correction is given by a scalar kernel density against the projected
 pairing. This is the defining property of the Frohmanian density
 `-κ |ω|² ⟨Π_u δF, Π_u δG⟩`. -/
-public def HasTetherKernelDensity
+@[expose] public def HasTetherKernelDensity
     (B : CoadjointOrbit → Functional → Functional → ℝ)
     (α : CoadjointOrbit → T3 → ℝ) : Prop :=
   ∀ (ω : CoadjointOrbit) (F G : Functional),
@@ -160,7 +160,7 @@ public def HasTetherKernelDensity
         ∂volume
 
 /-- Canonical density of `TetherKernel`: `-κ |ω(x)|²`. -/
-public noncomputable def canonicalTetherDensity (kappa : ℝ) (ω : CoadjointOrbit) (x : T3) : ℝ :=
+@[expose] public noncomputable def canonicalTetherDensity (kappa : ℝ) (ω : CoadjointOrbit) (x : T3) : ℝ :=
   -kappa * ‖ω.val x‖ ^ 2
 
 /-- If `B` is defined by a density `α` and `α = -κ |ω|²` pointwise, then

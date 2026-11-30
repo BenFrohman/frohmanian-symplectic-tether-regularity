@@ -1,0 +1,24 @@
+{
+  "_comment": "Lint configuration for scripts/truth_gate_classify.py (see TRUTH_GATE.md, 'Lock-form lint'). It does not change any locked claim: the lock region hash in TRUTH_GATE.lock still pins paper_claim. paper_vocabulary lists the basic repository notions the paper side uses, each with its meaning.",
+  "locks": {
+    "main lock": {
+      "paper_vocabulary": {
+        "T3": "the model 3-space ℝ³ (EuclideanSpace ℝ (Fin 3)); a type, not a hypothesis; listed for the Master Product Theorem lock (P1-P4), requested by the author 2026-11-30",
+        "VelocityField": "a field ℝ³ → ℝ³ (type abbreviation); listed for the Master Product Theorem lock (P1-P4), requested by the author 2026-11-30",
+        "VorticityField": "a field ℝ³ → ℝ³ (type abbreviation); listed for the Master Product Theorem lock (P1-P4), requested by the author 2026-11-30",
+        "volume": "Lebesgue (Haar) measure on ℝ³, MeasureTheory.volume; listed for the Master Product Theorem lock (P1-P4), requested by the author 2026-11-30",
+        "div": "the divergence ∇·u = Σᵢ ∂ᵢuᵢ, written out with fderiv; listed for the Master Product Theorem lock (P1-P4), requested by the author 2026-11-30",
+        "CoadjointOrbit": "an orbit point: a field ω : ℝ³ → ℝ³ with div ω = 0 everywhere (structure, not a Prop); listed for the Master Product Theorem lock (P1-P4), requested by the author 2026-11-30",
+        "Functional": "a map from orbit points to ℝ (type abbreviation); listed for the Master Product Theorem lock (P1-P4), requested by the author 2026-11-30",
+        "FunctionalDerivative": "δF(ω): the Gâteaux representative chosen by Classical.choose when one exists, else 0; the paper names it as Lean's FunctionalDerivative; listed for the Master Product Theorem lock (P1-P4), requested by the author 2026-11-30",
+        "velocity_from_vorticity": "u_ω = Biot–Savart integral of ω; listed for the Master Product Theorem lock (P1-P4), requested by the author 2026-11-30",
+        "Pi_u": "the L² projector Π_u v = v − (∫⟨v,u⟩/∫‖u‖²) u, as displayed in the paper; listed for the Master Product Theorem lock (P1-P4), requested by the author 2026-11-30",
+        "pairing": "the Euclidean inner product ⟨u, v⟩ on ℝ³; listed for the Master Product Theorem lock (P1-P4), requested by the author 2026-11-30",
+        "cross": "the vector cross product on ℝ³ (Mathlib crossProduct); listed for the Master Product Theorem lock (P1-P4), requested by the author 2026-11-30",
+        "KineticEnergyHamiltonian": "H(ω) = ½∫‖u_ω‖²; listed for the Master Product Theorem lock (P1-P4), requested by the author 2026-11-30",
+        "ClassicalBracket": "the Lie–Poisson bracket {F,G}(ω) = ∫⟨ω, δF × δG⟩ integrand of the repository; listed for the Master Product Theorem lock (P1-P4), requested by the author 2026-11-30",
+        "CoadjointAction": "g·ω; in Lean this is defined to be ω (a stand-in, stated as such in the paper: '(defined to be ω)'), so (C1) carries no content; listed for the Master Product Theorem lock (P1-P4), requested by the author 2026-11-30"
+      }
+    }
+  }
+}

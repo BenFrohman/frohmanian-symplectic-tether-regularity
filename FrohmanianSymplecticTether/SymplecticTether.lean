@@ -357,7 +357,7 @@ The analytic pipeline's ε-Young that produces I₆ coefficient `κ/4` uses
         (Pi_u (velocity_from_vorticity ω) (FunctionalDerivative G ω) x)
     ∂volume
 
-public noncomputable def TetheredBracket (kappa : ℝ) (F G : Functional) (ω : CoadjointOrbit) : ℝ :=
+@[expose] public noncomputable def TetheredBracket (kappa : ℝ) (F G : Functional) (ω : CoadjointOrbit) : ℝ :=
   -- The Frohmanian Symplectic Tether bracket: the classical Arnold Lie–Poisson bracket
   -- plus the minimal quadratic correction (the tether kernel) that satisfies (C1)–(C3).
   -- This is the unique such extension (Theorem 1 / 5-step canonicity).

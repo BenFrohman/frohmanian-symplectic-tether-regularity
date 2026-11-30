@@ -2,12 +2,11 @@
   "semantics_file": "FrohmanianSymplecticTether/Semantics.lean",
   "semantics_module": "FrohmanianSymplecticTether.Semantics",
   "paper_path": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex",
-  "paper_sha256": "8f8df2e9e58ff7cce36eaf1876e44c2fb0fa8a3634d35a2847eece6400a6732f",
+  "paper_sha256": "bd1970a80e7342878fc193da00a7d5699611b87d63ac51799a5f542473e7e034",
   "main_theorems": [
-    "TruthGate.polarization_from_diagonal_agreement",
-    "AnalyticPipeline.comparison_ode_stability"
+    "FrohmanianSymplecticTether.FinalProductTheorem.frohmanian_metriplectic_system_canonical_uniqueness_and_global_regularity_product_theorem"
   ],
-  "lock_region_sha256": "60d790381d1a07dd0a57444daf8a03f0aff69fa3b2b068bdc3d0ac0114f789ac",
+  "lock_region_sha256": "0afec892f22c1bad72931f57a27dd5da8cb769569da9e6b98f66ae0e28957aa9",
   "draft_dirs": [
     "FrohmanianSymplecticTether/Draft"
   ],
@@ -16,6 +15,6 @@
     "FrohmanianSymplecticTether.lean"
   ],
   "certifying": false,
-  "reopened_reason": "Partial lock (not whole-paper). The paper's P1 statement has been corrected to the identity Lean actually proves: diagonal agreement plus polarization implies equality off the diagonal (TruthGate.polarization_from_diagonal_agreement / uniqueness_of_tether_by_polarization). C1–C3 are unused; that class may be empty (shear_C2_fails). The lock covers this polarization identity and P4 (comparison_ode_stability). Still outside any lock: (P2), (P3), uniqueness_of_kernel_density, step2_degree_of_ne_zero, and the remaining statements of the paper. certifying stays false until all are locked.",
+  "reopened_reason": "Partial lock (not whole-paper). The Master Product Theorem (P1)-(P4) is locked in full through the product theorem. Still outside any lock: the Casimir non-degeneracy theorem, the polarization theorem (uniqueness_of_tether_by_polarization), the Young absorption theorem, Proposition p1_hypothesis_class_nonempty_iff, and the remaining statements of the paper. CoadjointAction is a stand-in (the identity), so (C1) carries no content. certifying stays false.",
   "reopened_on": "2026-11-16"
 }
