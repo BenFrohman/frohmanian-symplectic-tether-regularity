@@ -30,7 +30,8 @@
   breaklines=true,
   columns=fullflexible,
   frame=single,
-  rulecolor=\color{black!25}
+  rulecolor=\color{black!25},
+  literate={κ}{{$\kappa$}}1 {ℝ}{{$\mathbb{R}$}}1 {→}{{$\to$}}1 {∀}{{$\forall$}}1 {∧}{{$\wedge$}}1 {≤}{{$\le$}}1 {≥}{{$\ge$}}1
 }
 
 \newtheorem{theorem}{Theorem}[section]
@@ -48,7 +49,7 @@
 ORCID: \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}\\
 \texttt{frohmanbenjamin@gmail.com}}
 
-\date{October 27, 2026; revised November 11, 2026 (v1.3.0; paper erratum: $P_5$ withdrawn)}
+\date{October 27, 2026; revised November 11, 2026 (v1.3.0; paper erratum: $P_5$ withdrawn); revised December 1, 2026}
 
 \begin{document}\sloppy
 \maketitle
@@ -56,11 +57,11 @@ ORCID: \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}\\
 \begin{abstract}
 \textbf{Conditional result. Not a Clay Millennium claim.} Nothing here proves global regularity for the 3D Navier--Stokes equations.
 
-We formalize in Lean~4 (\texttt{leanprover/lean4:v4.30.0-rc1}, Mathlib commit \texttt{0c154d6}; 531 \texttt{theorem}/\texttt{lemma} declarations in the 20 modules of the \texttt{FrohmanianSymplecticTether} library, comment-aware source count; no \texttt{sorry}; only the axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) the \emph{Frohmanian Symplectic Tether}, a Casimir-coupled metriplectic extension of Arnold's Lie--Poisson bracket on the dual Lie algebra of volume-preserving diffeomorphisms:
+We formalize in Lean~4 (\texttt{leanprover/lean4:v4.30.0-rc1}, Mathlib commit \texttt{0c154d6}; 547 \texttt{theorem}/\texttt{lemma} declarations in the 23 modules of the \texttt{FrohmanianSymplecticTether} library, comment-aware source count; no \texttt{sorry}; only the axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) the \emph{Frohmanian Symplectic Tether}, a Casimir-coupled metriplectic extension of Arnold's Lie--Poisson bracket on the dual Lie algebra of volume-preserving diffeomorphisms:
 \[
   \{F, G\}_{\mathrm{FT}}(\omega) = \{F, G\}_{\mathrm{LP}}(\omega) - \kappa\,\mathcal{K}_{\mathrm{FT}}(\delta F, \delta G; \omega), \qquad \kappa > 0,
 \]
-where $\mathcal{K}_{\mathrm{FT}}(v, w; \omega) = \int \|\omega(x)\|^2 \langle P_{\delta C}^\perp v(x), P_{\delta C}^\perp w(x) \rangle\,dx$ and $P_{\delta C}^\perp$ is the pointwise orthogonal projection onto the hyperplane orthogonal to the helicity Casimir gradient $\delta C(\omega) = \omega$. In the Lean development $\kappa$ is a positive parameter; the value $\kappa=27C_{\mathrm{CZ}}^4/(4\nu^3)$ used as motivation below is not formalized.
+where $\mathcal{K}_{\mathrm{FT}}(v, w; \omega) = \int \|\omega(x)\|^2 \langle P_{\delta C}^\perp v(x), P_{\delta C}^\perp w(x) \rangle\,dx$ and $P_{\delta C}^\perp$ is the pointwise orthogonal projection onto the hyperplane orthogonal to the helicity Casimir gradient $\delta C(\omega) = \omega$. In the Lean development $\kappa$ is a positive parameter; the value $\kappa=27C_{\mathrm{CZ}}^4/(4\nu^3)$ used as motivation below is not formalized. The kernel $\mathcal{K}_{\mathrm{FT}}$ with $P_{\delta C}^\perp$ is formalized in \texttt{CasimirCoupling.lean} (Section~\ref{sec:casimir}). The Master Product Theorem uses a different kernel, $\mathcal{T}_\kappa$ (\texttt{TetherKernel}), built with the $L^2$ projector $\Pi_{u_\omega}$ off the velocity $u_\omega$; the two kernels are not identified in Lean.
 
 The structural results are packaged into the 4-conjunct product theorem (its only hypothesis is $0<\kappa$) \texttt{frohmanian\_metriplectic\_system\_canonical\_uniqueness\_and\_global\_regularity\_product\_theorem} ($P_1 \wedge P_2 \wedge P_3 \wedge P_4$, Section~\ref{sec:product}). $P_4$ is a comparison fact for real functions of one variable, not a statement about Navier--Stokes solutions. The Navier--Stokes theorem \texttt{global\_regularity\_for\_NS} is \emph{conditional}: it assumes the open time-uniform vorticity bound \texttt{FrohmanianTetherBound} together with the local-theory hypotheses \texttt{KatoLocalWitness} (local existence), \texttt{PhysicalBKMContinuationCriterionFor} (Beale--Kato--Majda continuation) and \texttt{KatoUniquenessOnExistenceTimes} (uniqueness); these are discharged only at $u_0\equiv0$.
 
@@ -80,7 +81,7 @@ Earlier versions of this paper stated a fifth component $P_5$, to the effect tha
 What the Lean development actually proved under the name $P_5$ is only the following two facts, both in \texttt{GlobalRegularity.lean}:
 \begin{itemize}
   \item \texttt{stepField\_not\_physical}: one discontinuous step field (equal to $0$ for $t\le 1$ and to the constant basis vector $e_0$ for $t>1$) is not an \texttt{IsPhysicalNSSolution}.
-  \item \texttt{global\_regularity\_for\_NS\_nonvacuous\_at\_zero}: zero initial data admits a unique zero flow. The local-theory hypotheses of \texttt{global\_regularity\_for\_NS} are discharged only in that case.
+  \item \texttt{global\_regularity\_for\_NS\_nonvacuous\_at\_zero}: for every $\nu>0$, zero initial data admits a flow that is smooth for $t\ge0$ and unique among smooth Navier--Stokes flows with zero initial data. The local-theory hypotheses of \texttt{global\_regularity\_for\_NS} are discharged only in that case.
 \end{itemize}
 Neither fact is a regularity theorem for general data, and no theorem in this development asserts that every physical flow extends smoothly to all time.
 
@@ -109,9 +110,12 @@ for \texttt{TetherKernel}~$\kappa$. For a map $B$ sending an orbit point and two
 \textbf{(P$_4$, \texttt{P4\_UnconditionalLyapunovCeiling})} For $C,\kappa''>0$, every $y:\mathbb{R}\to\mathbb{R}$ differentiable at every $s\ge0$ with $y'(s)\le Cy(s)^2-\kappa''y(s)^3$ for $s\ge0$ satisfies $y(t)\le\max(y(0),C/\kappa'')$ for all $t\ge0$. This is a scalar comparison fact; that the vorticity of a Navier--Stokes flow obeys this inequality is not proved.
 \end{theorem}
 
-\begin{proposition}[\texttt{p1\_hypothesis\_class\_nonempty\_iff}]
-There is a map $B$ satisfying all hypotheses of (P$_1$)(a) if and only if $\mathcal{T}_\kappa$ satisfies (C2) and (Pol).
+\begin{proposition}[\texttt{p1\_hypothesis\_class\_nonempty\_iff}]\label{prop:p1-class}
+For every $\kappa\in\mathbb{R}$, there is a map $B$ satisfying all hypotheses of (P$_1$)(a) if and only if $\mathcal{T}_\kappa$ satisfies (C2) and (Pol).
 \end{proposition}
+\begin{remark}[Open item: the coadjoint action in (C1)]\label{rem:c1-open}
+This item is open. In the Lean development \texttt{CoadjointAction}~$g$~$\omega$ is defined to be $\omega$ for every $g$. It is a stand-in, not the coadjoint action of $\mathrm{SDiff}$. With this definition (C1) reads $B(\omega,F,G)=B(\omega,F,G)$ and holds for every $B$, so (C1) carries no content in (P$_1$)(a) (hence none in Proposition~\ref{prop:p1-class}). Which invariance (C1) is meant to state, for example invariance under the rigid motions of $\mathbb{R}^3$ or under every volume-preserving map, remains open: the author has not fixed it. For a genuine coadjoint action, whether the hypothesis class of (P$_1$)(a) is empty or nonempty is not decided in Lean and is not claimed here. The Lean development also contains no theorem that $\mathcal{T}_\kappa$ satisfies (C2) and (Pol), and none that it fails them, so nonemptiness for the stand-in action is not decided either (Proposition~\ref{prop:p1-class} is an equivalence, not an existence statement).
+\end{remark}
 (P$_1$)(b) shows that (Sym), (C1), (C2) and (C3) are not used in (P$_1$)(a).
 
 Global regularity for general data, \texttt{global\_regularity\_for\_NS}, is conditional on \texttt{FrohmanianTetherBound} (open), \texttt{KatoLocalWitness}, \texttt{PhysicalBKMContinuationCriterionFor} and \texttt{KatoUniquenessOnExistenceTimes}.
@@ -149,18 +153,18 @@ public theorem frohmanian_metriplectic_system_canonical_uniqueness_and_global_re
 
 \begin{table}[htbp]
 \centering
-\caption{Summary of proved results in \texttt{FrohmanianSymplecticTether} (531 source \texttt{theorem}/\texttt{lemma} declarations, 0 \texttt{sorry}). ``Unconditional'' means no hypotheses beyond those in the displayed statement.}
+\caption{Summary of proved results in \texttt{FrohmanianSymplecticTether} (547 source \texttt{theorem}/\texttt{lemma} declarations, 0 \texttt{sorry}). ``Unconditional'' means no hypotheses beyond those in the displayed statement.}
 \label{tab:repo2-status}
 \small
 \begin{tabular}{p{0.36\textwidth}p{0.20\textwidth}p{0.36\textwidth}}
 \toprule
 \textbf{Declaration / Mathematical Item} & \textbf{Status} & \textbf{Mathematical Meaning \& Scope} \\
 \midrule
-\texttt{frohmanian\_metriplectic\_system\_canonical\_uniqueness\_and\_global\_regularity\_product\_theorem} (\texttt{FinalProductTheorem.lean}) & \textbf{PROVED} (Unconditional, 26 theorems) & Master 4-conjunct product theorem ($P_1 \wedge P_2 \wedge P_3 \wedge P_4$), KKS skew-symmetry, cyclic Jacobi identity, and metriplectic diagonal split. \\
+\texttt{frohmanian\_metriplectic\_system\_canonical\_uniqueness\_and\_global\_regularity\_product\_theorem} (\texttt{FinalProductTheorem.lean}) & \textbf{PROVED} (Unconditional, 29 theorems) & Master 4-conjunct product theorem ($P_1 \wedge P_2 \wedge P_3 \wedge P_4$), KKS skew-symmetry, cyclic Jacobi identity, and metriplectic diagonal split. \\
 \addlinespace
 \texttt{CalderonZygmundConstant3D\_eq\_three\_halves}, \texttt{kappa\_pos\_of\_eq\_CZ} & \textbf{PROVED} (Unconditional) & The constant \texttt{CalderonZygmundConstant3D} equals $3/2$. The formula $\kappa=27C_{\mathrm{CZ}}^4/(4\nu^3)$ is not formalized; $\kappa$ is a positive parameter. \\
 \addlinespace
-\texttt{tether\_preserves\_casimirs}, \texttt{tetherPointwiseDensity\_nonpos}, \texttt{tetherPointwiseDensity\_strict\_neg\_of\_noncasimir}, \texttt{tetherKernel\_nondegenerate\_on\_casimir\_defect} & \textbf{PROVED} (Unconditional) & The tether kernel $\mathcal{K}_{\mathrm{FT}}$ annihilates Casimir gradients ($P_{\delta C}^\perp \omega = 0$), is non-positive on the diagonal, and is strictly negative whenever $P_{\delta C}^\perp v \neq 0$ and $\omega \neq 0$. \\
+\texttt{casimirPerp\_idem}, \texttt{casimirPerp\_of\_parallel}, \texttt{casimir\_bracket\_of\_parallel}, \texttt{casimirDensity\_nonpos}, \texttt{casimirDensity\_neg}, \texttt{casimirKernel\_diag\_neg\_of\_defect\_pos} (\texttt{CasimirCoupling.lean}) & \textbf{PROVED} (Unconditional) & $P_{\delta C}^\perp$ is idempotent and annihilates fields parallel to $\omega$; $\mathcal{K}_{\mathrm{FT}}(v,c;\omega)=0$ and $\omega_{\mathrm{KKS}}(\omega)(v,c)=0$ when $c\parallel\omega$; the density $d_{\mathrm{FT}}$ is $\le0$, and $<0$ where $\omega(x)\neq0$ and $P_{\delta C}^\perp v(x)\neq0$ (Theorem~\ref{thm:casimir}). \\
 \addlinespace
 \texttt{uniqueness\_of\_minimal\_tether}, \texttt{uniqueness\_of\_kernel\_density}, \texttt{tetherKernel\_has\_canonical\_density}, \texttt{step2\_degree}, \texttt{step5\_higher\_order} & \textbf{PROVED} (Unconditional) & Under saturation and polarization of $B$ and of \texttt{TetherKernel}~$\kappa$, $B$ equals \texttt{TetherKernel}~$\kappa$; C1--C3 are unused (\texttt{uniqueness\_of\_saturation\_and\_polarization}). Scaffolding for the $\psi$-slot form, where C2 fails (\texttt{shear\_C2\_fails}). \\
 \addlinespace
@@ -171,14 +175,14 @@ public theorem frohmanian_metriplectic_system_canonical_uniqueness_and_global_re
 \end{tabular}
 \end{table}
 
-\section{Construction and Non-Degenerate Casimir Coupling of $\mathcal{K}_{\mathrm{FT}}$}
+\section{Construction and Non-Degenerate Casimir Coupling of $\mathcal{K}_{\mathrm{FT}}$}\label{sec:casimir}
 
-Let $\mathfrak{g} = \mathfrak{X}_{\mathrm{div}}(\mathbb{T}^3)$ denote the Lie algebra of smooth divergence-free vector fields on $\mathbb{T}^3$, and identify $\mathfrak{g}^*$ with vorticity fields $\omega = \nabla \times u$. At each point $x \in \mathbb{T}^3$, the orthogonal projection onto the subspace orthogonal to $\delta C(\omega)(x) = \omega(x) \in \mathbb{R}^3$ is defined in \texttt{ForMathlib/Projection.lean} and \texttt{SymplecticTether.lean} by
+Let $\mathfrak{g} = \mathfrak{X}_{\mathrm{div}}(\mathbb{T}^3)$ denote the Lie algebra of smooth divergence-free vector fields on $\mathbb{T}^3$, and identify $\mathfrak{g}^*$ with vorticity fields $\omega = \nabla \times u$. At each point $x \in \mathbb{T}^3$, the orthogonal projection onto the subspace orthogonal to $\delta C(\omega)(x) = \omega(x) \in \mathbb{R}^3$ is defined in \texttt{CasimirCoupling.lean} (\texttt{casimirPerp}) by
 \begin{equation}
   P_{\delta C}^\perp(v)(x) = v(x) - \frac{\langle v(x), \omega(x) \rangle}{\|\omega(x)\|^2}\,\omega(x) \quad (\text{with } P_{\delta C}^\perp(v)(x) = v(x) \text{ if } \omega(x) = 0).
   \label{eq:proj-casimir}
 \end{equation}
-It is verified to be idempotent ($(P_{\delta C}^\perp)^2 = P_{\delta C}^\perp$), self-adjoint ($\langle P_{\delta C}^\perp v, w \rangle = \langle v, P_{\delta C}^\perp w \rangle$), and Casimir-annihilating ($P_{\delta C}^\perp \omega = 0$).
+In Lean, $x$ ranges over \texttt{T3}, which is $\mathbb{R}^3$ with Lebesgue measure (not $\mathbb{T}^3$), and $\omega$ is any field $\texttt{T3}\to\mathbb{R}^3$. Idempotence, pointwise self-adjointness and annihilation of fields parallel to $\omega$ are item~1 of Theorem~\ref{thm:casimir}.
 
 \begin{definition}[Frohmanian Symplectic Tether Bracket and Kernel]
 For $\nu > 0$ and $C_{\mathrm{CZ}} = 3/2$, define the canonical coupling constant and symmetric bilinear kernel:
@@ -191,29 +195,32 @@ For $\nu > 0$ and $C_{\mathrm{CZ}} = 3/2$, define the canonical coupling constan
 In the Lean development $\kappa$ is a positive parameter; the value \eqref{eq:kappa-def} is motivation and is not formalized.
 
 
-In \texttt{SymplecticTether.lean}, we prove five unconditional Casimir non-degeneracy theorems establishing that the tether dissipation $-\kappa \mathcal{K}_{\mathrm{FT}}(v, v; \omega)$ vanishes if and only if the variational vector field $v$ is pointwise collinear with the Casimir gradient $\omega$:
+In \texttt{CasimirCoupling.lean} we prove the following facts about $P_{\delta C}^\perp$ and $\mathcal{K}_{\mathrm{FT}}$.
 
-\begin{theorem}[Unconditional Casimir Non-Degeneracy of $\mathcal{K}_{\mathrm{FT}}$]
-Let $\kappa > 0$, $\omega \in \mathfrak{g}^*$, and $v : \mathbb{T}^3 \to \mathbb{R}^3$. Define the pointwise tether density $d_{\mathrm{FT}}(\kappa, \omega, v, x) = -\kappa \|\omega(x)\|^2 \|P_{\delta C}^\perp v(x)\|^2$. Then:
+\begin{theorem}[Casimir non-degeneracy of $\mathcal{K}_{\mathrm{FT}}$]\label{thm:casimir}
+Let $\kappa>0$. Points $x$ range over \texttt{T3}, which is $\mathbb{R}^3$ with Lebesgue measure, and all integrals are over \texttt{T3}. For fields $\omega,v,w:\texttt{T3}\to\mathbb{R}^3$ write $P_{\delta C}^\perp v(x)=v(x)-\frac{\langle v(x),\omega(x)\rangle}{\|\omega(x)\|^2}\,\omega(x)$ if $\omega(x)\neq0$ and $P_{\delta C}^\perp v(x)=v(x)$ if $\omega(x)=0$; $\mathcal{K}_{\mathrm{FT}}(v,w;\omega)=\int\|\omega(x)\|^2\langle P_{\delta C}^\perp v(x),P_{\delta C}^\perp w(x)\rangle\,dx$; $d_{\mathrm{FT}}(\kappa,\omega,v,x)=-\kappa\|\omega(x)\|^2\|P_{\delta C}^\perp v(x)\|^2$; and $\omega_{\mathrm{KKS}}(\omega)(v,w)=\int\langle\omega(x),v(x)\times w(x)\rangle\,dx$. Then for all fields $\omega,v,w,c$:
 \begin{enumerate}
-  \item \textbf{Diagonal non-positivity (\texttt{tetherPointwiseDensity\_nonpos}, \texttt{tetherKernel\_diagonal\_nonpos}):} $d_{\mathrm{FT}}(\kappa, \omega, v, x) \le 0$ for all $x \in \mathbb{T}^3$, and $-\kappa\,\mathcal{K}_{\mathrm{FT}}(v, v; \omega) \le 0$.
-  \item \textbf{Casimir invariance (\texttt{tether\_preserves\_casimirs}):} For any Casimir functional $C$ with $\delta C(\omega) \parallel \omega$, $\{F, C\}_{\mathrm{FT}} = \{F, C\}_{\mathrm{LP}} = 0$.
-  \item \textbf{Strict negativity on non-Casimir modes (\texttt{tetherPointwiseDensity\_strict\_neg\_of\_noncasimir}, \texttt{tetherKernel\_strict\_neg\_of\_orthogonal\_component}, \texttt{tetherKernel\_nondegenerate\_on\_casimir\_defect}):} Whenever $\omega(x) \neq 0$ and $P_{\delta C}^\perp v(x) \neq 0$, we have $d_{\mathrm{FT}}(\kappa, \omega, v, x) < 0$. Moreover, if the integrated orthogonal Casimir defect $\int_{\mathbb{T}^3} \|\omega(x)\|^2 \|P_{\delta C}^\perp v(x)\|^2\,dx > 0$, then $-\kappa\,\mathcal{K}_{\mathrm{FT}}(v, v; \omega) < 0$.
+  \item \textbf{Projection (\texttt{casimirPerp\_idem}, \texttt{casimirPerp\_inner\_comm}, \texttt{casimirPerp\_of\_parallel}):} $P_{\delta C}^\perp(P_{\delta C}^\perp v)=P_{\delta C}^\perp v$; $\langle P_{\delta C}^\perp v(x),w(x)\rangle=\langle v(x),P_{\delta C}^\perp w(x)\rangle$ for all $x$; and if $c(x)=\lambda(x)\,\omega(x)$ for all $x$, for some $\lambda:\texttt{T3}\to\mathbb{R}$, then $P_{\delta C}^\perp c=0$.
+  \item \textbf{Diagonal non-positivity (\texttt{casimirDensity\_nonpos}, \texttt{casimirKernel\_diag\_neg\_nonpos}):} $d_{\mathrm{FT}}(\kappa,\omega,v,x)\le0$ for all $x$, and $-\kappa\,\mathcal{K}_{\mathrm{FT}}(v,v;\omega)\le0$.
+  \item \textbf{Casimir invariance (\texttt{casimir\_bracket\_of\_parallel}):} if $c(x)=\lambda(x)\,\omega(x)$ for all $x$, for some $\lambda:\texttt{T3}\to\mathbb{R}$, then $\omega_{\mathrm{KKS}}(\omega)(v,c)-\kappa\,\mathcal{K}_{\mathrm{FT}}(v,c;\omega)=\omega_{\mathrm{KKS}}(\omega)(v,c)$ and $\omega_{\mathrm{KKS}}(\omega)(v,c)=0$.
+  \item \textbf{Strict negativity (\texttt{casimirDensity\_neg}, \texttt{casimirKernel\_diag\_neg\_of\_defect\_pos}):} if $\omega(x)\neq0$ and $P_{\delta C}^\perp v(x)\neq0$, then $d_{\mathrm{FT}}(\kappa,\omega,v,x)<0$; and if $\int\|\omega(x)\|^2\|P_{\delta C}^\perp v(x)\|^2\,dx>0$, then $-\kappa\,\mathcal{K}_{\mathrm{FT}}(v,v;\omega)<0$.
 \end{enumerate}
 \end{theorem}
+Item~3 is the Casimir invariance of the bracket \eqref{eq:bracket-def} read at the level of variational fields: for functionals $F,C$ with $\delta C(\omega)(x)=\lambda(x)\,\omega(x)$, take $v=\delta F(\omega)$ and $c=\delta C(\omega)$, with $\omega_{\mathrm{KKS}}$ in place of $\{\cdot,\cdot\}_{\mathrm{LP}}$. The Lean theorems \texttt{tetherPointwiseDensity\_nonpos} and \texttt{tetherPointwiseDensity\_strict\_neg\_of\_noncasimir} state the corresponding pointwise facts for the density $-\kappa\|\omega(x)\|^2\|\Pi_{u_\omega}\delta F(\omega)(x)\|^2$ of $\mathcal{T}_\kappa$, not of $\mathcal{K}_{\mathrm{FT}}$. The Lean theorems \texttt{tetherKernel\_diagonal\_nonpos}, \texttt{tetherKernel\_strict\_neg\_of\_orthogonal\_component} and \texttt{tetherKernel\_nondegenerate\_on\_casimir\_defect} concern the two-point expression $-\|g\|^2/(1+\|a-b\|^2)^5$ for $a,b,g\in\mathbb{R}^3$ (\texttt{casimirTetherKernel}): it is $\le0$, it is $<0$ if $g\neq0$, and it is $0$ if and only if $g=0$. No Lean theorem named \texttt{tether\_preserves\_casimirs} exists; earlier versions of this paper cited one.
 
 \section{Polarization from diagonal agreement}
 
 In \texttt{FrohmanianSymplecticTether/Uniqueness.lean}, the statement actually proved about a general form $B$ and \texttt{TetherKernel}\,$\kappa$ is polarization from diagonal agreement, not uniqueness from C1--C3.
 
-\begin{theorem}[Polarization from diagonal agreement: \texttt{uniqueness\_of\_tether\_by\_polarization}]
-If $B$ agrees with $T=\texttt{TetherKernel}\,\kappa$ on the diagonal ($B(\omega,F,F)=T(\omega,F,F)$ for every $\omega,F$) and both $B$ and $T$ satisfy the polarization identity $2B(\omega,F,G)=B(\omega,F+G,F+G)-B(\omega,F,F)-B(\omega,G,G)$ (and likewise for $T$), then $B(\omega,F,G)=T(\omega,F,G)$ for every $\omega,F,G$. The C1--C3 hypotheses of \texttt{uniqueness\_of\_minimal\_tether} and \texttt{uniqueness\_of\_minimal\_symmetric\_tether} are unused. This is not a uniqueness theorem from C1--C3. The class of forms satisfying symmetry, C1--C3, saturation and polarization is nonempty if and only if \texttt{TetherKernel}\,$\kappa$ satisfies C2 and polarizes (\texttt{p1\_hypothesis\_class\_nonempty\_iff}). Separately, if $B$ is given by a kernel density $\alpha$ equal pointwise to $-\kappa\|\omega(x)\|^2$, then $B=\texttt{TetherKernel}\,\kappa$ (\texttt{uniqueness\_of\_kernel\_density}).
+\begin{theorem}[Polarization from diagonal agreement: \texttt{uniqueness\_of\_tether\_by\_polarization}]\label{thm:polarization}
+Let $\kappa\in\mathbb{R}$. If $B$ agrees with $T=\texttt{TetherKernel}\,\kappa$ on the diagonal ($B(\omega,F,F)=T(\omega,F,F)$ for every $\omega,F$) and both $B$ and $T$ satisfy the polarization identity $2B(\omega,F,G)=B(\omega,F+G,F+G)-B(\omega,F,F)-B(\omega,G,G)$ (and likewise for $T$), then $B(\omega,F,G)=T(\omega,F,G)$ for every $\omega,F,G$. The class of forms satisfying symmetry, C1--C3, saturation and polarization (with polarization of \texttt{TetherKernel}\,$\kappa$) is nonempty if and only if \texttt{TetherKernel}\,$\kappa$ satisfies C2 and polarizes (\texttt{p1\_hypothesis\_class\_nonempty\_iff}); here C1 uses the stand-in action of Remark~\ref{rem:c1-open}. Separately, if $B$ is given by a kernel density $\alpha$ equal pointwise to $-\kappa\|\omega(x)\|^2$, then $B=\texttt{TetherKernel}\,\kappa$ (\texttt{uniqueness\_of\_kernel\_density}).
 \end{theorem}
+The C1--C3 hypotheses of \texttt{uniqueness\_of\_minimal\_tether} and \texttt{uniqueness\_of\_minimal\_symmetric\_tether} are unused in their proofs. Theorem~\ref{thm:polarization} is not a uniqueness theorem from C1--C3.
 
 \section{Quartic $4 = 4$ Young Absorption}
 
-\begin{theorem}[Young absorption step, \texttt{youngs\_absorption\_elimination}]
-Let $C_{\mathrm{CZ}}=\texttt{CalderonZygmundConstant3D}$ and $\kappa\in\mathbb{R}$. For real $M, I_4, I_6, \|\phi\|, C_{\mathrm{abs}}$ with $I_6\ge0$, if $4C_{\mathrm{CZ}}MI_4\le\frac{\kappa}{4}I_6+C_{\mathrm{abs}}M^3\|\phi\|^{3/2}$ then
+\begin{theorem}[Young absorption step, \texttt{youngs\_absorption\_elimination}]\label{thm:young}
+Let $C_{\mathrm{CZ}}=\texttt{CalderonZygmundConstant3D}$, which equals $3/2$ (\texttt{CalderonZygmundConstant3D\_eq\_three\_halves}), and let $\kappa\in\mathbb{R}$. For real $M, I_4, I_6, \|\phi\|, C_{\mathrm{abs}}$ with $I_6\ge0$, if $4C_{\mathrm{CZ}}MI_4\le\frac{\kappa}{4}I_6+C_{\mathrm{abs}}M^3\|\phi\|^{3/2}$ then
 \begin{equation}
   4C_{\mathrm{CZ}}MI_4-\kappa I_6\le C_{\mathrm{abs}}M^3\|\phi\|^{3/2}-\tfrac34\kappa I_6.
   \label{eq:young-4-eq-4}
@@ -223,7 +230,7 @@ The Young bound itself is a hypothesis; no Navier--Stokes estimate is derived fr
 
 \section{Lean 4 Kernel Audit}
 
-The Lean sources are those of commit \texttt{b4d002307dfe0a5b152dbaadd723b8c0502effaf} (unchanged since \texttt{d6009fb}). On that source, \texttt{lake build} completes (2741 jobs) and \texttt{lake env lean AxiomAudit.lean} reports, for every compiled \texttt{theorem} constant in the \texttt{FrohmanianSymplecticTether} modules, the axioms it uses; there are 595 such constants and none uses an axiom outside \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. The 595 compiled constants exceed the 531 \texttt{theorem}/\texttt{lemma} declarations in source because the audit also counts constants generated by the compiler. The output below is from the continuous-integration run of the repository's \texttt{certify.yml} workflow (per-module totals and a selection of the \texttt{\#print axioms} lines; the full output is deposited with the paper).
+The Lean sources are those of the commit that carries this version of the paper; the certificate of record is the output of the repository's \texttt{certify.yml} and \texttt{kernel-certificate.yml} continuous-integration runs on that exact commit. On that source, \texttt{lake build} completes (2743 jobs) and \texttt{lake env lean AxiomAudit.lean} reports, for every compiled \texttt{theorem} constant in the \texttt{FrohmanianSymplecticTether} modules, the axioms it uses; there are 614 such constants and none uses an axiom outside \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. The 614 compiled constants exceed the 547 \texttt{theorem}/\texttt{lemma} declarations in source because the audit also counts constants generated by the compiler. The output below is from \texttt{lake env lean AxiomAudit.lean} on these sources (per-module totals and a selection of the \texttt{\#print axioms} lines); the same command runs in \texttt{certify.yml}.
 
 \begin{lstlisting}[language=Lean4,caption={Output of \texttt{lake env lean AxiomAudit.lean} (excerpt; long names wrap).},breaklines=true]
 FrohmanianSymplecticTether.ForMathlib.Projection: theorems=7 nonstandard=0
@@ -232,12 +239,12 @@ FrohmanianSymplecticTether.GlobalRegularity: theorems=11 nonstandard=0
 FrohmanianSymplecticTether.UniquenessC123: theorems=7 nonstandard=0
 FrohmanianSymplecticTether.NS_Equations: theorems=148 nonstandard=0
 FrohmanianSymplecticTether.ArnoldGeometric: theorems=43 nonstandard=0
-FrohmanianSymplecticTether.FinalProductTheorem: theorems=26 nonstandard=0
+FrohmanianSymplecticTether.FinalProductTheorem: theorems=29 nonstandard=0
 FrohmanianSymplecticTether.VelocityTether: theorems=28 nonstandard=0
 FrohmanianSymplecticTether.AnalyticPipeline: theorems=14 nonstandard=0
-FrohmanianSymplecticTether.Uniqueness: theorems=17 nonstandard=0
+FrohmanianSymplecticTether.Uniqueness: theorems=19 nonstandard=0
 FrohmanianSymplecticTether.TetheredLyapunov: theorems=58 nonstandard=0
-FrohmanianSymplecticTether.SymplecticTether: theorems=36 nonstandard=0
+FrohmanianSymplecticTether.SymplecticTether: theorems=37 nonstandard=0
 FrohmanianSymplecticTether.Stage6Calculus: theorems=16 nonstandard=0
 FrohmanianSymplecticTether.ForMathlib.PiUL2: theorems=11 nonstandard=0
 FrohmanianSymplecticTether.ForMathlib.Leray: theorems=9 nonstandard=0
@@ -245,14 +252,18 @@ FrohmanianSymplecticTether.ClosureBlueprint: theorems=22 nonstandard=0
 FrohmanianSymplecticTether.FieldMetriplectic: theorems=100 nonstandard=0
 FrohmanianSymplecticTether.C2Analysis: theorems=18 nonstandard=0
 FrohmanianSymplecticTether.GateauxRepresentative: theorems=17 nonstandard=0
+FrohmanianSymplecticTether.PaperStatements: theorems=2 nonstandard=0
 FrohmanianSymplecticTether.ForMathlib.LeibnizGaussian: theorems=5 nonstandard=0
-TOTAL theorems=595 nonstandard=0
+FrohmanianSymplecticTether.CasimirCoupling: theorems=11 nonstandard=0
+TOTAL theorems=614 nonstandard=0
 'AnalyticPipeline.youngs_absorption_elimination' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AnalyticPipeline.comparison_ode_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GlobalRegularity.global_regularity_for_NS' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GlobalRegularity.global_regularity_for_NS_nonvacuous_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FrohmanianSymplecticTether.FinalProductTheorem.frohmanian_metriplectic_system_canonical_uniqueness_and_global_regularity_product_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
 'FrohmanianTether.velocity_tether_product_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrohmanianSymplecticTether.CasimirCoupling.casimir_bracket_of_parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FrohmanianSymplecticTether.CasimirCoupling.casimirKernel_diag_neg_of_defect_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 \end{lstlisting}
 
 \begin{thebibliography}{9}
