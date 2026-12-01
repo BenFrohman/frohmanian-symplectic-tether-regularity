@@ -24,6 +24,8 @@ public import FrohmanianSymplecticTether.ForMathlib.LeibnizGaussian
 public import FrohmanianSymplecticTether.C2Analysis
 public import FrohmanianSymplecticTether.VelocityTether
 public import FrohmanianSymplecticTether.GateauxRepresentative
+public import FrohmanianSymplecticTether.CasimirCoupling
+public import FrohmanianSymplecticTether.PaperStatements
 
 /-!
 # FrohmanianSymplecticTether
