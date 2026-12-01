@@ -1,0 +1,142 @@
+{
+ "schema": "final-4sort/1",
+ "config": {
+  "paper": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex",
+  "envs": [
+   "theorem",
+   "lemma",
+   "proposition",
+   "corollary",
+   "conjecture",
+   "hypothesis",
+   "remark"
+  ],
+  "lean_imports": [
+   "FrohmanianSymplecticTether",
+   "FrohmanianSymplecticTether.Semantics",
+   "FrohmanianSymplecticTether.SemanticsRest"
+  ],
+  "lean_open": [],
+  "lean_cmd": [
+   "lake",
+   "env",
+   "lean"
+  ]
+ },
+ "claims": [
+  {
+   "id": "nolabel:theorem:5a8d089f4a29",
+   "kind": "theorem",
+   "where": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex:97",
+   "title": "Master Product Theorem: \\texttt{frohmanian\\_metriplectic\\_system\\_canonical\\_uniqueness\\_and\\_global\\_regularity\\_product\\_theorem}",
+   "disposition": "proved",
+   "lean": [
+    "TruthGate.paper_claim_holds",
+    "FrohmanianSymplecticTether.FinalProductTheorem.frohmanian_metriplectic_system_canonical_uniqueness_and_global_regularity_product_theorem"
+   ],
+   "relation": "exact",
+   "paper_sha256": "5a8d089f4a29767c04c0beec46ded31fea01bfdc1a2b52f590497054cbe661c1",
+   "lean_expected": {
+    "TruthGate.paper_claim_holds": "TruthGate.paper_claim",
+    "FrohmanianSymplecticTether.FinalProductTheorem.frohmanian_metriplectic_system_canonical_uniqueness_and_global_regularity_product_theorem": "∀ {kappa : ℝ}, 0 < kappa → FrohmanianSymplecticTether.FinalProductTheorem.P1_CanonicalFiveStepUniqueness kappa ∧ FrohmanianSymplecticTether.FinalProductTheorem.P2_MetriplecticSplitAndCasimirDamping kappa ∧ FrohmanianSymplecticTether.FinalProductTheorem.P3_QuarticYoungAbsorption kappa ∧ FrohmanianSymplecticTether.FinalProductTheorem.P4_UnconditionalLyapunovCeiling"
+   },
+   "reviewed": "Grok Bot executor for Benjamin Frohman, 2026-12-01 (paper statement compared against the locked paper_claim transcription and the Lean statement)",
+   "note": "Locked by the main Truth Gate lock (Semantics.lean): paper_claim is an independent transcription of this environment and intended_correspondence (non-rfl) proves it equivalent to formal_claim. The environment's closing sentence says that applying P4 to Navier-Stokes vorticity is not proved; that is a scope statement, acknowledged in reviewed_status_sentences.",
+   "reviewed_status_sentences": [
+    {
+     "sha256": "ace3af3231363fc29bc3012acbbb72d519f5d7c8d2f424bb7d1f29cdb4fc6eac",
+     "reason": "'not proved' is about applying P4 to Navier-Stokes vorticity, which the theorem does not claim; P4 itself (the scalar comparison fact y' <= C y^2 - kappa'' y^3 implies y(t) <= max(y(0), C/kappa'')) is what Lean proves and what the paper states. The sentence marks scope, it does not retract P4."
+    }
+   ]
+  },
+  {
+   "id": "prop:p1-class",
+   "kind": "proposition",
+   "where": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex:113",
+   "title": "\\texttt{p1\\_hypothesis\\_class\\_nonempty\\_iff}",
+   "disposition": "proved",
+   "lean": [
+    "TruthGateRest.paper_claim_p1class_holds",
+    "FrohmanianSymplecticTether.FinalProductTheorem.p1_hypothesis_class_nonempty_iff"
+   ],
+   "relation": "exact",
+   "paper_sha256": "72492f80b9a2c854b24dc3b6fe561bbdc6f4042f4b239e02efefbc1223de53c7",
+   "lean_expected": {
+    "TruthGateRest.paper_claim_p1class_holds": "TruthGateRest.paper_claim_p1class",
+    "FrohmanianSymplecticTether.FinalProductTheorem.p1_hypothesis_class_nonempty_iff": "∀ {kappa : ℝ}, (∃ B, (∀ (ω : ArnoldGeometric.CoadjointOrbit) (F G : FrohmanianTether.Functional), B ω F G = B ω G F) ∧ FrohmanianTether.InvariantUnderCoadjointAction B ∧ FrohmanianTether.DegenerateWRTKineticEnergy B ∧ FrohmanianTether.ProducesControllableNegativeFeedback kappa B ∧ FrohmanianTether.SaturatesTetherQuadratic kappa B ∧ FrohmanianTether.Polarizes B ∧ FrohmanianTether.Polarizes (FrohmanianTether.TetherKernel kappa)) ↔ FrohmanianTether.DegenerateWRTKineticEnergy (FrohmanianTether.TetherKernel kappa) ∧ FrohmanianTether.Polarizes (FrohmanianTether.TetherKernel kappa)"
+   },
+   "reviewed": "Grok Bot executor for Benjamin Frohman, 2026-12-01 (paper statement compared against the locked paper_claim transcription and the Lean statement)",
+   "note": "Locked by additional lock remaining-theorems, claim p1class. For every kappa in R, as in Lean. Nonemptiness or emptiness of the class is NOT claimed; C1 uses the stand-in coadjoint action (Remark rem:c1-open)."
+  },
+  {
+   "id": "rem:c1-open",
+   "kind": "remark",
+   "where": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex:116",
+   "title": "Open item: the coadjoint action in (C1)",
+   "disposition": "open",
+   "lean": [],
+   "relation": "unjudged",
+   "paper_sha256": "615d738988a0b93892c60a19c720659c6c98816477db1870aefe54cd4a904f76",
+   "lean_expected": {},
+   "reviewed": "Grok Bot executor for Benjamin Frohman, 2026-12-01 (paper statement compared against the locked paper_claim transcription and the Lean statement)",
+   "note": "Open item stated by the author-facing paper: the intended meaning of the coadjoint action in (C1) is undecided; nothing here is claimed proved."
+  },
+  {
+   "id": "thm:casimir",
+   "kind": "theorem",
+   "where": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex:200",
+   "title": "Casimir non-degeneracy of $\\mathcal{K}_{\\mathrm{FT}}$",
+   "disposition": "proved",
+   "lean": [
+    "TruthGateRest.paper_claim_casimir_holds",
+    "FrohmanianSymplecticTether.PaperStatements.casimir_nondegeneracy"
+   ],
+   "relation": "exact",
+   "paper_sha256": "fdfa9513817e221eb1b4750b110932482962578b2501e0e545f47e949b024714",
+   "lean_expected": {
+    "TruthGateRest.paper_claim_casimir_holds": "TruthGateRest.paper_claim_casimir",
+    "FrohmanianSymplecticTether.PaperStatements.casimir_nondegeneracy": "∀ {κ : ℝ}, 0 < κ → (∀ (ω : NavierStokes3D.VorticityField) (v : NavierStokes3D.VelocityField), FrohmanianSymplecticTether.CasimirCoupling.casimirPerp ω (FrohmanianSymplecticTether.CasimirCoupling.casimirPerp ω v) = FrohmanianSymplecticTether.CasimirCoupling.casimirPerp ω v) ∧ (∀ (ω : NavierStokes3D.VorticityField) (v w : NavierStokes3D.VelocityField) (x : NavierStokes3D.T3), Inner.inner ℝ (FrohmanianSymplecticTether.CasimirCoupling.casimirPerp ω v x) (w x) = Inner.inner ℝ (v x) (FrohmanianSymplecticTether.CasimirCoupling.casimirPerp ω w x)) ∧ (∀ (ω : NavierStokes3D.VorticityField) (c : NavierStokes3D.VelocityField) (lam : NavierStokes3D.T3 → ℝ), (∀ (x : NavierStokes3D.T3), c x = lam x • ω x) → FrohmanianSymplecticTether.CasimirCoupling.casimirPerp ω c = 0) ∧ (∀ (ω : NavierStokes3D.VorticityField) (v : NavierStokes3D.VelocityField) (x : NavierStokes3D.T3), FrohmanianSymplecticTether.CasimirCoupling.casimirDensity κ ω v x ≤ 0) ∧ (∀ (ω : NavierStokes3D.VorticityField) (v : NavierStokes3D.VelocityField), -κ * FrohmanianSymplecticTether.CasimirCoupling.casimirKernel ω v v ≤ 0) ∧ (∀ (ω : NavierStokes3D.VorticityField) (v c : NavierStokes3D.VelocityField) (lam : NavierStokes3D.T3 → ℝ), (∀ (x : NavierStokes3D.T3), c x = lam x • ω x) → FrohmanianSymplecticTether.CasimirCoupling.kksForm ω v c - κ * FrohmanianSymplecticTether.CasimirCoupling.casimirKernel ω v c = FrohmanianSymplecticTether.CasimirCoupling.kksForm ω v c ∧ FrohmanianSymplecticTether.CasimirCoupling.kksForm ω v c = 0) ∧ (∀ (ω : NavierStokes3D.VorticityField) (v : NavierStokes3D.VelocityField) (x : NavierStokes3D.T3), ω x ≠ 0 → FrohmanianSymplecticTether.CasimirCoupling.casimirPerp ω v x ≠ 0 → FrohmanianSymplecticTether.CasimirCoupling.casimirDensity κ ω v x < 0) ∧ ∀ (ω : NavierStokes3D.VorticityField) (v : NavierStokes3D.VelocityField), 0 < ∫ (x : NavierStokes3D.T3), ‖ω x‖ ^ 2 * ‖FrohmanianSymplecticTether.CasimirCoupling.casimirPerp ω v x‖ ^ 2 ∂NavierStokes3D.volume → -κ * FrohmanianSymplecticTether.CasimirCoupling.casimirKernel ω v v < 0"
+   },
+   "reviewed": "Grok Bot executor for Benjamin Frohman, 2026-12-01 (paper statement compared against the locked paper_claim transcription and the Lean statement)",
+   "note": "Locked by additional lock remaining-theorems, claim casimir; P_{delta C}^perp is casimirPerp (CasimirCoupling.lean), items 1-4 transcribed independently."
+  },
+  {
+   "id": "thm:polarization",
+   "kind": "theorem",
+   "where": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex:215",
+   "title": "Polarization from diagonal agreement: \\texttt{uniqueness\\_of\\_tether\\_by\\_polarization}",
+   "disposition": "proved",
+   "lean": [
+    "TruthGateRest.paper_claim_polarization_holds",
+    "FrohmanianSymplecticTether.PaperStatements.polarization_from_diagonal_agreement"
+   ],
+   "relation": "exact",
+   "paper_sha256": "31d32f977e7cd39a1a19ec22083827c911128e96419693c1d744c5a853c3e14d",
+   "lean_expected": {
+    "TruthGateRest.paper_claim_polarization_holds": "TruthGateRest.paper_claim_polarization",
+    "FrohmanianSymplecticTether.PaperStatements.polarization_from_diagonal_agreement": "∀ {kappa : ℝ}, (∀ (B : ArnoldGeometric.CoadjointOrbit → FrohmanianTether.Functional → FrohmanianTether.Functional → ℝ), FrohmanianTether.SaturatesTetherQuadratic kappa B → FrohmanianTether.Polarizes B → FrohmanianTether.Polarizes (FrohmanianTether.TetherKernel kappa) → ∀ (ω : ArnoldGeometric.CoadjointOrbit) (F G : FrohmanianTether.Functional), B ω F G = FrohmanianTether.TetherKernel kappa ω F G) ∧ ((∃ B, (∀ (ω : ArnoldGeometric.CoadjointOrbit) (F G : FrohmanianTether.Functional), B ω F G = B ω G F) ∧ FrohmanianTether.InvariantUnderCoadjointAction B ∧ FrohmanianTether.DegenerateWRTKineticEnergy B ∧ FrohmanianTether.ProducesControllableNegativeFeedback kappa B ∧ FrohmanianTether.SaturatesTetherQuadratic kappa B ∧ FrohmanianTether.Polarizes B ∧ FrohmanianTether.Polarizes (FrohmanianTether.TetherKernel kappa)) ↔ FrohmanianTether.DegenerateWRTKineticEnergy (FrohmanianTether.TetherKernel kappa) ∧ FrohmanianTether.Polarizes (FrohmanianTether.TetherKernel kappa)) ∧ ∀ (B : ArnoldGeometric.CoadjointOrbit → FrohmanianTether.Functional → FrohmanianTether.Functional → ℝ) (α : ArnoldGeometric.CoadjointOrbit → NavierStokes3D.T3 → ℝ), FrohmanianTether.HasTetherKernelDensity B α → (∀ (ω : ArnoldGeometric.CoadjointOrbit) (x : NavierStokes3D.T3), α ω x = FrohmanianTether.canonicalTetherDensity kappa ω x) → ∀ (ω : ArnoldGeometric.CoadjointOrbit) (F G : FrohmanianTether.Functional), B ω F G = FrohmanianTether.TetherKernel kappa ω F G"
+   },
+   "reviewed": "Grok Bot executor for Benjamin Frohman, 2026-12-01 (paper statement compared against the locked paper_claim transcription and the Lean statement)",
+   "note": "Locked by additional lock remaining-theorems, claim polarization. For every kappa in R, as in Lean."
+  },
+  {
+   "id": "thm:young",
+   "kind": "theorem",
+   "where": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex:222",
+   "title": "Young absorption step, \\texttt{youngs\\_absorption\\_elimination}",
+   "disposition": "proved",
+   "lean": [
+    "TruthGateRest.paper_claim_young_holds",
+    "AnalyticPipeline.youngs_absorption_elimination"
+   ],
+   "relation": "exact",
+   "paper_sha256": "10a66835806d9f5c804792344e810cfb980c40aa9491a21548f6102cba6e16ee",
+   "lean_expected": {
+    "TruthGateRest.paper_claim_young_holds": "TruthGateRest.paper_claim_young",
+    "AnalyticPipeline.youngs_absorption_elimination": "∀ {kappa : ℝ} (M I₄ I₆ phi_norm C_abs : ℝ), 0 ≤ I₆ → 4 * FrohmanianTether.CalderonZygmundConstant3D * M * I₄ ≤ kappa / 4 * I₆ + C_abs * (M ^ 3 * phi_norm ^ (3 / 2)) → 4 * FrohmanianTether.CalderonZygmundConstant3D * M * I₄ - kappa * I₆ ≤ C_abs * (M ^ 3 * phi_norm ^ (3 / 2)) - 3 / 4 * kappa * I₆"
+   },
+   "reviewed": "Grok Bot executor for Benjamin Frohman, 2026-12-01 (paper statement compared against the locked paper_claim transcription and the Lean statement)",
+   "note": "Locked by additional lock remaining-theorems, claim young; C_CZ = CalderonZygmundConstant3D = 3/2, kappa in R, as in Lean."
+  }
+ ]
+}
