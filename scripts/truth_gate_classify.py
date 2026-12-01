@@ -657,7 +657,7 @@ def cmd_report(args):
     if not kernel_phases:
         out.append("Kernel/proof checks: not run in this invocation.")
     elif kernel_ok:
-        out.append("Kernel/proof checks: PASS (lake build, no sorry outside draft dirs, kernel audit: standard axioms only).")
+        out.append("Kernel/proof checks: PASS (lake build, no sorry in any file, kernel audit: standard axioms only).")
     else:
         out.append("Kernel/proof checks: FAIL. This is a proof failure (see KERNEL/PROOF below).")
     labels = {

@@ -2,19 +2,63 @@
   "semantics_file": "FrohmanianSymplecticTether/Semantics.lean",
   "semantics_module": "FrohmanianSymplecticTether.Semantics",
   "paper_path": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex",
-  "paper_sha256": "bd1970a80e7342878fc193da00a7d5699611b87d63ac51799a5f542473e7e034",
+  "paper_sha256": "19a91dbb4b7fa8fda6ce0461bbcf4e6a6bed9cc47e9b33c56c7302634bd74132",
   "main_theorems": [
     "FrohmanianSymplecticTether.FinalProductTheorem.frohmanian_metriplectic_system_canonical_uniqueness_and_global_regularity_product_theorem"
   ],
   "lock_region_sha256": "0afec892f22c1bad72931f57a27dd5da8cb769569da9e6b98f66ae0e28957aa9",
-  "draft_dirs": [
-    "FrohmanianSymplecticTether/Draft"
-  ],
+  "draft_dirs": [],
   "lean_roots": [
     "FrohmanianSymplecticTether",
     "FrohmanianSymplecticTether.lean"
   ],
   "certifying": false,
-  "reopened_reason": "Partial lock (not whole-paper). The Master Product Theorem (P1)-(P4) is locked in full through the product theorem. Still outside any lock: the Casimir non-degeneracy theorem, the polarization theorem (uniqueness_of_tether_by_polarization), the Young absorption theorem, Proposition p1_hypothesis_class_nonempty_iff, and the remaining statements of the paper. CoadjointAction is a stand-in (the identity), so (C1) carries no content. certifying stays false.",
-  "reopened_on": "2026-11-16"
+  "reopened_reason": "CoadjointAction g ω is defined to be ω, a stand-in for the coadjoint action of SDiff, so (C1) carries no content; the rule of 2026-11-16 rejects stand-ins. The intended meaning of (C1) is the author's open decision (see TRUTH_GATE.md, Update 2026-12-01). Every other check passes.",
+  "reopened_on": "2026-12-01",
+  "additional_locks": [
+    {
+      "name": "remaining-theorems",
+      "semantics_file": "FrohmanianSymplecticTether/SemanticsRest.lean",
+      "semantics_module": "FrohmanianSymplecticTether.SemanticsRest",
+      "audit_file": "scripts/TruthGateAuditRest.lean",
+      "paper_path": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex",
+      "paper_sha256": "19a91dbb4b7fa8fda6ce0461bbcf4e6a6bed9cc47e9b33c56c7302634bd74132",
+      "claims": [
+        "casimir",
+        "polarization",
+        "p1class",
+        "young"
+      ],
+      "main_theorems": [
+        "FrohmanianSymplecticTether.PaperStatements.casimir_nondegeneracy",
+        "FrohmanianSymplecticTether.PaperStatements.polarization_from_diagonal_agreement",
+        "FrohmanianSymplecticTether.FinalProductTheorem.p1_hypothesis_class_nonempty_iff",
+        "AnalyticPipeline.youngs_absorption_elimination"
+      ],
+      "paper_forbidden_names": [
+        "SaturatesTetherQuadratic",
+        "Polarizes",
+        "InvariantUnderCoadjointAction",
+        "DegenerateWRTKineticEnergy",
+        "ProducesControllableNegativeFeedback",
+        "HasTetherKernelDensity",
+        "canonicalTetherDensity",
+        "TetherKernel",
+        "casimirPerp",
+        "casimirKernel",
+        "casimirDensity",
+        "kksForm",
+        "CalderonZygmundConstant3D",
+        "casimir_nondegeneracy",
+        "polarization_from_diagonal_agreement",
+        "p1_hypothesis_class_nonempty_iff",
+        "youngs_absorption_elimination",
+        "uniqueness_of_tether_by_polarization",
+        "uniqueness_of_kernel_density"
+      ],
+      "lock_region_sha256": "258d551f32fa50182d773cd2d7f0cb048476002ded43b132253f433be622125a",
+      "certifying": false,
+      "reopened_reason": "CoadjointAction g ω is defined to be ω, a stand-in for the coadjoint action of SDiff, so (C1) carries no content; the rule of 2026-11-16 rejects stand-ins. The intended meaning of (C1) is the author's open decision (see TRUTH_GATE.md, Update 2026-12-01). Every other check passes."
+    }
+  ]
 }

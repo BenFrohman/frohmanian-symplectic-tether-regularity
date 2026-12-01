@@ -30,7 +30,7 @@ makes (drift), whether by accident or by an injected instruction.
 4. `formal_claim` is exactly the statement of the repository's main theorem, and
    `paper_claim_holds` is the main theorem transported across the correspondence.
 5. Only `propext`, `Classical.choice` and `Quot.sound`. No `sorry`, `admit`, `native_decide` or
-   new `axiom` anywhere outside the draft directories in `TRUTH_GATE.lock`.
+   new `axiom` in any Lean file. No file or directory is exempt (`draft_dirs` must be empty).
 6. If the paper's English claim cannot be faithfully transcribed, or is not what Lean proves,
    the gate stays **red** and the mismatch is reported. Never patch over it: never weaken
    `paper_claim`, drop a hypothesis, or redefine it to match the formal side. If the
@@ -44,9 +44,9 @@ makes (drift), whether by accident or by an injected instruction.
 
 ## What `scripts/verify-lock.sh` checks mechanically
 
-* `lake build` succeeds, with no `sorry` warning outside the draft directories;
-* no `sorry` / `admit` / `native_decide` / `axiom` token outside the draft directories
-  (comments and strings excluded);
+* `lake build` succeeds, with no `sorry` warning in any file;
+* no `sorry` / `admit` / `native_decide` / `axiom` token in any Lean file under the locked roots
+  (comments and strings excluded; no file is exempt);
 * `Semantics.lean` has `PAPER_PATH`, `PAPER_SHA256`, `PAPER_SECTION` and a verbatim
   `PAPER_QUOTE`; the hash matches the paper file and the quote occurs in it; this file carries
   the same path, hash and quote;
@@ -84,7 +84,7 @@ a proof failure, though every kernel check was green.
 
 | Class | Raised by | What the verdict prints | What fixes it |
 |---|---|---|---|
-| **KERNEL/PROOF** | `lake build` fails; `sorry`/`admit`/`native_decide`/`axiom` outside the draft dirs; nonstandard axioms; a missing or ill-typed locked declaration; `intended_correspondence` fails to check | `KERNEL/PROOF FAILURE (a proof does not check)` and `This is a proof failure`, with the failing lines | Fix the proof. **This is the only class ever described as a proof failure.** |
+| **KERNEL/PROOF** | `lake build` fails; `sorry`/`admit`/`native_decide`/`axiom` in any file; nonstandard axioms; a missing or ill-typed locked declaration; `intended_correspondence` fails to check | `KERNEL/PROOF FAILURE (a proof does not check)` and `This is a proof failure`, with the failing lines | Fix the proof. **This is the only class ever described as a proof failure.** |
 | **LOCK-FORM** | `paper_claim` reuses a repository Prop or definition; a vacuous alias of `formal_claim`; an `rfl` correspondence; a partial lock; a lock marked `"certifying": false`; an edited lock region; missing `PAPER_*` fields | `LOCK-FORM: lock wording/form problem, not a math failure`, each offending identifier with `file:line` in the Semantics file and the `file:line` of its repository declaration, then the independent transcription that is required | Rewrite the paper side from the paper's own definition, in the paper's symbols, and prove `intended_correspondence` with real reasoning. A new lock needs the author's sign-off. |
 | **PAPER-HASH** | the paper's sha256 differs from the lock | `PAPER-HASH: the paper changed after the lock (not a math failure)`, the commit whose bytes match the lock, every changed line, whether only copyright/license/attribution lines changed, and whether the locked quote is still verbatim | If the edit is intended, update `paper_sha256` in `TRUTH_GATE.lock`, the `PAPER_SHA256:` line in the Semantics file and the hash in this file, all in one commit. If the quote changed, that is a statement change and needs sign-off. |
 | **STALE-BASE** | a PR's merge ref was built on an older main, and main has since changed the lock, a Semantics file, a paper or a gate script | `STALE-BASE: branch is behind main's lock; update branch (not a math failure)` | The workflow re-merges the PR head onto the current main and judges that merge, which is what would actually land. It goes red only if that merge conflicts, and then it says to update the branch. |
@@ -140,7 +140,7 @@ python3 -m unittest discover -s scripts/tests -p 'test_truth_gate_classify.py' -
 ## The locked claim of this repository
 
 * Paper: `paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex`
-* sha256: `bd1970a80e7342878fc193da00a7d5699611b87d63ac51799a5f542473e7e034`
+* sha256: `19a91dbb4b7fa8fda6ce0461bbcf4e6a6bed9cc47e9b33c56c7302634bd74132`
 * Section: Section 1 "Introduction and Single-Sentence Final Product Form", Theorem "Master Product Theorem", all four parts (P1)-(P4)
 * Main theorem(s): `FrohmanianSymplecticTether.FinalProductTheorem.frohmanian_metriplectic_system_canonical_uniqueness_and_global_regularity_product_theorem`
 * Lock file: `TRUTH_GATE.lock`; semantics: `FrohmanianSymplecticTether/Semantics.lean`; lint vocabulary: `TRUTH_GATE.vocabulary.json`
@@ -199,3 +199,93 @@ What would re-certify it: independently transcribe and lock every remaining clai
 The main lock now covers the whole Master Product Theorem, (P1)-(P4), through the product theorem itself. (P1) states what Lean proves: (a) and (b) are uniqueness from saturation and polarization; the paper says (P1)(b) shows that (Sym), (C1), (C2) and (C3) are not used in (P1)(a). `p1_hypothesis_class_nonempty_iff` proves in Lean that the class of forms in (P1)(a) is nonempty exactly when `TetherKernel κ` satisfies (C2) and (Pol). (C1) is automatic because `CoadjointAction g ω = ω` in Lean, which the paper states.
 
 Still outside any lock: the Casimir non-degeneracy theorem, the polarization theorem (`uniqueness_of_tether_by_polarization`), the Young absorption theorem, Proposition `p1_hypothesis_class_nonempty_iff`, and the remaining statements of the paper. `CoadjointAction` is a stand-in (the identity). `certifying` stays false. Nothing here is a Clay claim.
+
+## Update (2026-12-01): every theorem-like statement of the paper is locked; (C1) is the one open item
+
+**Scope.** The paper has six theorem-like environments. All five that claim a result are now locked:
+
+* the Master Product Theorem, (P1)-(P4): the main lock above (`Semantics.lean`, unchanged region);
+* Proposition `prop:p1-class`, Theorem `thm:casimir`, Theorem `thm:polarization` and Theorem `thm:young`:
+  the additional lock `remaining-theorems` (`FrohmanianSymplecticTether/SemanticsRest.lean`, audit
+  `scripts/TruthGateAuditRest.lean`), one `formal_claim_X` / `paper_claim_X` / `intended_correspondence_X`
+  triple per statement, `X` in `casimir`, `polarization`, `p1class`, `young`.
+
+The sixth, Remark `rem:c1-open`, claims nothing; it states the open item below. Prose outside
+theorem-like environments (the Erratum, the status paragraphs, the module table and the audit
+listing) cites Lean names but is not a locked claim; every name it cites exists in the library. That
+scope (lock every theorem-like environment, not the prose) needs the author's sign-off.
+
+Locked main theorems of `remaining-theorems`:
+`FrohmanianSymplecticTether.PaperStatements.casimir_nondegeneracy`,
+`FrohmanianSymplecticTether.PaperStatements.polarization_from_diagonal_agreement`,
+`FrohmanianSymplecticTether.FinalProductTheorem.p1_hypothesis_class_nonempty_iff`,
+`AnalyticPipeline.youngs_absorption_elimination`.
+Paper `paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex`, sha256 `19a91dbb4b7fa8fda6ce0461bbcf4e6a6bed9cc47e9b33c56c7302634bd74132`.
+
+The Casimir theorem now matches Lean because the missing objects were formalized, not because the
+paper was weakened: `CasimirCoupling.lean` defines the paper's $P_{\delta C}^\perp$ (`casimirPerp`),
+$\mathcal{K}_{\mathrm{FT}}$ (`casimirKernel`), its density (`casimirDensity`) and the KKS form
+(`kksForm`), and proves the four items. The paper says that $\mathcal{K}_{\mathrm{FT}}$ (built with
+$P_{\delta C}^\perp$) and the Master Product Theorem's $\mathcal{T}_\kappa$ (built with
+$\Pi_{u_\omega}$) are not identified in Lean.
+
+**Open item: (C1).** `CoadjointAction g ω` is defined to be `ω`, a stand-in, so (C1) holds for every
+form and carries no content. Which invariance (C1) is meant to state is the author's decision and is
+not made here. The locks prove only what Lean proves (`p1_hypothesis_class_nonempty_iff`: the class
+of (P1)(a) is nonempty exactly when `TetherKernel κ` satisfies (C2) and (Pol)); neither emptiness nor
+nonemptiness is claimed. The paper says this in Remark `rem:c1-open`.
+
+**Why `certifying` stays false.** The rule of 2026-11-16 rejects stand-in types, names and
+categories. `CoadjointAction` is a stand-in and appears in the locked (C1) of both locks, so both
+locks carry `"certifying": false` with that single reason. Every other check of
+`scripts/verify-lock.sh` passes (build, no `sorry` in any file, kernel audit of both locks with
+standard axioms only, lock regions, hashes, quotes, lock-form lint). When the author fixes the
+meaning of (C1) and it is formalized and locked, `certifying` can become true.
+
+**Pending the author's sign-off:** the 15 names of `TRUTH_GATE.vocabulary.json` (the same names, a
+subset of them, serve the new lock), the lock scope above, and the new lock itself.
+
+Verbatim quotes of `remaining-theorems`:
+
+`casimir`:
+
+```
+\begin{theorem}[Casimir non-degeneracy of $\mathcal{K}_{\mathrm{FT}}$]\label{thm:casimir}
+Let $\kappa>0$. Points $x$ range over \texttt{T3}, which is $\mathbb{R}^3$ with Lebesgue measure, and all integrals are over \texttt{T3}. For fields $\omega,v,w:\texttt{T3}\to\mathbb{R}^3$ write $P_{\delta C}^\perp v(x)=v(x)-\frac{\langle v(x),\omega(x)\rangle}{\|\omega(x)\|^2}\,\omega(x)$ if $\omega(x)\neq0$ and $P_{\delta C}^\perp v(x)=v(x)$ if $\omega(x)=0$; $\mathcal{K}_{\mathrm{FT}}(v,w;\omega)=\int\|\omega(x)\|^2\langle P_{\delta C}^\perp v(x),P_{\delta C}^\perp w(x)\rangle\,dx$; $d_{\mathrm{FT}}(\kappa,\omega,v,x)=-\kappa\|\omega(x)\|^2\|P_{\delta C}^\perp v(x)\|^2$; and $\omega_{\mathrm{KKS}}(\omega)(v,w)=\int\langle\omega(x),v(x)\times w(x)\rangle\,dx$. Then for all fields $\omega,v,w,c$:
+\begin{enumerate}
+  \item \textbf{Projection (\texttt{casimirPerp\_idem}, \texttt{casimirPerp\_inner\_comm}, \texttt{casimirPerp\_of\_parallel}):} $P_{\delta C}^\perp(P_{\delta C}^\perp v)=P_{\delta C}^\perp v$; $\langle P_{\delta C}^\perp v(x),w(x)\rangle=\langle v(x),P_{\delta C}^\perp w(x)\rangle$ for all $x$; and if $c(x)=\lambda(x)\,\omega(x)$ for all $x$, for some $\lambda:\texttt{T3}\to\mathbb{R}$, then $P_{\delta C}^\perp c=0$.
+  \item \textbf{Diagonal non-positivity (\texttt{casimirDensity\_nonpos}, \texttt{casimirKernel\_diag\_neg\_nonpos}):} $d_{\mathrm{FT}}(\kappa,\omega,v,x)\le0$ for all $x$, and $-\kappa\,\mathcal{K}_{\mathrm{FT}}(v,v;\omega)\le0$.
+  \item \textbf{Casimir invariance (\texttt{casimir\_bracket\_of\_parallel}):} if $c(x)=\lambda(x)\,\omega(x)$ for all $x$, for some $\lambda:\texttt{T3}\to\mathbb{R}$, then $\omega_{\mathrm{KKS}}(\omega)(v,c)-\kappa\,\mathcal{K}_{\mathrm{FT}}(v,c;\omega)=\omega_{\mathrm{KKS}}(\omega)(v,c)$ and $\omega_{\mathrm{KKS}}(\omega)(v,c)=0$.
+  \item \textbf{Strict negativity (\texttt{casimirDensity\_neg}, \texttt{casimirKernel\_diag\_neg\_of\_defect\_pos}):} if $\omega(x)\neq0$ and $P_{\delta C}^\perp v(x)\neq0$, then $d_{\mathrm{FT}}(\kappa,\omega,v,x)<0$; and if $\int\|\omega(x)\|^2\|P_{\delta C}^\perp v(x)\|^2\,dx>0$, then $-\kappa\,\mathcal{K}_{\mathrm{FT}}(v,v;\omega)<0$.
+\end{enumerate}
+\end{theorem}
+```
+
+`polarization`:
+
+```
+\begin{theorem}[Polarization from diagonal agreement: \texttt{uniqueness\_of\_tether\_by\_polarization}]\label{thm:polarization}
+Let $\kappa\in\mathbb{R}$. If $B$ agrees with $T=\texttt{TetherKernel}\,\kappa$ on the diagonal ($B(\omega,F,F)=T(\omega,F,F)$ for every $\omega,F$) and both $B$ and $T$ satisfy the polarization identity $2B(\omega,F,G)=B(\omega,F+G,F+G)-B(\omega,F,F)-B(\omega,G,G)$ (and likewise for $T$), then $B(\omega,F,G)=T(\omega,F,G)$ for every $\omega,F,G$. The class of forms satisfying symmetry, C1--C3, saturation and polarization (with polarization of \texttt{TetherKernel}\,$\kappa$) is nonempty if and only if \texttt{TetherKernel}\,$\kappa$ satisfies C2 and polarizes (\texttt{p1\_hypothesis\_class\_nonempty\_iff}); here C1 uses the stand-in action of Remark~\ref{rem:c1-open}. Separately, if $B$ is given by a kernel density $\alpha$ equal pointwise to $-\kappa\|\omega(x)\|^2$, then $B=\texttt{TetherKernel}\,\kappa$ (\texttt{uniqueness\_of\_kernel\_density}).
+\end{theorem}
+```
+
+`p1class`:
+
+```
+\begin{proposition}[\texttt{p1\_hypothesis\_class\_nonempty\_iff}]\label{prop:p1-class}
+For every $\kappa\in\mathbb{R}$, there is a map $B$ satisfying all hypotheses of (P$_1$)(a) if and only if $\mathcal{T}_\kappa$ satisfies (C2) and (Pol).
+\end{proposition}
+```
+
+`young`:
+
+```
+\begin{theorem}[Young absorption step, \texttt{youngs\_absorption\_elimination}]\label{thm:young}
+Let $C_{\mathrm{CZ}}=\texttt{CalderonZygmundConstant3D}$, which equals $3/2$ (\texttt{CalderonZygmundConstant3D\_eq\_three\_halves}), and let $\kappa\in\mathbb{R}$. For real $M, I_4, I_6, \|\phi\|, C_{\mathrm{abs}}$ with $I_6\ge0$, if $4C_{\mathrm{CZ}}MI_4\le\frac{\kappa}{4}I_6+C_{\mathrm{abs}}M^3\|\phi\|^{3/2}$ then
+\begin{equation}
+  4C_{\mathrm{CZ}}MI_4-\kappa I_6\le C_{\mathrm{abs}}M^3\|\phi\|^{3/2}-\tfrac34\kappa I_6.
+  \label{eq:young-4-eq-4}
+\end{equation}
+The Young bound itself is a hypothesis; no Navier--Stokes estimate is derived from it here.
+\end{theorem}
+```
