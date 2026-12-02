@@ -2,20 +2,63 @@
   "semantics_file": "FrohmanianSymplecticTether/Semantics.lean",
   "semantics_module": "FrohmanianSymplecticTether.Semantics",
   "paper_path": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex",
-  "paper_sha256": "8f8df2e9e58ff7cce36eaf1876e44c2fb0fa8a3634d35a2847eece6400a6732f",
+  "paper_sha256": "19a91dbb4b7fa8fda6ce0461bbcf4e6a6bed9cc47e9b33c56c7302634bd74132",
   "main_theorems": [
-    "TruthGate.polarization_from_diagonal_agreement",
-    "AnalyticPipeline.comparison_ode_stability"
+    "FrohmanianSymplecticTether.FinalProductTheorem.frohmanian_metriplectic_system_canonical_uniqueness_and_global_regularity_product_theorem"
   ],
-  "lock_region_sha256": "60d790381d1a07dd0a57444daf8a03f0aff69fa3b2b068bdc3d0ac0114f789ac",
-  "draft_dirs": [
-    "FrohmanianSymplecticTether/Draft"
-  ],
+  "lock_region_sha256": "0afec892f22c1bad72931f57a27dd5da8cb769569da9e6b98f66ae0e28957aa9",
+  "draft_dirs": [],
   "lean_roots": [
     "FrohmanianSymplecticTether",
     "FrohmanianSymplecticTether.lean"
   ],
   "certifying": false,
-  "reopened_reason": "Partial lock (not whole-paper). The paper's P1 statement has been corrected to the identity Lean actually proves: diagonal agreement plus polarization implies equality off the diagonal (TruthGate.polarization_from_diagonal_agreement / uniqueness_of_tether_by_polarization). C1–C3 are unused; that class may be empty (shear_C2_fails). The lock covers this polarization identity and P4 (comparison_ode_stability). Still outside any lock: (P2), (P3), uniqueness_of_kernel_density, step2_degree_of_ne_zero, and the remaining statements of the paper. certifying stays false until all are locked.",
-  "reopened_on": "2026-11-16"
+  "reopened_reason": "CoadjointAction g ω is defined to be ω, a stand-in for the coadjoint action of SDiff, so (C1) carries no content; the rule of 2026-11-16 rejects stand-ins. The intended meaning of (C1) is the author's open decision (see TRUTH_GATE.md, Update 2026-12-01). Every other check passes.",
+  "reopened_on": "2026-12-01",
+  "additional_locks": [
+    {
+      "name": "remaining-theorems",
+      "semantics_file": "FrohmanianSymplecticTether/SemanticsRest.lean",
+      "semantics_module": "FrohmanianSymplecticTether.SemanticsRest",
+      "audit_file": "scripts/TruthGateAuditRest.lean",
+      "paper_path": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex",
+      "paper_sha256": "19a91dbb4b7fa8fda6ce0461bbcf4e6a6bed9cc47e9b33c56c7302634bd74132",
+      "claims": [
+        "casimir",
+        "polarization",
+        "p1class",
+        "young"
+      ],
+      "main_theorems": [
+        "FrohmanianSymplecticTether.PaperStatements.casimir_nondegeneracy",
+        "FrohmanianSymplecticTether.PaperStatements.polarization_from_diagonal_agreement",
+        "FrohmanianSymplecticTether.FinalProductTheorem.p1_hypothesis_class_nonempty_iff",
+        "AnalyticPipeline.youngs_absorption_elimination"
+      ],
+      "paper_forbidden_names": [
+        "SaturatesTetherQuadratic",
+        "Polarizes",
+        "InvariantUnderCoadjointAction",
+        "DegenerateWRTKineticEnergy",
+        "ProducesControllableNegativeFeedback",
+        "HasTetherKernelDensity",
+        "canonicalTetherDensity",
+        "TetherKernel",
+        "casimirPerp",
+        "casimirKernel",
+        "casimirDensity",
+        "kksForm",
+        "CalderonZygmundConstant3D",
+        "casimir_nondegeneracy",
+        "polarization_from_diagonal_agreement",
+        "p1_hypothesis_class_nonempty_iff",
+        "youngs_absorption_elimination",
+        "uniqueness_of_tether_by_polarization",
+        "uniqueness_of_kernel_density"
+      ],
+      "lock_region_sha256": "258d551f32fa50182d773cd2d7f0cb048476002ded43b132253f433be622125a",
+      "certifying": false,
+      "reopened_reason": "CoadjointAction g ω is defined to be ω, a stand-in for the coadjoint action of SDiff, so (C1) carries no content; the rule of 2026-11-16 rejects stand-ins. The intended meaning of (C1) is the author's open decision (see TRUTH_GATE.md, Update 2026-12-01). Every other check passes."
+    }
+  ]
 }
