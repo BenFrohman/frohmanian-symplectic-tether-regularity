@@ -27,6 +27,8 @@ Current imports are deliberately targeted rather than using the single
 -/
 
 public import Mathlib.Analysis.Calculus.Deriv.Add
+public import Mathlib.LinearAlgebra.Trace
+public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.Deriv.Pow
@@ -165,19 +167,138 @@ Per 4.4.2 (Structures) and 4.4.1 (Inductive Types):
 - Strict positivity (4.4.3.2.2) will apply to any future recursive definitions over it.
 - Prop-vs-Type elimination (4.4.3.2.3): we never eliminate the orbit "as a Prop" into data.
 -/
-/-- Divergence-free vorticity on the model 3-space (coadjoint orbit of `SDiff`).
-Lean 4 structure (`where`, not the deprecated `structure … :=` form from v4.14).
-Fields keep the Subtype names `val` / `property` so existing projections stay valid.
-`@[expose]` is a `def`-only attribute (Language Reference, modules); `public structure` is the visibility. -/
+/-- An orbit point: a vorticity field `ω : ℝ³ → ℝ³` whose coordinates are differentiable at every
+point and with `div ω = 0` everywhere. Differentiability is part of the definition so that the
+rigid motions of `ℝ³` act on orbit points (`CoadjointAction`); without it they do not
+(`RigidMotionDivergence.rotation_not_div_free`). -/
 public structure CoadjointOrbit where
   val : T3 → EuclideanSpace ℝ (Fin 3)
   property : ∀ x, NavierStokes3D.div val x = 0
+  differentiable : ∀ i x, DifferentiableAt ℝ (fun y => val y i) x
 
-/-- Classical coadjoint action of `SDiff(𝕋³)` on vorticity (pushforward of 2-forms).
-The concrete diffeomorphism calculus is a documented classical black box. -/
-@[expose]
-public noncomputable def CoadjointAction (_g : T3 → T3) (ω : CoadjointOrbit) : CoadjointOrbit :=
-  ω
+/-- Two orbit points with the same field are equal. -/
+public theorem CoadjointOrbit.ext_val {ω η : CoadjointOrbit} (h : ω.val = η.val) : ω = η := by
+  cases ω
+  cases η
+  cases h
+  rfl
+
+/-- A rigid motion `g = (R, a)` of `ℝ³`, `g x = R x + a`, with `R ∈ SO(3)` (a linear isometry of
+`ℝ³` with determinant `1`) and `a ∈ ℝ³`. -/
+public structure RigidMotion where
+  R : EuclideanSpace ℝ (Fin 3) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 3)
+  det_R : LinearMap.det
+    (R.toLinearEquiv : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] EuclideanSpace ℝ (Fin 3)) = 1
+  a : EuclideanSpace ℝ (Fin 3)
+
+/-- `∑ᵢ (L eᵢ)ᵢ` is the trace of `L`. -/
+public theorem sum_apply_single_eq_trace
+    (L : EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3)) :
+    ∑ i : Fin 3, (L (EuclideanSpace.single i 1)) i =
+      LinearMap.trace ℝ (EuclideanSpace ℝ (Fin 3))
+        (L : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] EuclideanSpace ℝ (Fin 3)) := by
+  rw [LinearMap.trace_eq_matrix_trace ℝ (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis]
+  simp [Matrix.trace, LinearMap.toMatrix_apply, EuclideanSpace.basisFun_apply]
+
+/-- At a point where `f` is differentiable, `div f x = ∑ᵢ (Df(x) eᵢ)ᵢ`. -/
+public theorem div_eq_sum_of_differentiableAt (f : T3 → EuclideanSpace ℝ (Fin 3)) (x : T3)
+    (hf : DifferentiableAt ℝ f x) :
+    NavierStokes3D.div f x = ∑ i : Fin 3, (fderiv ℝ f x (EuclideanSpace.single i 1)) i := by
+  unfold NavierStokes3D.div
+  refine Finset.sum_congr rfl fun i _ => ?_
+  have h : HasFDerivAt (fun y => f y i)
+      ((EuclideanSpace.proj i : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ).comp (fderiv ℝ f x)) x :=
+    (EuclideanSpace.proj i : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ).hasFDerivAt.comp x hf.hasFDerivAt
+  rw [h.fderiv]
+  rfl
+
+/-- The field `x ↦ R w(R⁻¹(x - a))`. -/
+@[expose] public noncomputable def rigidVal (g : RigidMotion) (w : T3 → EuclideanSpace ℝ (Fin 3)) :
+    T3 → EuclideanSpace ℝ (Fin 3) :=
+  fun x => g.R (w (g.R.symm (x - g.a)))
+
+/-- Chain rule: `D(g·w)(x) = R ∘ Dw(R⁻¹(x - a)) ∘ R⁻¹`. -/
+public theorem rigidVal_hasFDerivAt (g : RigidMotion) (w : T3 → EuclideanSpace ℝ (Fin 3)) (x : T3)
+    (hw : DifferentiableAt ℝ w (g.R.symm (x - g.a))) :
+    HasFDerivAt (rigidVal g w)
+      ((g.R.toContinuousLinearEquiv : EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3)).comp
+        ((fderiv ℝ w (g.R.symm (x - g.a))).comp
+          (g.R.symm.toContinuousLinearEquiv :
+            EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3)))) x := by
+  have h1 : HasFDerivAt (fun y : T3 => g.R.symm (y - g.a))
+      (g.R.symm.toContinuousLinearEquiv :
+        EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3)) x := by
+    have := (g.R.symm.toContinuousLinearEquiv :
+      EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3)).hasFDerivAt (x := x - g.a)
+    have h2 : HasFDerivAt (fun y : T3 => y - g.a)
+        (ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 3))) x :=
+      (hasFDerivAt_id x).sub_const g.a
+    have h := this.comp x h2
+    rw [ContinuousLinearMap.comp_id] at h
+    exact h
+  have h3 := hw.hasFDerivAt.comp x h1
+  exact (g.R.toContinuousLinearEquiv :
+    EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3)).hasFDerivAt.comp x h3
+
+/-- `g·w` has differentiable coordinates when `w` does. -/
+public theorem rigidVal_differentiable (g : RigidMotion) (w : T3 → EuclideanSpace ℝ (Fin 3))
+    (hw : ∀ i x, DifferentiableAt ℝ (fun y => w y i) x) :
+    ∀ i x, DifferentiableAt ℝ (fun y => rigidVal g w y i) x := by
+  intro i x
+  have hd : DifferentiableAt ℝ (rigidVal g w) x :=
+    (rigidVal_hasFDerivAt g w x
+      (differentiableAt_euclidean.mpr fun j => hw j _)).differentiableAt
+  exact (differentiableAt_euclidean.mp hd) i
+
+/-- `div (g·w) = 0` when `w` is differentiable with `div w = 0`: the trace of
+`R ∘ Dw ∘ R⁻¹` is the trace of `Dw`. -/
+public theorem div_rigidVal (g : RigidMotion) (w : T3 → EuclideanSpace ℝ (Fin 3))
+    (hw : ∀ i x, DifferentiableAt ℝ (fun y => w y i) x)
+    (hdiv : ∀ x, NavierStokes3D.div w x = 0) (x : T3) :
+    NavierStokes3D.div (rigidVal g w) x = 0 := by
+  have hwd : ∀ y, DifferentiableAt ℝ w y := fun y => differentiableAt_euclidean.mpr fun j => hw j y
+  have hH := rigidVal_hasFDerivAt g w x (hwd _)
+  rw [div_eq_sum_of_differentiableAt _ _ hH.differentiableAt, hH.fderiv,
+    sum_apply_single_eq_trace]
+  have h0 := hdiv (g.R.symm (x - g.a))
+  rw [div_eq_sum_of_differentiableAt _ _ (hwd _), sum_apply_single_eq_trace] at h0
+  rw [← h0]
+  simp only [ContinuousLinearMap.coe_comp]
+  rw [LinearMap.trace_comp_comm', LinearMap.comp_assoc]
+  congr 1
+  ext v
+  simp
+
+/-- **The action of rigid motions on vorticity**, `(g·ω)(x) = R ω(R⁻¹(x - a))` for
+`g = (R, a)`, `R ∈ SO(3)`. This is the coadjoint action of `SDiff` restricted to the rigid
+motions of `ℝ³`; the action of the whole of `SDiff` is not formalized. -/
+@[expose] public noncomputable def CoadjointAction (g : RigidMotion) (ω : CoadjointOrbit) :
+    CoadjointOrbit :=
+  ⟨rigidVal g ω.val, div_rigidVal g ω.val ω.differentiable ω.property,
+    rigidVal_differentiable g ω.val ω.differentiable⟩
+
+/-- The inverse rigid motion `g⁻¹ = (R⁻¹, -R⁻¹ a)`. -/
+@[expose] public noncomputable def RigidMotion.inv (g : RigidMotion) : RigidMotion where
+  R := g.R.symm
+  det_R := by
+    have h := LinearMap.det_comp (g.R.symm.toLinearEquiv : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] _)
+      (g.R.toLinearEquiv : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] _)
+    have hid : (g.R.symm.toLinearEquiv : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] _).comp
+        (g.R.toLinearEquiv : EuclideanSpace ℝ (Fin 3) →ₗ[ℝ] _) = LinearMap.id := by
+      ext v; simp
+    rw [hid, LinearMap.det_id, g.det_R, mul_one] at h
+    exact h.symm
+  a := -(g.R.symm g.a)
+
+/-- `(g⁻¹·η)(x) = R⁻¹ η(R x + a)`. -/
+public theorem coadjointAction_inv_val (g : RigidMotion) (η : CoadjointOrbit) (x : T3) :
+    (CoadjointAction g.inv η).val x = g.R.symm (η.val (g.R x + g.a)) := by
+  simp [CoadjointAction, rigidVal, RigidMotion.inv]
+
+/-- Push-forward of a functional, `(g_* F)(η) = F(g⁻¹·η)`. -/
+@[expose] public noncomputable def pushforward (g : RigidMotion) (F : CoadjointOrbit → ℝ) :
+    CoadjointOrbit → ℝ :=
+  fun η => F (CoadjointAction g.inv η)
 
 /-- Vector cross product on the model `ℝ³`, via mathlib `crossProduct`. -/
 @[expose] public noncomputable def cross (u v : EuclideanSpace ℝ (Fin 3)) : EuclideanSpace ℝ (Fin 3) :=
@@ -230,6 +351,22 @@ public theorem orbit_add_smul_div_free (ω ε : CoadjointOrbit) (t : ℝ)
   rw [div_add_smul ω.val ε.val t x (fun i => hω i x) (fun i => hε i x),
       ω.property x, ε.property x, mul_zero, add_zero]
 
+/-- Coordinates of `ω + t ε` are differentiable when those of `ω` and `ε` are. -/
+public theorem orbit_add_smul_differentiable (ω ε : CoadjointOrbit) (t : ℝ)
+    (hω : ∀ i x, DifferentiableAt ℝ (fun y => ω.val y i) x)
+    (hε : ∀ i x, DifferentiableAt ℝ (fun y => ε.val y i) x) :
+    ∀ i x, DifferentiableAt ℝ (fun y => (ω.val y + t • ε.val y) i) x := by
+  intro i x
+  simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+  exact (hω i x).add ((hε i x).const_mul t)
+
+/-- Coordinates of `c ω` are differentiable. -/
+public theorem orbit_smul_differentiable (c : ℝ) (ω : CoadjointOrbit) :
+    ∀ i x, DifferentiableAt ℝ (fun y => (c • ω.val y) i) x := by
+  intro i x
+  simp only [PiLp.smul_apply, smul_eq_mul]
+  exact (ω.differentiable i x).const_mul c
+
 /-- Gâteaux representing field: along C¹ orbit variations, `d/dt |_{0} F(ω + t ε)`
 equals the L² pairing against `δ`. -/
 @[expose] public def IsGateauxRepresentative (F : CoadjointOrbit → ℝ) (ω : CoadjointOrbit)
@@ -239,7 +376,7 @@ equals the L² pairing against `δ`. -/
     (hε : ∀ i x, DifferentiableAt ℝ (fun y => ε.val y i) x),
     HasDerivAt (fun t : ℝ =>
       F ⟨fun x => ω.val x + t • ε.val x,
-        fun x => orbit_add_smul_div_free ω ε t hω hε x⟩)
+        fun x => orbit_add_smul_div_free ω ε t hω hε x, orbit_add_smul_differentiable ω ε t hω hε⟩)
       (∫ x, pairing (δ x) (ε.val x) ∂volume) 0
 
 /-- Functional derivative as the Gâteaux representative when one exists, else `0`.
@@ -281,7 +418,7 @@ public theorem gateaux_representative_unique
     (hIntδ' : Integrable (fun x => pairing (δ' x) (δ x - δ' x))) :
     δ = δ' := by
   let w : T3 → EuclideanSpace ℝ (Fin 3) := fun x => δ x - δ' x
-  let ε : CoadjointOrbit := ⟨w, hdiv⟩
+  let ε : CoadjointOrbit := ⟨w, hdiv, hdiff⟩
   have h1 := hδ ε hω hdiff
   have h2 := hδ' ε hω hdiff
   have heq :
@@ -817,7 +954,7 @@ public def IsVelocityGateauxRepresentative
     (hε : ∀ i x, DifferentiableAt ℝ (fun y => ε.val y i) x),
     HasDerivAt (fun t : ℝ =>
       F ⟨fun x => ω.val x + t • ε.val x,
-        fun x => orbit_add_smul_div_free ω ε t hω hε x⟩)
+        fun x => orbit_add_smul_div_free ω ε t hω hε x, orbit_add_smul_differentiable ω ε t hω hε⟩)
       (∫ x, pairing (δ x) (BiotSavart ε.val x) ∂volume) 0
 
 /-- User's preferred notation δF/δω for the functional derivative (Section 2.1). -/
@@ -912,14 +1049,14 @@ public theorem kineticEnergyHamiltonian_hasDerivAt_velocity_pairing
       (fun t : ℝ =>
         KineticEnergyHamiltonian
           ⟨fun x => ω.val x + t • ε.val x,
-            fun x => orbit_add_smul_div_free ω ε t hω hε x⟩)
+            fun x => orbit_add_smul_div_free ω ε t hω hε x, orbit_add_smul_differentiable ω ε t hω hε⟩)
       (∫ x, inner ℝ (BiotSavart ω.val x) (BiotSavart ε.val x)
         ∂NavierStokes3D.volume) 0 := by
   have hfun :
       (fun t : ℝ =>
         KineticEnergyHamiltonian
           ⟨fun x => ω.val x + t • ε.val x,
-            fun x => orbit_add_smul_div_free ω ε t hω hε x⟩) =
+            fun x => orbit_add_smul_div_free ω ε t hω hε x, orbit_add_smul_differentiable ω ε t hω hε⟩) =
         fun t =>
           ∫ x, (1 / 2 : ℝ) *
             ‖BiotSavart ω.val x + t • BiotSavart ε.val x‖ ^ 2
@@ -977,7 +1114,7 @@ public theorem isVelocityGateauxRepresentative_kineticEnergy_at
       (fun t : ℝ =>
         KineticEnergyHamiltonian
           ⟨fun x => ω.val x + t • ε.val x,
-            fun x => orbit_add_smul_div_free ω ε t hω hε x⟩)
+            fun x => orbit_add_smul_div_free ω ε t hω hε x, orbit_add_smul_differentiable ω ε t hω hε⟩)
       (∫ x, pairing (velocity_from_vorticity ω x) (BiotSavart ε.val x)
         ∂volume) 0 := by
   have h :=

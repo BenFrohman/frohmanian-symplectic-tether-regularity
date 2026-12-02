@@ -247,7 +247,6 @@ This module follows the guidance in §7 Definitions, with the following delibera
 - `theorem` / `lemma` is reserved for actual assertions that require proof:
   - `degeneracy_for_mollified_sup_norm_proxy`
   - `uniqueness_of_minimal_tether` (the 5-step canonicity Theorem 2.3)
-  - `tether_coadjoint_invariance`
   - `tethered_reproduces_classical_euler`
   - `tethered_jacobi_identity_conditional` (conditional on `hident`/`hvanish`; full-bracket Jacobi fails, see `FieldMetriplectic`)
 
@@ -366,17 +365,47 @@ The analytic pipeline's ε-Young that produces I₆ coefficient `κ/4` uses
 /-! ## The Three Necessary Conditions (C1)–(C3) — exactly as in the audited LaTeX -/
 
 /--
-Property (C1): The correction is invariant under the coadjoint action of SDiff(T³).
+Property (C1): equivariance under the rigid motions of `ℝ³`,
+`B(g·ω, g_* F, g_* G) = B(ω, F, G)` for every rigid motion `g = (R, a)` (`R ∈ SO(3)`, `a ∈ ℝ³`),
+where `(g·ω)(x) = R ω(R⁻¹(x - a))` is `CoadjointAction g ω` and `(g_* F)(η) = F(g⁻¹·η)` is
+`pushforward g F`.
 
 Defined as a `def` returning `Prop` per Lean reference §7 (Definitions).
 This is a predicate on the higher-order object `B`, not a theorem asserting a specific fact.
 -/
 @[expose] public def InvariantUnderCoadjointAction (B : CoadjointOrbit → Functional → Functional → ℝ) : Prop :=
-  -- (C1): The correction B is invariant under the coadjoint action of SDiff(T³).
-  -- For all volume-preserving g, the value of the correction is unchanged when the vorticity
-  -- and the test functionals are transformed by the coadjoint action.
-  ∀ (g : T3 → T3) (F G : Functional) (ω : CoadjointOrbit),
-    B (CoadjointAction g ω) F G = B ω F G
+  ∀ (g : RigidMotion) (F G : Functional) (ω : CoadjointOrbit),
+    B (CoadjointAction g ω) (pushforward g F) (pushforward g G) = B ω F G
+
+/-- (C1) written out with `R`, `a` and the fields: for every `R ∈ SO(3)` and `a ∈ ℝ³`, every orbit
+point `gω` with `gω(x) = R ω(R⁻¹(x - a))` and all functionals `gF`, `gG` with
+`gF(η) = F(ζ)`, `gG(η) = G(ζ)` whenever `ζ(x) = R⁻¹ η(R x + a)`, `B(gω, gF, gG) = B(ω, F, G)`. -/
+public theorem invariantUnderCoadjointAction_iff
+    (B : CoadjointOrbit → Functional → Functional → ℝ) :
+    InvariantUnderCoadjointAction B ↔
+      ∀ (R : T3 ≃ₗᵢ[ℝ] T3) (a : T3), LinearMap.det (R.toLinearEquiv : T3 →ₗ[ℝ] T3) = 1 →
+        ∀ (ω gω : CoadjointOrbit) (F G gF gG : Functional),
+          (∀ x, gω.val x = R (ω.val (R.symm (x - a)))) →
+          (∀ η ζ : CoadjointOrbit, (∀ x, ζ.val x = R.symm (η.val (R x + a))) →
+            gF η = F ζ ∧ gG η = G ζ) →
+          B gω gF gG = B ω F G := by
+  constructor
+  · intro h R a hdet ω gω F G gF gG hgω hrel
+    let g : RigidMotion := ⟨R, hdet, a⟩
+    have e1 : gω = CoadjointAction g ω :=
+      CoadjointOrbit.ext_val (funext fun x => by rw [hgω]; rfl)
+    have e2 : gF = pushforward g F :=
+      funext fun η => (hrel η (CoadjointAction g.inv η) (coadjointAction_inv_val g η)).1
+    have e3 : gG = pushforward g G :=
+      funext fun η => (hrel η (CoadjointAction g.inv η) (coadjointAction_inv_val g η)).2
+    rw [e1, e2, e3]
+    exact h g F G ω
+  · intro h g F G ω
+    refine h g.R g.a g.det_R ω (CoadjointAction g ω) F G (pushforward g F) (pushforward g G)
+      (fun x => rfl) (fun η ζ hζ => ?_)
+    have hz : CoadjointAction g.inv η = ζ :=
+      CoadjointOrbit.ext_val (funext fun x => by rw [coadjointAction_inv_val, hζ])
+    exact ⟨by simp only [pushforward, hz], by simp only [pushforward, hz]⟩
 
 @[expose] public def DegenerateWRTKineticEnergy (B : CoadjointOrbit → Functional → Functional → ℝ) : Prop :=
   -- (C2): The correction is degenerate with respect to the kinetic-energy Hamiltonian H.
@@ -971,17 +1000,12 @@ See the comment in Uniqueness.lean for the move rationale and non-circularity.
 -- (5-step uniqueness block moved to Uniqueness.lean to match the low-sorry modular organization from ns_lean_local_clean. This drastically cuts schematic True and kernel issues in this file. See Uniqueness.lean for the moved code.)
 
 
-/-! ## Invariance (C1) — skeleton -/
+/-! ## Invariance (C1)
 
-/-- C1 for the current `CoadjointAction` (identity on the orbit). The SDiff
-pushforward transcription replaces this proof, not the statement. -/
-theorem tether_coadjoint_invariance
-    (_g : T3 → T3) (F G : Functional) (ω : CoadjointOrbit) :
-    TetherKernel kappa (CoadjointAction _g ω) F G = TetherKernel kappa ω F G := by
-  simp [CoadjointAction]
-
-public theorem tetherKernel_C1 : InvariantUnderCoadjointAction (TetherKernel kappa) :=
-  tether_coadjoint_invariance
+With the rigid-motion action, no theorem here states that `TetherKernel` satisfies (C1):
+`TetherKernel` depends on `FunctionalDerivative`, a `Classical.choose` among non-unique Gâteaux
+representatives, and the chosen representative at `g·ω` is not related to the one at `ω`.
+(`P1ClassEmptiness`: if `TetherKernel` polarizes, it is `0`, and then it satisfies (C1).) -/
 
 /-- Explicit conjectured invariance under an arbitrary volume-preserving
 diffeomorphism pushforward action `act : (T3 → T3) → CoadjointOrbit → CoadjointOrbit`

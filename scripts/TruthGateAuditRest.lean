@@ -33,6 +33,7 @@ def locks : List (String × Name) :=
   [("casimir", `FrohmanianSymplecticTether.PaperStatements.casimir_nondegeneracy),
    ("polarization", `FrohmanianSymplecticTether.PaperStatements.polarization_from_diagonal_agreement),
    ("p1class", `FrohmanianSymplecticTether.FinalProductTheorem.p1_hypothesis_class_nonempty_iff),
+   ("polzero", `FrohmanianSymplecticTether.P1ClassEmptiness.p1_class_and_polarization),
    ("young", `AnalyticPipeline.youngs_absorption_elimination)]
 
 def nm (s : String) : Name := Name.mkStr `TruthGateRest s

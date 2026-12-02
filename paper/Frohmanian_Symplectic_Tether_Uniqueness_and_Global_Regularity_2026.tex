@@ -15,7 +15,7 @@
   linkcolor=blue!60!black,
   citecolor=blue!60!black,
   urlcolor=blue!60!black,
-  pdftitle={The Frohmanian Symplectic Tether: Canonical Uniqueness on Coadjoint Orbits of SDiff(T3), Non-Degenerate Casimir Coupling, and Conditional Global Regularity via Quartic Young Absorption in Lean 4},
+  pdftitle={The Frohmanian Symplectic Tether: Canonical Uniqueness on Divergence-Free Vorticity Fields on R3, Non-Degenerate Casimir Coupling, and Conditional Global Regularity via Quartic Young Absorption in Lean 4},
   pdfauthor={Benjamin Stanley Frohman}
 }
 
@@ -43,7 +43,7 @@
 \newtheorem{hypothesis}[theorem]{Conditional Flow Hypothesis}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{\textbf{The Frohmanian Symplectic Tether: Canonical Uniqueness on Coadjoint Orbits of $\mathrm{SDiff}(\mathbb{T}^3)$, Non-Degenerate Casimir Coupling, and Conditional Global Regularity via Quartic Young Absorption in Lean 4}}
+\title{\textbf{The Frohmanian Symplectic Tether: Canonical Uniqueness on Divergence-Free Vorticity Fields on $\mathbb{R}^3$, Non-Degenerate Casimir Coupling, and Conditional Global Regularity via Quartic Young Absorption in Lean 4}}
 
 \author{\textbf{Benjamin Stanley Frohman}\\
 ORCID: \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}\\
@@ -57,7 +57,7 @@ ORCID: \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}\\
 \begin{abstract}
 \textbf{Conditional result. Not a Clay Millennium claim.} Nothing here proves global regularity for the 3D Navier--Stokes equations.
 
-We formalize in Lean~4 (\texttt{leanprover/lean4:v4.30.0-rc1}, Mathlib commit \texttt{0c154d6}; 547 \texttt{theorem}/\texttt{lemma} declarations in the 23 modules of the \texttt{FrohmanianSymplecticTether} library, comment-aware source count; no \texttt{sorry}; only the axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) the \emph{Frohmanian Symplectic Tether}, a Casimir-coupled metriplectic extension of Arnold's Lie--Poisson bracket on the dual Lie algebra of volume-preserving diffeomorphisms:
+We formalize in Lean~4 (\texttt{leanprover/lean4:v4.30.0-rc1}, Mathlib commit \texttt{0c154d6}; 573 \texttt{theorem}/\texttt{lemma} declarations in the 26 modules of the \texttt{FrohmanianSymplecticTether} library, comment-aware source count; no \texttt{sorry}; only the axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) the \emph{Frohmanian Symplectic Tether}, a Casimir-coupled metriplectic extension of Arnold's Lie--Poisson bracket on the dual Lie algebra of volume-preserving diffeomorphisms:
 \[
   \{F, G\}_{\mathrm{FT}}(\omega) = \{F, G\}_{\mathrm{LP}}(\omega) - \kappa\,\mathcal{K}_{\mathrm{FT}}(\delta F, \delta G; \omega), \qquad \kappa > 0,
 \]
@@ -91,15 +91,15 @@ Neither fact is a regularity theorem for general data, and no theorem in this de
 
 \section{Introduction and Single-Sentence Final Product Form ($P_1 \wedge P_2 \wedge P_3 \wedge P_4$)}\label{sec:product}
 
-In Arnold's geometric formulation of ideal incompressible hydrodynamics \cite{Arnold1966}, Euler's equation on the 3-torus $\mathbb{T}^3$ is a Hamiltonian flow on dual coadjoint orbits of the volume-preserving diffeomorphism group $\mathrm{SDiff}(\mathbb{T}^3)$ with respect to the Kirillov--Kostant--Souriau / Lie--Poisson bracket $\{F, G\}_{\mathrm{LP}}(\omega) = \int_{\mathbb{T}^3} \langle \omega, [\delta F, \delta G] \rangle\,dx$. In \texttt{FrohmanianSymplecticTether/FinalProductTheorem.lean}, a 4-conjunct product theorem packages polarization-from-diagonal-agreement, metriplectic Casimir coupling, quartic $4=4$ Young absorption, and a Lyapunov ODE ceiling into a single statement. Every hypothesis Lean uses in the four conjuncts is stated in the theorem below.
+In Arnold's geometric formulation of ideal incompressible hydrodynamics \cite{Arnold1966}, Euler's equation on the 3-torus $\mathbb{T}^3$ is a Hamiltonian flow on dual coadjoint orbits of the volume-preserving diffeomorphism group $\mathrm{SDiff}(\mathbb{T}^3)$ with respect to the Kirillov--Kostant--Souriau / Lie--Poisson bracket $\{F, G\}_{\mathrm{LP}}(\omega) = \int_{\mathbb{T}^3} \langle \omega, [\delta F, \delta G] \rangle\,dx$. This paper and its Lean development work on $\mathbb{R}^3$, not on $\mathbb{T}^3$: Lean's \texttt{T3} is $\mathbb{R}^3$ with Lebesgue measure. In \texttt{FrohmanianSymplecticTether/FinalProductTheorem.lean}, a 4-conjunct product theorem packages polarization-from-diagonal-agreement, metriplectic Casimir coupling, quartic $4=4$ Young absorption, and a Lyapunov ODE ceiling into a single statement. Every hypothesis Lean uses in the four conjuncts is stated in the theorem below.
 
 \subsection{Single-Sentence English Prose Statement}
 \begin{theorem}[Master Product Theorem: \texttt{frohmanian\_metriplectic\_system\_canonical\_uniqueness\_and\_global\_regularity\_product\_theorem}]
-Fix $\kappa>0$. Points $x$ range over Lean's \texttt{T3}, which is $\mathbb{R}^3$ with Lebesgue measure; all integrals are over \texttt{T3}. An orbit point $\omega$ is a field $\omega:\texttt{T3}\to\mathbb{R}^3$ with $\operatorname{div}\omega=0$ everywhere (\texttt{CoadjointOrbit}); a functional is a map $F$ from orbit points to $\mathbb{R}$, and $F+G$ is the pointwise sum. Write $\delta F(\omega)$ for \texttt{FunctionalDerivative}~$F$~$\omega$, $u_\omega$ for \texttt{velocity\_from\_vorticity}~$\omega$, $\Pi_u v=v-\bigl(\int\langle v,u\rangle\big/\int\|u\|^2\bigr)u$ for \texttt{Pi\_u}, $H$ for \texttt{KineticEnergyHamiltonian}, $g\cdot\omega$ for \texttt{CoadjointAction}~$g$~$\omega$ (defined to be $\omega$), $\{F,G\}(\omega)$ for \texttt{ClassicalBracket}~$F$~$G$~$\omega$, and
+Fix $\kappa>0$. Points $x$ range over Lean's \texttt{T3}, which is $\mathbb{R}^3$ with Lebesgue measure; all integrals are over \texttt{T3}. An orbit point $\omega$ is a field $\omega:\texttt{T3}\to\mathbb{R}^3$ whose coordinates are differentiable at every point, with $\operatorname{div}\omega=0$ everywhere (\texttt{CoadjointOrbit}); a functional is a map $F$ from orbit points to $\mathbb{R}$, and $F+G$ is the pointwise sum. Write $\delta F(\omega)$ for \texttt{FunctionalDerivative}~$F$~$\omega$, $u_\omega$ for \texttt{velocity\_from\_vorticity}~$\omega$, $\Pi_u v=v-\bigl(\int\langle v,u\rangle\big/\int\|u\|^2\bigr)u$ for \texttt{Pi\_u}, $H$ for \texttt{KineticEnergyHamiltonian}, and $\{F,G\}(\omega)$ for \texttt{ClassicalBracket}~$F$~$G$~$\omega$. A rigid motion $g=(R,a)$ is a pair of $R\in SO(3)$, a linear isometry of $\mathbb{R}^3$ with $\det R=1$, and $a\in\mathbb{R}^3$; $g\cdot\omega$ is the orbit point $(g\cdot\omega)(x)=R\,\omega(R^{-1}(x-a))$ (\texttt{CoadjointAction}~$g$~$\omega$), and $g_*F$ is the functional $(g_*F)(\eta)=F(g^{-1}\cdot\eta)$, where $(g^{-1}\cdot\eta)(x)=R^{-1}\eta(Rx+a)$. Write
 \[
 \mathcal{T}_\kappa(\omega,F,G)=-\kappa\int\|\omega(x)\|^2\,\bigl\langle\Pi_{u_\omega}\delta F(\omega)(x),\,\Pi_{u_\omega}\delta G(\omega)(x)\bigr\rangle\,dx
 \]
-for \texttt{TetherKernel}~$\kappa$. For a map $B$ sending an orbit point and two functionals to a real number, consider the conditions: (Sym) $B(\omega,F,G)=B(\omega,G,F)$; (C1) $B(g\cdot\omega,F,G)=B(\omega,F,G)$ for every $g:\texttt{T3}\to\texttt{T3}$; (C2) $B(\omega,F,H)=0$; (C3) $B(\omega,F,F)\le-\kappa\int\|\omega(x)\|^2\|\Pi_{u_\omega}\delta F(\omega)(x)\|^2\,dx$; (Sat) $B(\omega,F,F)=\mathcal{T}_\kappa(\omega,F,F)$; (Pol) $2B(\omega,F,G)=B(\omega,F+G,F+G)-B(\omega,F,F)-B(\omega,G,G)$; each for all $\omega,F,G$. Then the following hold.
+for \texttt{TetherKernel}~$\kappa$. For a map $B$ sending an orbit point and two functionals to a real number, consider the conditions: (Sym) $B(\omega,F,G)=B(\omega,G,F)$; (C1) $B(g\cdot\omega,g_*F,g_*G)=B(\omega,F,G)$ for every rigid motion $g$; (C2) $B(\omega,F,H)=0$; (C3) $B(\omega,F,F)\le-\kappa\int\|\omega(x)\|^2\|\Pi_{u_\omega}\delta F(\omega)(x)\|^2\,dx$; (Sat) $B(\omega,F,F)=\mathcal{T}_\kappa(\omega,F,F)$; (Pol) $2B(\omega,F,G)=B(\omega,F+G,F+G)-B(\omega,F,F)-B(\omega,G,G)$; each for all $\omega,F,G$. Then the following hold.
 
 \textbf{(P$_1$)} (a) If $B$ satisfies (Sym), (C1), (C2), (C3), (Sat) and (Pol), and $\mathcal{T}_\kappa$ satisfies (Pol), then $B(\omega,F,G)=\mathcal{T}_\kappa(\omega,F,G)$ for all $\omega,F,G$. (b) If $B$ satisfies (Sat) and (Pol), and $\mathcal{T}_\kappa$ satisfies (Pol), then $B(\omega,F,G)=\mathcal{T}_\kappa(\omega,F,G)$ for all $\omega,F,G$. (c) If $\alpha$ maps an orbit point and a point of \texttt{T3} to a real number, $B(\omega,F,G)=\int\alpha(\omega,x)\langle\Pi_{u_\omega}\delta F(\omega)(x),\Pi_{u_\omega}\delta G(\omega)(x)\rangle\,dx$ for all $\omega,F,G$, and $\alpha(\omega,x)=-\kappa\|\omega(x)\|^2$ for all $\omega,x$, then $B(\omega,F,G)=\mathcal{T}_\kappa(\omega,F,G)$ for all $\omega,F,G$. (d) If $c\neq0$, $\omega'$ is an orbit point with $\omega'(x)=c\,\omega(x)$ for all $x$, $\delta F(\omega')=\delta F(\omega)$ and $\delta G(\omega')=\delta G(\omega)$, then $\mathcal{T}_\kappa(\omega',F,G)=c^2\,\mathcal{T}_\kappa(\omega,F,G)$.
 
@@ -113,8 +113,11 @@ for \texttt{TetherKernel}~$\kappa$. For a map $B$ sending an orbit point and two
 \begin{proposition}[\texttt{p1\_hypothesis\_class\_nonempty\_iff}]\label{prop:p1-class}
 For every $\kappa\in\mathbb{R}$, there is a map $B$ satisfying all hypotheses of (P$_1$)(a) if and only if $\mathcal{T}_\kappa$ satisfies (C2) and (Pol).
 \end{proposition}
-\begin{remark}[Open item: the coadjoint action in (C1)]\label{rem:c1-open}
-This item is open. In the Lean development \texttt{CoadjointAction}~$g$~$\omega$ is defined to be $\omega$ for every $g$. It is a stand-in, not the coadjoint action of $\mathrm{SDiff}$. With this definition (C1) reads $B(\omega,F,G)=B(\omega,F,G)$ and holds for every $B$, so (C1) carries no content in (P$_1$)(a) (hence none in Proposition~\ref{prop:p1-class}). Which invariance (C1) is meant to state, for example invariance under the rigid motions of $\mathbb{R}^3$ or under every volume-preserving map, remains open: the author has not fixed it. For a genuine coadjoint action, whether the hypothesis class of (P$_1$)(a) is empty or nonempty is not decided in Lean and is not claimed here. The Lean development also contains no theorem that $\mathcal{T}_\kappa$ satisfies (C2) and (Pol), and none that it fails them, so nonemptiness for the stand-in action is not decided either (Proposition~\ref{prop:p1-class} is an equivalence, not an existence statement).
+\begin{proposition}[\texttt{p1\_class\_and\_polarization}]\label{prop:pol-zero}
+For every $\kappa\in\mathbb{R}$: $\mathcal{T}_\kappa$ satisfies (Pol) if and only if $\mathcal{T}_\kappa(\omega,F,G)=0$ for all $\omega,F,G$; and there is a map $B$ satisfying all hypotheses of (P$_1$)(a) if and only if $\mathcal{T}_\kappa(\omega,F,G)=0$ for all $\omega,F,G$.
+\end{proposition}
+\begin{remark}[Status of (C1) and of the hypothesis class of (P$_1$)(a)]\label{rem:c1-open}
+(C1) is equivariance under the rigid motions of $\mathbb{R}^3$, $g\cdot\omega(x)=R\,\omega(R^{-1}(x-a))$ with $R\in SO(3)$; this is the coadjoint action of $\mathrm{SDiff}$ restricted to the rigid motions, and the action of all of $\mathrm{SDiff}$ is not formalized. Orbit points are required to have differentiable coordinates so that rigid motions map orbit points to orbit points. The Lean development contains no proof that $\mathcal{T}_\kappa(\omega,F,G)=0$ for all $\omega,F,G$ and none that $\mathcal{T}_\kappa(\omega,F,G)\neq0$ for some $\omega,F,G$: $\delta F(\omega)$ is chosen by \texttt{Classical.choose} among G\^ateaux representatives, which are not unique. So, by Proposition~\ref{prop:pol-zero}, whether the hypothesis class of (P$_1$)(a) is empty or nonempty is not decided, and neither is claimed here.
 \end{remark}
 (P$_1$)(b) shows that (Sym), (C1), (C2) and (C3) are not used in (P$_1$)(a).
 
@@ -153,7 +156,7 @@ public theorem frohmanian_metriplectic_system_canonical_uniqueness_and_global_re
 
 \begin{table}[htbp]
 \centering
-\caption{Summary of proved results in \texttt{FrohmanianSymplecticTether} (547 source \texttt{theorem}/\texttt{lemma} declarations, 0 \texttt{sorry}). ``Unconditional'' means no hypotheses beyond those in the displayed statement.}
+\caption{Summary of proved results in \texttt{FrohmanianSymplecticTether} (573 source \texttt{theorem}/\texttt{lemma} declarations, 0 \texttt{sorry}). ``Unconditional'' means no hypotheses beyond those in the displayed statement.}
 \label{tab:repo2-status}
 \small
 \begin{tabular}{p{0.36\textwidth}p{0.20\textwidth}p{0.36\textwidth}}
@@ -177,7 +180,7 @@ public theorem frohmanian_metriplectic_system_canonical_uniqueness_and_global_re
 
 \section{Construction and Non-Degenerate Casimir Coupling of $\mathcal{K}_{\mathrm{FT}}$}\label{sec:casimir}
 
-Let $\mathfrak{g} = \mathfrak{X}_{\mathrm{div}}(\mathbb{T}^3)$ denote the Lie algebra of smooth divergence-free vector fields on $\mathbb{T}^3$, and identify $\mathfrak{g}^*$ with vorticity fields $\omega = \nabla \times u$. At each point $x \in \mathbb{T}^3$, the orthogonal projection onto the subspace orthogonal to $\delta C(\omega)(x) = \omega(x) \in \mathbb{R}^3$ is defined in \texttt{CasimirCoupling.lean} (\texttt{casimirPerp}) by
+Let $\mathfrak{g} = \mathfrak{X}_{\mathrm{div}}(\mathbb{R}^3)$ denote the Lie algebra of smooth divergence-free vector fields on $\mathbb{R}^3$, and identify $\mathfrak{g}^*$ with vorticity fields $\omega = \nabla \times u$. At each point $x \in \mathbb{R}^3$, the orthogonal projection onto the subspace orthogonal to $\delta C(\omega)(x) = \omega(x) \in \mathbb{R}^3$ is defined in \texttt{CasimirCoupling.lean} (\texttt{casimirPerp}) by
 \begin{equation}
   P_{\delta C}^\perp(v)(x) = v(x) - \frac{\langle v(x), \omega(x) \rangle}{\|\omega(x)\|^2}\,\omega(x) \quad (\text{with } P_{\delta C}^\perp(v)(x) = v(x) \text{ if } \omega(x) = 0).
   \label{eq:proj-casimir}
@@ -188,7 +191,7 @@ In Lean, $x$ ranges over \texttt{T3}, which is $\mathbb{R}^3$ with Lebesgue meas
 For $\nu > 0$ and $C_{\mathrm{CZ}} = 3/2$, define the canonical coupling constant and symmetric bilinear kernel:
 \begin{align}
   \kappa(\nu) &= \frac{27 C_{\mathrm{CZ}}^4}{4 \nu^3} = \frac{2187}{64 \nu^3} > 0, \label{eq:kappa-def}\\
-  \mathcal{K}_{\mathrm{FT}}(v, w; \omega) &= \int_{\mathbb{T}^3} \|\omega(x)\|^2 \bigl\langle P_{\delta C}^\perp v(x),\, P_{\delta C}^\perp w(x) \bigr\rangle\,dx, \label{eq:kernel-def}\\
+  \mathcal{K}_{\mathrm{FT}}(v, w; \omega) &= \int_{\mathbb{R}^3} \|\omega(x)\|^2 \bigl\langle P_{\delta C}^\perp v(x),\, P_{\delta C}^\perp w(x) \bigr\rangle\,dx, \label{eq:kernel-def}\\
   \{F, G\}_{\mathrm{FT}}(\omega) &= \{F, G\}_{\mathrm{LP}}(\omega) - \kappa(\nu)\,\mathcal{K}_{\mathrm{FT}}(\delta F(\omega), \delta G(\omega); \omega). \label{eq:bracket-def}
 \end{align}
 \end{definition}
@@ -213,7 +216,7 @@ Item~3 is the Casimir invariance of the bracket \eqref{eq:bracket-def} read at t
 In \texttt{FrohmanianSymplecticTether/Uniqueness.lean}, the statement actually proved about a general form $B$ and \texttt{TetherKernel}\,$\kappa$ is polarization from diagonal agreement, not uniqueness from C1--C3.
 
 \begin{theorem}[Polarization from diagonal agreement: \texttt{uniqueness\_of\_tether\_by\_polarization}]\label{thm:polarization}
-Let $\kappa\in\mathbb{R}$. If $B$ agrees with $T=\texttt{TetherKernel}\,\kappa$ on the diagonal ($B(\omega,F,F)=T(\omega,F,F)$ for every $\omega,F$) and both $B$ and $T$ satisfy the polarization identity $2B(\omega,F,G)=B(\omega,F+G,F+G)-B(\omega,F,F)-B(\omega,G,G)$ (and likewise for $T$), then $B(\omega,F,G)=T(\omega,F,G)$ for every $\omega,F,G$. The class of forms satisfying symmetry, C1--C3, saturation and polarization (with polarization of \texttt{TetherKernel}\,$\kappa$) is nonempty if and only if \texttt{TetherKernel}\,$\kappa$ satisfies C2 and polarizes (\texttt{p1\_hypothesis\_class\_nonempty\_iff}); here C1 uses the stand-in action of Remark~\ref{rem:c1-open}. Separately, if $B$ is given by a kernel density $\alpha$ equal pointwise to $-\kappa\|\omega(x)\|^2$, then $B=\texttt{TetherKernel}\,\kappa$ (\texttt{uniqueness\_of\_kernel\_density}).
+Let $\kappa\in\mathbb{R}$. If $B$ agrees with $T=\texttt{TetherKernel}\,\kappa$ on the diagonal ($B(\omega,F,F)=T(\omega,F,F)$ for every $\omega,F$) and both $B$ and $T$ satisfy the polarization identity $2B(\omega,F,G)=B(\omega,F+G,F+G)-B(\omega,F,F)-B(\omega,G,G)$ (and likewise for $T$), then $B(\omega,F,G)=T(\omega,F,G)$ for every $\omega,F,G$. The class of forms satisfying symmetry, C1--C3, saturation and polarization (with polarization of \texttt{TetherKernel}\,$\kappa$) is nonempty if and only if \texttt{TetherKernel}\,$\kappa$ satisfies C2 and polarizes (\texttt{p1\_hypothesis\_class\_nonempty\_iff}); here C1 is the rigid-motion equivariance (C1) of the Master Product Theorem. Separately, if $B$ is given by a kernel density $\alpha$ equal pointwise to $-\kappa\|\omega(x)\|^2$, then $B=\texttt{TetherKernel}\,\kappa$ (\texttt{uniqueness\_of\_kernel\_density}).
 \end{theorem}
 The C1--C3 hypotheses of \texttt{uniqueness\_of\_minimal\_tether} and \texttt{uniqueness\_of\_minimal\_symmetric\_tether} are unused in their proofs. Theorem~\ref{thm:polarization} is not a uniqueness theorem from C1--C3.
 
@@ -230,32 +233,35 @@ The Young bound itself is a hypothesis; no Navier--Stokes estimate is derived fr
 
 \section{Lean 4 Kernel Audit}
 
-The Lean sources are those of the commit that carries this version of the paper; the certificate of record is the output of the repository's \texttt{certify.yml} and \texttt{kernel-certificate.yml} continuous-integration runs on that exact commit. On that source, \texttt{lake build} completes (2743 jobs) and \texttt{lake env lean AxiomAudit.lean} reports, for every compiled \texttt{theorem} constant in the \texttt{FrohmanianSymplecticTether} modules, the axioms it uses; there are 614 such constants and none uses an axiom outside \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. The 614 compiled constants exceed the 547 \texttt{theorem}/\texttt{lemma} declarations in source because the audit also counts constants generated by the compiler. The output below is from \texttt{lake env lean AxiomAudit.lean} on these sources (per-module totals and a selection of the \texttt{\#print axioms} lines); the same command runs in \texttt{certify.yml}.
+The Lean sources are those of the commit that carries this version of the paper; the certificate of record is the output of the repository's \texttt{certify.yml} and \texttt{kernel-certificate.yml} continuous-integration runs on that exact commit. On that source, \texttt{lake build} completes (2775 jobs) and \texttt{lake env lean AxiomAudit.lean} reports, for every compiled \texttt{theorem} constant in the \texttt{FrohmanianSymplecticTether} modules, the axioms it uses; there are 650 such constants and none uses an axiom outside \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. The 650 compiled constants exceed the 573 \texttt{theorem}/\texttt{lemma} declarations in source because the audit also counts constants generated by the compiler. The output below is from \texttt{lake env lean AxiomAudit.lean} on these sources (per-module totals and a selection of the \texttt{\#print axioms} lines); the same command runs in \texttt{certify.yml}.
 
 \begin{lstlisting}[language=Lean4,caption={Output of \texttt{lake env lean AxiomAudit.lean} (excerpt; long names wrap).},breaklines=true]
 FrohmanianSymplecticTether.ForMathlib.Projection: theorems=7 nonstandard=0
 FrohmanianSymplecticTether.IndependentMajorant: theorems=2 nonstandard=0
-FrohmanianSymplecticTether.GlobalRegularity: theorems=11 nonstandard=0
-FrohmanianSymplecticTether.UniquenessC123: theorems=7 nonstandard=0
-FrohmanianSymplecticTether.NS_Equations: theorems=148 nonstandard=0
-FrohmanianSymplecticTether.ArnoldGeometric: theorems=43 nonstandard=0
-FrohmanianSymplecticTether.FinalProductTheorem: theorems=29 nonstandard=0
-FrohmanianSymplecticTether.VelocityTether: theorems=28 nonstandard=0
-FrohmanianSymplecticTether.AnalyticPipeline: theorems=14 nonstandard=0
-FrohmanianSymplecticTether.Uniqueness: theorems=19 nonstandard=0
 FrohmanianSymplecticTether.TetheredLyapunov: theorems=58 nonstandard=0
-FrohmanianSymplecticTether.SymplecticTether: theorems=37 nonstandard=0
+FrohmanianSymplecticTether.Uniqueness: theorems=18 nonstandard=0
 FrohmanianSymplecticTether.Stage6Calculus: theorems=16 nonstandard=0
 FrohmanianSymplecticTether.ForMathlib.PiUL2: theorems=11 nonstandard=0
-FrohmanianSymplecticTether.ForMathlib.Leray: theorems=9 nonstandard=0
 FrohmanianSymplecticTether.ClosureBlueprint: theorems=22 nonstandard=0
+FrohmanianSymplecticTether.ForMathlib.Leray: theorems=9 nonstandard=0
 FrohmanianSymplecticTether.FieldMetriplectic: theorems=100 nonstandard=0
+FrohmanianSymplecticTether.TetherPolarization: theorems=6 nonstandard=0
+FrohmanianSymplecticTether.P1ClassEmptiness: theorems=3 nonstandard=0
+FrohmanianSymplecticTether.RigidMotionDivergence: theorems=10 nonstandard=0
+FrohmanianSymplecticTether.GlobalRegularity: theorems=11 nonstandard=0
+FrohmanianSymplecticTether.ArnoldGeometric: theorems=62 nonstandard=0
+FrohmanianSymplecticTether.NS_Equations: theorems=148 nonstandard=0
+FrohmanianSymplecticTether.UniquenessC123: theorems=7 nonstandard=0
+FrohmanianSymplecticTether.FinalProductTheorem: theorems=29 nonstandard=0
+FrohmanianSymplecticTether.VelocityTether: theorems=27 nonstandard=0
+FrohmanianSymplecticTether.AnalyticPipeline: theorems=14 nonstandard=0
+FrohmanianSymplecticTether.SymplecticTether: theorems=37 nonstandard=0
 FrohmanianSymplecticTether.C2Analysis: theorems=18 nonstandard=0
 FrohmanianSymplecticTether.GateauxRepresentative: theorems=17 nonstandard=0
 FrohmanianSymplecticTether.PaperStatements: theorems=2 nonstandard=0
 FrohmanianSymplecticTether.ForMathlib.LeibnizGaussian: theorems=5 nonstandard=0
 FrohmanianSymplecticTether.CasimirCoupling: theorems=11 nonstandard=0
-TOTAL theorems=614 nonstandard=0
+TOTAL theorems=650 nonstandard=0
 'AnalyticPipeline.youngs_absorption_elimination' depends on axioms: [propext, Classical.choice, Quot.sound]
 'AnalyticPipeline.comparison_ode_stability' depends on axioms: [propext, Classical.choice, Quot.sound]
 'GlobalRegularity.global_regularity_for_NS' depends on axioms: [propext, Classical.choice, Quot.sound]

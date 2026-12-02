@@ -137,7 +137,6 @@ open Lean Elab Command
 #print axioms FrohmanianTether.tetherKernelVel_quadratic_form
 #print axioms FrohmanianTether.tetherKernelVel_diag_nonpos
 #print axioms FrohmanianTether.velPointwiseDensity_strict_neg
-#print axioms FrohmanianTether.tetherKernelVel_C1
 #print axioms FrohmanianTether.tetherKernelVel_C3
 #print axioms FrohmanianTether.tetherKernelVel_feedbackAtMost
 #print axioms FrohmanianTether.tetherKernelVel_C2_at
@@ -171,3 +170,12 @@ open Lean Elab Command
 #print axioms FrohmanianSymplecticTether.CasimirCoupling.casimirKernel_diag_neg_of_defect_pos
 #print axioms FrohmanianSymplecticTether.PaperStatements.casimir_nondegeneracy
 #print axioms FrohmanianSymplecticTether.PaperStatements.polarization_from_diagonal_agreement
+#print axioms ArnoldGeometric.div_rigidVal
+#print axioms ArnoldGeometric.coadjointAction_inv_val
+#print axioms FrohmanianTether.invariantUnderCoadjointAction_iff
+#print axioms FrohmanianTether.polarizes_tetherKernel_iff
+#print axioms FrohmanianTether.tetherKernel_C1_of_polarizes
+#print axioms FrohmanianSymplecticTether.P1ClassEmptiness.p1_class_nonempty_iff_tetherKernel_eq_zero
+#print axioms FrohmanianSymplecticTether.P1ClassEmptiness.p1_class_plain_invariant_nonempty_iff
+#print axioms FrohmanianSymplecticTether.P1ClassEmptiness.p1_class_and_polarization
+#print axioms FrohmanianSymplecticTether.RigidMotionDivergence.rotation_not_div_free

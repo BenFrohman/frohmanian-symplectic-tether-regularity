@@ -9,6 +9,7 @@ module
 public import FrohmanianSymplecticTether.GlobalRegularity
 public import FrohmanianSymplecticTether.ClosureBlueprint
 public import FrohmanianSymplecticTether.Uniqueness
+public import FrohmanianSymplecticTether.TetherPolarization
 public import FrohmanianSymplecticTether.SymplecticTether
 public import FrohmanianSymplecticTether.AnalyticPipeline
 public import FrohmanianSymplecticTether.TetheredLyapunov
@@ -434,7 +435,8 @@ public theorem tetherKernel_symm (ω : CoadjointOrbit) (F G : Functional) :
 /-- **The hypothesis class of the first conjunct of (P1).** A correction `B` with symmetry,
 C1, C2, C3, saturation, polarization of `B` and polarization of `TetherKernel` exists if and
 only if `TetherKernel` itself satisfies C2 and polarizes. (Any such `B` equals `TetherKernel`;
-`TetherKernel` is symmetric, satisfies C1 because `CoadjointAction g ω = ω`, and satisfies C3
+`TetherKernel` is symmetric, satisfies C1 when it polarizes (it is then `0`,
+`tetherKernel_C1_of_polarizes`), and satisfies C3
 and saturation with equality.) -/
 public theorem p1_hypothesis_class_nonempty_iff :
     (∃ B : CoadjointOrbit → Functional → Functional → ℝ,
@@ -450,9 +452,8 @@ public theorem p1_hypothesis_class_nonempty_iff :
     rw [hBT] at h2
     exact ⟨h2, hpT⟩
   · rintro ⟨h2, hpT⟩
-    refine ⟨TetherKernel kappa, tetherKernel_symm, ?_, h2, ?_, ?_, hpT, hpT⟩
-    · intro g F G ω
-      rfl
+    refine ⟨TetherKernel kappa, tetherKernel_symm, tetherKernel_C1_of_polarizes hpT, h2, ?_, ?_,
+      hpT, hpT⟩
     · intro F ω
       exact le_of_eq (tetherKernel_quadratic_form F ω)
     · intro F ω
@@ -488,12 +489,12 @@ degree $\ge 3$ remainder. -/
   (∀ (F G : Functional) (ω : CoadjointOrbit) (c : ℝ),
     c ≠ 0 →
     FunctionalDerivative F
-      ⟨fun x => c • ω.val x, fun x => by rw [div_smul, ω.property x, mul_zero]⟩ =
+      ⟨fun x => c • ω.val x, fun x => by rw [div_smul, ω.property x, mul_zero], orbit_smul_differentiable c ω⟩ =
       FunctionalDerivative F ω →
     FunctionalDerivative G
-      ⟨fun x => c • ω.val x, fun x => by rw [div_smul, ω.property x, mul_zero]⟩ =
+      ⟨fun x => c • ω.val x, fun x => by rw [div_smul, ω.property x, mul_zero], orbit_smul_differentiable c ω⟩ =
       FunctionalDerivative G ω →
-    TetherKernel kappa ⟨fun x => c • ω.val x, fun x => by rw [div_smul, ω.property x, mul_zero]⟩ F G =
+    TetherKernel kappa ⟨fun x => c • ω.val x, fun x => by rw [div_smul, ω.property x, mul_zero], orbit_smul_differentiable c ω⟩ F G =
       c ^ 2 * TetherKernel kappa ω F G)
 
 /-- **Scaffolding (ψ-slot).** C2 fails for this form (`shear_C2_fails`); the model is `TetherKernelVel` (VelocityTether.lean). **Component $P_2$ (Exact Metriplectic Split, KKS Skew-Symmetry & Cyclic Jacobi, Casimir/Beltrami Conservation, and Strict Transverse Damping):**
