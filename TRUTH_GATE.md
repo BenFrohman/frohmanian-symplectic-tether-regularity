@@ -140,7 +140,7 @@ python3 -m unittest discover -s scripts/tests -p 'test_truth_gate_classify.py' -
 ## The locked claim of this repository
 
 * Paper: `paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex`
-* sha256: `19a91dbb4b7fa8fda6ce0461bbcf4e6a6bed9cc47e9b33c56c7302634bd74132`
+* sha256: `5edeafdc257f42234df4dfa3507317a68bcdb8aa49214e52d52c68ce8ff9c950`
 * Section: Section 1 "Introduction and Single-Sentence Final Product Form", Theorem "Master Product Theorem", all four parts (P1)-(P4)
 * Main theorem(s): `FrohmanianSymplecticTether.FinalProductTheorem.frohmanian_metriplectic_system_canonical_uniqueness_and_global_regularity_product_theorem`
 * Lock file: `TRUTH_GATE.lock`; semantics: `FrohmanianSymplecticTether/Semantics.lean`; lint vocabulary: `TRUTH_GATE.vocabulary.json`
@@ -149,11 +149,11 @@ Verbatim quote:
 
 ```
 \begin{theorem}[Master Product Theorem: \texttt{frohmanian\_metriplectic\_system\_canonical\_uniqueness\_and\_global\_regularity\_product\_theorem}]
-Fix $\kappa>0$. Points $x$ range over Lean's \texttt{T3}, which is $\mathbb{R}^3$ with Lebesgue measure; all integrals are over \texttt{T3}. An orbit point $\omega$ is a field $\omega:\texttt{T3}\to\mathbb{R}^3$ with $\operatorname{div}\omega=0$ everywhere (\texttt{CoadjointOrbit}); a functional is a map $F$ from orbit points to $\mathbb{R}$, and $F+G$ is the pointwise sum. Write $\delta F(\omega)$ for \texttt{FunctionalDerivative}~$F$~$\omega$, $u_\omega$ for \texttt{velocity\_from\_vorticity}~$\omega$, $\Pi_u v=v-\bigl(\int\langle v,u\rangle\big/\int\|u\|^2\bigr)u$ for \texttt{Pi\_u}, $H$ for \texttt{KineticEnergyHamiltonian}, $g\cdot\omega$ for \texttt{CoadjointAction}~$g$~$\omega$ (defined to be $\omega$), $\{F,G\}(\omega)$ for \texttt{ClassicalBracket}~$F$~$G$~$\omega$, and
+Fix $\kappa>0$. Points $x$ range over Lean's \texttt{T3}, which is $\mathbb{R}^3$ with Lebesgue measure; all integrals are over \texttt{T3}. An orbit point $\omega$ is a field $\omega:\texttt{T3}\to\mathbb{R}^3$ whose coordinates are differentiable at every point, with $\operatorname{div}\omega=0$ everywhere (\texttt{CoadjointOrbit}); a functional is a map $F$ from orbit points to $\mathbb{R}$, and $F+G$ is the pointwise sum. Write $\delta F(\omega)$ for \texttt{FunctionalDerivative}~$F$~$\omega$, $u_\omega$ for \texttt{velocity\_from\_vorticity}~$\omega$, $\Pi_u v=v-\bigl(\int\langle v,u\rangle\big/\int\|u\|^2\bigr)u$ for \texttt{Pi\_u}, $H$ for \texttt{KineticEnergyHamiltonian}, and $\{F,G\}(\omega)$ for \texttt{ClassicalBracket}~$F$~$G$~$\omega$. A rigid motion $g=(R,a)$ is a pair of $R\in SO(3)$, a linear isometry of $\mathbb{R}^3$ with $\det R=1$, and $a\in\mathbb{R}^3$; $g\cdot\omega$ is the orbit point $(g\cdot\omega)(x)=R\,\omega(R^{-1}(x-a))$ (\texttt{CoadjointAction}~$g$~$\omega$), and $g_*F$ is the functional $(g_*F)(\eta)=F(g^{-1}\cdot\eta)$, where $(g^{-1}\cdot\eta)(x)=R^{-1}\eta(Rx+a)$. Write
 \[
 \mathcal{T}_\kappa(\omega,F,G)=-\kappa\int\|\omega(x)\|^2\,\bigl\langle\Pi_{u_\omega}\delta F(\omega)(x),\,\Pi_{u_\omega}\delta G(\omega)(x)\bigr\rangle\,dx
 \]
-for \texttt{TetherKernel}~$\kappa$. For a map $B$ sending an orbit point and two functionals to a real number, consider the conditions: (Sym) $B(\omega,F,G)=B(\omega,G,F)$; (C1) $B(g\cdot\omega,F,G)=B(\omega,F,G)$ for every $g:\texttt{T3}\to\texttt{T3}$; (C2) $B(\omega,F,H)=0$; (C3) $B(\omega,F,F)\le-\kappa\int\|\omega(x)\|^2\|\Pi_{u_\omega}\delta F(\omega)(x)\|^2\,dx$; (Sat) $B(\omega,F,F)=\mathcal{T}_\kappa(\omega,F,F)$; (Pol) $2B(\omega,F,G)=B(\omega,F+G,F+G)-B(\omega,F,F)-B(\omega,G,G)$; each for all $\omega,F,G$. Then the following hold.
+for \texttt{TetherKernel}~$\kappa$. For a map $B$ sending an orbit point and two functionals to a real number, consider the conditions: (Sym) $B(\omega,F,G)=B(\omega,G,F)$; (C1) $B(g\cdot\omega,g_*F,g_*G)=B(\omega,F,G)$ for every rigid motion $g$; (C2) $B(\omega,F,H)=0$; (C3) $B(\omega,F,F)\le-\kappa\int\|\omega(x)\|^2\|\Pi_{u_\omega}\delta F(\omega)(x)\|^2\,dx$; (Sat) $B(\omega,F,F)=\mathcal{T}_\kappa(\omega,F,F)$; (Pol) $2B(\omega,F,G)=B(\omega,F+G,F+G)-B(\omega,F,F)-B(\omega,G,G)$; each for all $\omega,F,G$. Then the following hold.
 
 \textbf{(P$_1$)} (a) If $B$ satisfies (Sym), (C1), (C2), (C3), (Sat) and (Pol), and $\mathcal{T}_\kappa$ satisfies (Pol), then $B(\omega,F,G)=\mathcal{T}_\kappa(\omega,F,G)$ for all $\omega,F,G$. (b) If $B$ satisfies (Sat) and (Pol), and $\mathcal{T}_\kappa$ satisfies (Pol), then $B(\omega,F,G)=\mathcal{T}_\kappa(\omega,F,G)$ for all $\omega,F,G$. (c) If $\alpha$ maps an orbit point and a point of \texttt{T3} to a real number, $B(\omega,F,G)=\int\alpha(\omega,x)\langle\Pi_{u_\omega}\delta F(\omega)(x),\Pi_{u_\omega}\delta G(\omega)(x)\rangle\,dx$ for all $\omega,F,G$, and $\alpha(\omega,x)=-\kappa\|\omega(x)\|^2$ for all $\omega,x$, then $B(\omega,F,G)=\mathcal{T}_\kappa(\omega,F,G)$ for all $\omega,F,G$. (d) If $c\neq0$, $\omega'$ is an orbit point with $\omega'(x)=c\,\omega(x)$ for all $x$, $\delta F(\omega')=\delta F(\omega)$ and $\delta G(\omega')=\delta G(\omega)$, then $\mathcal{T}_\kappa(\omega',F,G)=c^2\,\mathcal{T}_\kappa(\omega,F,G)$.
 
@@ -220,7 +220,7 @@ Locked main theorems of `remaining-theorems`:
 `FrohmanianSymplecticTether.PaperStatements.polarization_from_diagonal_agreement`,
 `FrohmanianSymplecticTether.FinalProductTheorem.p1_hypothesis_class_nonempty_iff`,
 `AnalyticPipeline.youngs_absorption_elimination`.
-Paper `paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex`, sha256 `19a91dbb4b7fa8fda6ce0461bbcf4e6a6bed9cc47e9b33c56c7302634bd74132`.
+Paper `paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex`, sha256 `5edeafdc257f42234df4dfa3507317a68bcdb8aa49214e52d52c68ce8ff9c950`.
 
 The Casimir theorem now matches Lean because the missing objects were formalized, not because the
 paper was weakened: `CasimirCoupling.lean` defines the paper's $P_{\delta C}^\perp$ (`casimirPerp`),
@@ -242,8 +242,10 @@ locks carry `"certifying": false` with that single reason. Every other check of
 standard axioms only, lock regions, hashes, quotes, lock-form lint). When the author fixes the
 meaning of (C1) and it is formalized and locked, `certifying` can become true.
 
-**Pending the author's sign-off:** the 15 names of `TRUTH_GATE.vocabulary.json` (the same names, a
-subset of them, serve the new lock), the lock scope above, and the new lock itself.
+**Author's sign-off (December 1, 2026, about 8:30 PM CT).** Benjamin Stanley Frohman, in his words: "I approve the 15
+vocabulary definitions and the new lock". This covers the 15 names of `TRUTH_GATE.vocabulary.json`
+(the lock `remaining-theorems` uses ten of them with the same definitions) and the lock
+`remaining-theorems` with the scope stated above.
 
 Verbatim quotes of `remaining-theorems`:
 
@@ -265,7 +267,7 @@ Let $\kappa>0$. Points $x$ range over \texttt{T3}, which is $\mathbb{R}^3$ with 
 
 ```
 \begin{theorem}[Polarization from diagonal agreement: \texttt{uniqueness\_of\_tether\_by\_polarization}]\label{thm:polarization}
-Let $\kappa\in\mathbb{R}$. If $B$ agrees with $T=\texttt{TetherKernel}\,\kappa$ on the diagonal ($B(\omega,F,F)=T(\omega,F,F)$ for every $\omega,F$) and both $B$ and $T$ satisfy the polarization identity $2B(\omega,F,G)=B(\omega,F+G,F+G)-B(\omega,F,F)-B(\omega,G,G)$ (and likewise for $T$), then $B(\omega,F,G)=T(\omega,F,G)$ for every $\omega,F,G$. The class of forms satisfying symmetry, C1--C3, saturation and polarization (with polarization of \texttt{TetherKernel}\,$\kappa$) is nonempty if and only if \texttt{TetherKernel}\,$\kappa$ satisfies C2 and polarizes (\texttt{p1\_hypothesis\_class\_nonempty\_iff}); here C1 uses the stand-in action of Remark~\ref{rem:c1-open}. Separately, if $B$ is given by a kernel density $\alpha$ equal pointwise to $-\kappa\|\omega(x)\|^2$, then $B=\texttt{TetherKernel}\,\kappa$ (\texttt{uniqueness\_of\_kernel\_density}).
+Let $\kappa\in\mathbb{R}$. If $B$ agrees with $T=\texttt{TetherKernel}\,\kappa$ on the diagonal ($B(\omega,F,F)=T(\omega,F,F)$ for every $\omega,F$) and both $B$ and $T$ satisfy the polarization identity $2B(\omega,F,G)=B(\omega,F+G,F+G)-B(\omega,F,F)-B(\omega,G,G)$ (and likewise for $T$), then $B(\omega,F,G)=T(\omega,F,G)$ for every $\omega,F,G$. The class of forms satisfying symmetry, C1--C3, saturation and polarization (with polarization of \texttt{TetherKernel}\,$\kappa$) is nonempty if and only if \texttt{TetherKernel}\,$\kappa$ satisfies C2 and polarizes (\texttt{p1\_hypothesis\_class\_nonempty\_iff}); here C1 is the rigid-motion equivariance (C1) of the Master Product Theorem. Separately, if $B$ is given by a kernel density $\alpha$ equal pointwise to $-\kappa\|\omega(x)\|^2$, then $B=\texttt{TetherKernel}\,\kappa$ (\texttt{uniqueness\_of\_kernel\_density}).
 \end{theorem}
 ```
 
@@ -274,6 +276,14 @@ Let $\kappa\in\mathbb{R}$. If $B$ agrees with $T=\texttt{TetherKernel}\,\kappa$ 
 ```
 \begin{proposition}[\texttt{p1\_hypothesis\_class\_nonempty\_iff}]\label{prop:p1-class}
 For every $\kappa\in\mathbb{R}$, there is a map $B$ satisfying all hypotheses of (P$_1$)(a) if and only if $\mathcal{T}_\kappa$ satisfies (C2) and (Pol).
+\end{proposition}
+```
+
+`polzero`:
+
+```
+\begin{proposition}[\texttt{p1\_class\_and\_polarization}]\label{prop:pol-zero}
+For every $\kappa\in\mathbb{R}$: $\mathcal{T}_\kappa$ satisfies (Pol) if and only if $\mathcal{T}_\kappa(\omega,F,G)=0$ for all $\omega,F,G$; and there is a map $B$ satisfying all hypotheses of (P$_1$)(a) if and only if $\mathcal{T}_\kappa(\omega,F,G)=0$ for all $\omega,F,G$.
 \end{proposition}
 ```
 
@@ -289,3 +299,56 @@ Let $C_{\mathrm{CZ}}=\texttt{CalderonZygmundConstant3D}$, which equals $3/2$ (\t
 The Young bound itself is a hypothesis; no Navier--Stokes estimate is derived from it here.
 \end{theorem}
 ```
+
+## Update (2026-12-02): the real rigid-motion action; new lock pending the author's sign-off
+
+The author's instruction (December 2, 2026, about 3:02 AM CT), in his words: "Replace coadjoint with
+the real thing and take off the truth gate. Merge the passing repos." The replacement is done. The
+truth gate is not removed, disabled or changed: no check, script phase or exemption was altered, and
+whether to change the gate is the author's separate decision.
+
+**What changed in Lean.**
+
+* `CoadjointAction g ω` is now the real rigid-motion action, $(g\cdot\omega)(x)=R\,\omega(R^{-1}(x-a))$
+  for a `RigidMotion` $g=(R,a)$, $R$ a linear isometry of $\mathbb{R}^3$ with $\det R=1$, $a\in\mathbb{R}^3$.
+  `div_rigidVal` proves the image is divergence-free (trace of $R A R^{-1}$ equals trace of $A$).
+* `CoadjointOrbit` now also requires every coordinate of $\omega$ to be differentiable at every point.
+  Without it rigid motions do not act: `rotation_not_div_free` (module `RigidMotionDivergence`) gives a
+  field with $\operatorname{div}=0$ everywhere whose rotation by $\pi/4$ has divergence $-1/2$ at the
+  origin. **This changes an approved vocabulary definition and needs the author's sign-off.**
+* (C1) is equivariance: `InvariantUnderCoadjointAction B` is
+  $B(g\cdot\omega,g_*F,g_*G)=B(\omega,F,G)$ with $(g_*F)(\eta)=F(g^{-1}\cdot\eta)$ (`pushforward`).
+  The paper states the same. The action of all of SDiff is not formalized.
+* `tether_coadjoint_invariance`, `tetherKernel_C1` and `tetherKernelVel_C1` were deleted: with the real
+  action they are not proved, because $\delta F$ is a `Classical.choose` among non-unique Gateaux
+  representatives. `c1_c3_not_unique`, `scaled_tether_admissible`, `c1_c3_not_unique_vel` and
+  `c1_c3_not_unique_vel_of_curl` now take (C1) for `TetherKernel κ` as a hypothesis.
+* New, proved with standard axioms only: `polarizes_tetherKernel_iff` ($\mathcal{T}_\kappa$ satisfies
+  (Pol) iff $\mathcal{T}_\kappa=0$), `tetherKernel_C1_of_polarizes`, and module `P1ClassEmptiness`:
+  `p1_class_nonempty_iff_tetherKernel_eq_zero` (equivariant (C1)),
+  `p1_class_plain_invariant_nonempty_iff` (plain invariance $B(g\cdot\omega,F,G)=B(\omega,F,G)$) and
+  `p1_class_and_polarization`, which is Proposition `prop:pol-zero` of the paper.
+
+**The emptiness question (Steps A and B).** The class of (P1)(a) is nonempty iff
+$\mathcal{T}_\kappa=0$, under both forms of (C1). So emptiness is equivalent to
+`∃ ω F G, TetherKernel κ ω F G ≠ 0` and nonemptiness to `TetherKernel κ = 0`. Lean proves neither:
+both depend on which representative `Classical.choose` returns in `FunctionalDerivative`. Neither
+emptiness nor nonemptiness is claimed; the paper says so in Remark `rem:c1-open`.
+
+**The new lock.** The main lock's `paper_claim` states (C1) relationally (rotation $R$, $\det R=1$,
+translation $a$, the moved point $g\omega$ and functionals $gF$, $gG$ given pointwise), independently
+of `CoadjointAction`/`pushforward`; `invariantUnderCoadjointAction_iff` carries the correspondence.
+`remaining-theorems` adds the claim `polzero` with main theorem
+`FrohmanianSymplecticTether.P1ClassEmptiness.p1_class_and_polarization`. The lock regions, quotes and
+paper sha256 were updated to the new text.
+
+**Why `certifying` stays false.** The author's sign-off of December 1 covers the earlier lock and the
+earlier `CoadjointOrbit`. The new lock text and the changed `CoadjointOrbit` definition have no
+sign-off in his own words yet, so both locks carry `"certifying": false` with that reason, and the
+truth gate stays red until he approves or changes them.
+
+**Author's sign-off (December 3, 2026, 12:30 AM CT).** Benjamin Stanley Frohman, in his words: "I approve
+the new (C1) lock and the differentiable CoadjointOrbit". This covers the main lock with (C1) as
+rigid-motion equivariance under the real action, the changed `CoadjointOrbit` (differentiable
+coordinates), and the lock `remaining-theorems` with the claim `polzero`, as stated in the update of
+2026-12-02 above. Both locks now carry `"certifying": true`. No check of the gate was changed.

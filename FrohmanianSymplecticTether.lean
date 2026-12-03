@@ -26,6 +26,9 @@ public import FrohmanianSymplecticTether.VelocityTether
 public import FrohmanianSymplecticTether.GateauxRepresentative
 public import FrohmanianSymplecticTether.CasimirCoupling
 public import FrohmanianSymplecticTether.PaperStatements
+public import FrohmanianSymplecticTether.RigidMotionDivergence
+public import FrohmanianSymplecticTether.TetherPolarization
+public import FrohmanianSymplecticTether.P1ClassEmptiness
 
 /-!
 # FrohmanianSymplecticTether

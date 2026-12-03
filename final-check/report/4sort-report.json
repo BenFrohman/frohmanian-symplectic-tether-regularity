@@ -1,16 +1,16 @@
 {
  "meta": {
   "repo": "symp",
-  "commit": "c386b2f54c931f6d64f14f76de80a04f86e7e2c2",
+  "commit": "f16c3ee9fcdc3a46665fa997d5fd32a63e24edd7",
   "paper": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex",
-  "paper_sha256": "19a91dbb4b7fa8fda6ce0461bbcf4e6a6bed9cc47e9b33c56c7302634bd74132",
+  "paper_sha256": "5edeafdc257f42234df4dfa3507317a68bcdb8aa49214e52d52c68ce8ff9c950",
   "claim_map": "final-check/claim-map.json",
-  "claim_map_sha256": "9c0ce26601cf8898f15cd3d26a799076a20b058a09319eedb86d6631d5bb6fa0",
+  "claim_map_sha256": "33300c8f96e98312a15a39bc317dc4ae0ee5ad632dcee20ba2616cb1472df60d",
   "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
   "lake_manifest_sha256": "b81d814b7d2d2d2821b03ed679324d5e7ec7da674e0a977352d01c88cbe8ccb8",
   "lean_queried": true,
   "lean_status_source": "live Lean query on the built oleans",
-  "generated": "2026-12-01 16:39:20 CST",
+  "generated": "2026-12-02 03:26:41 CST",
   "verdict": "PASS",
   "counts": {
    "OVERCLAIM": 0,
@@ -19,7 +19,7 @@
    "UNMAPPED": 0,
    "UNJUDGED": 0,
    "MAP-ORPHAN": 0,
-   "PROVED": 5,
+   "PROVED": 6,
    "EXTERNAL": 0,
    "NOT-CLAIMED": 1
   },
@@ -31,12 +31,12 @@
  },
  "claims": [
   {
-   "id": "nolabel:theorem:5a8d089f4a29",
+   "id": "nolabel:theorem:8fe74a1afcf4",
    "kind": "theorem",
    "title": "Master Product Theorem: \\texttt{frohmanian\\_metriplectic\\_system\\_canonical\\_uniqueness\\_and\\_global\\_regularity\\_product\\_theorem}",
    "where": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex:97",
-   "statement": "[Master Product Theorem: \\texttt{frohmanian\\_metriplectic\\_system\\_canonical\\_uniqueness\\_and\\_global\\_regularity\\_product\\_theorem}] Fix $\\kappa>0$. Points $x$ range over Lean's \\texttt{T3}, which is $\\mathbb{R}^3$ with Lebesgue measure; all integrals are over \\texttt{T3}. An orbit point $\\omega$ is a field $\\omega:\\texttt{T3}\\to\\mathbb{R}^3$ with $\\operatorname{div}\\omega=0$ everywhere (\\texttt{CoadjointOrbit}); a functional is a map $F$ from orbit points to $\\mathbb{R}$, and $F+G$ is the pointwise sum. Write $\\delta F(\\omega)$ for \\texttt{FunctionalDerivative}~$F$~$\\omega$, $u_\\omega$ for \\texttt{velocity\\_from\\_vorticity}~$\\omega$, $\\Pi_u v=v-\\bigl(\\int\\langle v,u\\rangle\\big/\\int\\|u\\|^2\\bigr)u$ for \\texttt{Pi\\_u}, $H$ for \\texttt{KineticEnergyHamiltonian}, $g\\cdot\\omega$ for \\texttt{CoadjointAction}~$g$~$\\omega$ (defined to be $\\omega$), $\\{F,G\\}(\\omega)$ for \\texttt{ClassicalBracket}~$F$~$G$~$\\omega$, and \\[ \\mathcal{T}_\\kappa(\\omega,F,G)=-\\kappa\\int\\|\\omega(x)\\|^2\\,\\bigl\\langle\\Pi_{u_\\omega}\\delta F(\\omega)(x),\\,\\Pi_{u_\\omega}\\delta G(\\omega)(x)\\bigr\\rangle\\,dx \\] for \\texttt{TetherKernel}~$\\kappa$. For a map $B$ sending an orbit point and two functionals to a real number, consider the conditions: (Sym) $B(\\omega,F,G)=B(\\omega,G,F)$; (C1) $B(g\\cdot\\omega,F,G)=B(\\omega,F,G)$ for every $g:\\texttt{T3}\\to\\texttt{T3}$; (C2) $B(\\omega,F,H)=0$; (C3) $B(\\omega,F,F)\\le-\\kappa\\int\\|\\omega(x)\\|^2\\|\\Pi_{u_\\omega}\\delta F(\\omega)(x)\\|^2\\,dx$; (Sat) $B(\\omega,F,F)=\\mathcal{T}_\\kappa(\\omega,F,F)$; (Pol) $2B(\\omega,F,G)=B(\\omega,F+G,F+G)-B(\\omega,F,F)-B(\\omega,G,G)$; each for all $\\omega,F,G$. Then the following hold. \\textbf{(P$_1$)} (a) If $B$ satisfies (Sym), (C1), (C2), (C3), (Sat) and (Pol), and $\\mathcal{T}_\\kappa$ satisfies (Pol), then $B(\\omega,F,G)=\\mathcal{T}_\\kappa(\\omega,F,G)$ for all $\\omega,F,G$. (b) If $B$ satisfies (Sat) and (Pol), and $\\mathcal{T}_\\kappa$ satisfies (Pol), then $B(\\omega,F,G)=\\mathcal{T}_\\kappa(\\omega,F,G)$ for all $\\omega,F,G$. (c) If $\\alpha$ maps an orbit point and a point of \\texttt{T3} to a real number, $B(\\omega,F,G)=\\int\\alpha(\\omega,x)\\langle\\Pi_{u_\\omega}\\delta F(\\omega)(x),\\Pi_{u_\\omega}\\delta G(\\omega)(x)\\rangle\\,dx$ for all $\\omega,F,G$, and $\\alpha(\\omega,x)=-\\kappa\\|\\omega(x)\\|^2$ for all $\\omega,x$, then $B(\\omega,F,G)=\\mathcal{T}_\\kappa(\\omega,F,G)$ for all $\\omega,F,G$. (d) If $c\\neq0$, $\\omega'$ is an orbit point with $\\omega'(x)=c\\,\\omega(x)$ for all $x$, $\\delta F(\\omega')=\\delta F(\\omega)$ and $\\delta G(\\omega')=\\delta G(\\omega)$, then $\\mathcal{T}_\\kappa(\\omega',F,G)=c^2\\,\\mathcal{T}_\\kappa(\\omega,F,G)$. \\textbf{(P$_2$)} Let $\\omega_{\\mathrm{KKS}}(\\omega)(\\xi_1,\\xi_2)=\\int\\langle\\omega(x),\\xi_1(x)\\times\\xi_2(x)\\rangle\\,dx$ for fields $\\xi_1,\\xi_2:\\texttt{T3}\\to\\mathbb{R}^3$. (a) $\\omega_{\\mathrm{KKS}}(\\omega)(\\xi_1,\\xi_2)=-\\omega_{\\mathrm{KKS}}(\\omega)(\\xi_2,\\xi_1)$. (b) $\\langle\\omega(x),\\xi_1(x)\\times(\\xi_2(x)\\times\\xi_3(x))\\rangle+\\langle\\omega(x),\\xi_2(x)\\times(\\xi_3(x)\\times\\xi_1(x))\\rangle+\\langle\\omega(x),\\xi_3(x)\\times(\\xi_1(x)\\times\\xi_2(x))\\rangle=0$ for all $\\omega,\\xi_1,\\xi_2,\\xi_3,x$. (c) For all $\\omega,F$: $\\omega_{\\mathrm{KKS}}(\\omega)(\\delta F(\\omega),\\delta F(\\omega))+\\mathcal{T}_\\kappa(\\omega,F,F)=\\mathcal{T}_\\kappa(\\omega,F,F)$ and $\\mathcal{T}_\\kappa(\\omega,F,F)\\le0$. (d) If $\\delta H(\\omega)=u_\\omega$, $\\operatorname{div}u_\\omega=0$ everywhere and $\\|u_\\omega\\|^2$ is integrable, then $\\{F,H\\}(\\omega)+\\mathcal{T}_\\kappa(\\omega,F,H)=\\{F,H\\}(\\omega)$ for every $F$. (e) For every field $u$ and every $\\lambda\\in\\mathbb{R}$, if $\\int\\|u\\|^2\\neq0$ then $\\Pi_u(\\lambda u)=0$. (f) If $\\omega(x)\\neq0$ and $\\Pi_{u_\\omega}\\delta F(\\omega)(x)\\neq0$, then $-\\kappa\\|\\omega(x)\\|^2\\|\\Pi_{u_\\omega}\\delta F(\\omega)(x)\\|^2<0$. \\textbf{(P$_3$)} (a) For real $M,I_4,I_6,\\phi,C_{\\mathrm{abs}}$: if $I_6\\ge0$ and $6MI_4\\le\\frac{\\kappa}{4}I_6+C_{\\mathrm{abs}}M^3\\phi^{3/2}$, then $6MI_4-\\kappa I_6\\le C_{\\mathrm{abs}}M^3\\phi^{3/2}-\\frac34\\kappa I_6$. Here $6=4C_{\\mathrm{CZ}}$ with $C_{\\mathrm{CZ}}=\\texttt{CalderonZygmundConstant3D}=3/2$, and $\\phi^{3/2}$ is the real power. (b) For every field $\\omega:\\texttt{T3}\\to\\mathbb{R}^3$, every $x_{\\max}$ and every $M$: if $M=\\|\\omega(x_{\\max})\\|$ and $\\|\\omega(x)\\|\\le M$ for all $x$, then $\\sup_x\\|\\omega(x)\\|=M$. (c) For real $\\nu,\\rho$, vectors $\\omega,\\xi\\in\\mathbb{R}^3$, vectors $d\\omega_j,d^2\\omega_j,d\\xi_j\\in\\mathbb{R}^3$ and reals $d\\rho_j,d^2h_j$ ($j=1,2,3$): if $\\nu\\ge0$, $\\|\\xi\\|=1$, $\\langle\\xi,d\\xi_j\\rangle=0$, $d\\omega_j=d\\rho_j\\,\\xi+\\rho\\,d\\xi_j$, $d^2h_j=\\|d\\omega_j\\|^2+\\langle\\omega,d^2\\omega_j\\rangle$, $d\\rho_j=0$ for each $j$, and $\\sum_jd^2h_j\\le0$, then $\\nu\\langle\\omega,\\sum_jd^2\\omega_j\\rangle\\le-\\nu\\rho^2\\sum_j\\|d\\xi_j\\|^2$. (d) For real $\\nu,C_{\\mathrm{near}},C,r,M,G,\\kappa'',S,S_{\\mathrm{near}},S_{\\mathrm{far}},L$: if $\\nu>0$, $S\\le S_{\\mathrm{near}}+S_{\\mathrm{far}}$, $S_{\\mathrm{near}}\\le C_{\\mathrm{near}}rM^3G$, $S_{\\mathrm{far}}\\le CM^3$, $\\nu L\\le-\\nu M^2G^2$, $C_{\\mathrm{near}}^2r^2/(2\\nu)\\le\\kappa''/2$ and $\\kappa''M^2\\le\\frac{\\nu}{2}G^2$, then $S+\\nu L\\le CM^3-\\frac{\\kappa''}{2}M^4$. \\textbf{(P$_4$, \\texttt{P4\\_UnconditionalLyapunovCeiling})} For $C,\\kappa''>0$, every $y:\\mathbb{R}\\to\\mathbb{R}$ differentiable at every $s\\ge0$ with $y'(s)\\le Cy(s)^2-\\kappa''y(s)^3$ for $s\\ge0$ satisfies $y(t)\\le\\max(y(0),C/\\kappa'')$ for all $t\\ge0$. This is a scalar comparison fact; that the vorticity of a Navier--Stokes flow obeys this inequality is not proved.",
-   "paper_sha256": "5a8d089f4a29767c04c0beec46ded31fea01bfdc1a2b52f590497054cbe661c1",
+   "statement": "[Master Product Theorem: \\texttt{frohmanian\\_metriplectic\\_system\\_canonical\\_uniqueness\\_and\\_global\\_regularity\\_product\\_theorem}] Fix $\\kappa>0$. Points $x$ range over Lean's \\texttt{T3}, which is $\\mathbb{R}^3$ with Lebesgue measure; all integrals are over \\texttt{T3}. An orbit point $\\omega$ is a field $\\omega:\\texttt{T3}\\to\\mathbb{R}^3$ whose coordinates are differentiable at every point, with $\\operatorname{div}\\omega=0$ everywhere (\\texttt{CoadjointOrbit}); a functional is a map $F$ from orbit points to $\\mathbb{R}$, and $F+G$ is the pointwise sum. Write $\\delta F(\\omega)$ for \\texttt{FunctionalDerivative}~$F$~$\\omega$, $u_\\omega$ for \\texttt{velocity\\_from\\_vorticity}~$\\omega$, $\\Pi_u v=v-\\bigl(\\int\\langle v,u\\rangle\\big/\\int\\|u\\|^2\\bigr)u$ for \\texttt{Pi\\_u}, $H$ for \\texttt{KineticEnergyHamiltonian}, and $\\{F,G\\}(\\omega)$ for \\texttt{ClassicalBracket}~$F$~$G$~$\\omega$. A rigid motion $g=(R,a)$ is a pair of $R\\in SO(3)$, a linear isometry of $\\mathbb{R}^3$ with $\\det R=1$, and $a\\in\\mathbb{R}^3$; $g\\cdot\\omega$ is the orbit point $(g\\cdot\\omega)(x)=R\\,\\omega(R^{-1}(x-a))$ (\\texttt{CoadjointAction}~$g$~$\\omega$), and $g_*F$ is the functional $(g_*F)(\\eta)=F(g^{-1}\\cdot\\eta)$, where $(g^{-1}\\cdot\\eta)(x)=R^{-1}\\eta(Rx+a)$. Write \\[ \\mathcal{T}_\\kappa(\\omega,F,G)=-\\kappa\\int\\|\\omega(x)\\|^2\\,\\bigl\\langle\\Pi_{u_\\omega}\\delta F(\\omega)(x),\\,\\Pi_{u_\\omega}\\delta G(\\omega)(x)\\bigr\\rangle\\,dx \\] for \\texttt{TetherKernel}~$\\kappa$. For a map $B$ sending an orbit point and two functionals to a real number, consider the conditions: (Sym) $B(\\omega,F,G)=B(\\omega,G,F)$; (C1) $B(g\\cdot\\omega,g_*F,g_*G)=B(\\omega,F,G)$ for every rigid motion $g$; (C2) $B(\\omega,F,H)=0$; (C3) $B(\\omega,F,F)\\le-\\kappa\\int\\|\\omega(x)\\|^2\\|\\Pi_{u_\\omega}\\delta F(\\omega)(x)\\|^2\\,dx$; (Sat) $B(\\omega,F,F)=\\mathcal{T}_\\kappa(\\omega,F,F)$; (Pol) $2B(\\omega,F,G)=B(\\omega,F+G,F+G)-B(\\omega,F,F)-B(\\omega,G,G)$; each for all $\\omega,F,G$. Then the following hold. \\textbf{(P$_1$)} (a) If $B$ satisfies (Sym), (C1), (C2), (C3), (Sat) and (Pol), and $\\mathcal{T}_\\kappa$ satisfies (Pol), then $B(\\omega,F,G)=\\mathcal{T}_\\kappa(\\omega,F,G)$ for all $\\omega,F,G$. (b) If $B$ satisfies (Sat) and (Pol), and $\\mathcal{T}_\\kappa$ satisfies (Pol), then $B(\\omega,F,G)=\\mathcal{T}_\\kappa(\\omega,F,G)$ for all $\\omega,F,G$. (c) If $\\alpha$ maps an orbit point and a point of \\texttt{T3} to a real number, $B(\\omega,F,G)=\\int\\alpha(\\omega,x)\\langle\\Pi_{u_\\omega}\\delta F(\\omega)(x),\\Pi_{u_\\omega}\\delta G(\\omega)(x)\\rangle\\,dx$ for all $\\omega,F,G$, and $\\alpha(\\omega,x)=-\\kappa\\|\\omega(x)\\|^2$ for all $\\omega,x$, then $B(\\omega,F,G)=\\mathcal{T}_\\kappa(\\omega,F,G)$ for all $\\omega,F,G$. (d) If $c\\neq0$, $\\omega'$ is an orbit point with $\\omega'(x)=c\\,\\omega(x)$ for all $x$, $\\delta F(\\omega')=\\delta F(\\omega)$ and $\\delta G(\\omega')=\\delta G(\\omega)$, then $\\mathcal{T}_\\kappa(\\omega',F,G)=c^2\\,\\mathcal{T}_\\kappa(\\omega,F,G)$. \\textbf{(P$_2$)} Let $\\omega_{\\mathrm{KKS}}(\\omega)(\\xi_1,\\xi_2)=\\int\\langle\\omega(x),\\xi_1(x)\\times\\xi_2(x)\\rangle\\,dx$ for fields $\\xi_1,\\xi_2:\\texttt{T3}\\to\\mathbb{R}^3$. (a) $\\omega_{\\mathrm{KKS}}(\\omega)(\\xi_1,\\xi_2)=-\\omega_{\\mathrm{KKS}}(\\omega)(\\xi_2,\\xi_1)$. (b) $\\langle\\omega(x),\\xi_1(x)\\times(\\xi_2(x)\\times\\xi_3(x))\\rangle+\\langle\\omega(x),\\xi_2(x)\\times(\\xi_3(x)\\times\\xi_1(x))\\rangle+\\langle\\omega(x),\\xi_3(x)\\times(\\xi_1(x)\\times\\xi_2(x))\\rangle=0$ for all $\\omega,\\xi_1,\\xi_2,\\xi_3,x$. (c) For all $\\omega,F$: $\\omega_{\\mathrm{KKS}}(\\omega)(\\delta F(\\omega),\\delta F(\\omega))+\\mathcal{T}_\\kappa(\\omega,F,F)=\\mathcal{T}_\\kappa(\\omega,F,F)$ and $\\mathcal{T}_\\kappa(\\omega,F,F)\\le0$. (d) If $\\delta H(\\omega)=u_\\omega$, $\\operatorname{div}u_\\omega=0$ everywhere and $\\|u_\\omega\\|^2$ is integrable, then $\\{F,H\\}(\\omega)+\\mathcal{T}_\\kappa(\\omega,F,H)=\\{F,H\\}(\\omega)$ for every $F$. (e) For every field $u$ and every $\\lambda\\in\\mathbb{R}$, if $\\int\\|u\\|^2\\neq0$ then $\\Pi_u(\\lambda u)=0$. (f) If $\\omega(x)\\neq0$ and $\\Pi_{u_\\omega}\\delta F(\\omega)(x)\\neq0$, then $-\\kappa\\|\\omega(x)\\|^2\\|\\Pi_{u_\\omega}\\delta F(\\omega)(x)\\|^2<0$. \\textbf{(P$_3$)} (a) For real $M,I_4,I_6,\\phi,C_{\\mathrm{abs}}$: if $I_6\\ge0$ and $6MI_4\\le\\frac{\\kappa}{4}I_6+C_{\\mathrm{abs}}M^3\\phi^{3/2}$, then $6MI_4-\\kappa I_6\\le C_{\\mathrm{abs}}M^3\\phi^{3/2}-\\frac34\\kappa I_6$. Here $6=4C_{\\mathrm{CZ}}$ with $C_{\\mathrm{CZ}}=\\texttt{CalderonZygmundConstant3D}=3/2$, and $\\phi^{3/2}$ is the real power. (b) For every field $\\omega:\\texttt{T3}\\to\\mathbb{R}^3$, every $x_{\\max}$ and every $M$: if $M=\\|\\omega(x_{\\max})\\|$ and $\\|\\omega(x)\\|\\le M$ for all $x$, then $\\sup_x\\|\\omega(x)\\|=M$. (c) For real $\\nu,\\rho$, vectors $\\omega,\\xi\\in\\mathbb{R}^3$, vectors $d\\omega_j,d^2\\omega_j,d\\xi_j\\in\\mathbb{R}^3$ and reals $d\\rho_j,d^2h_j$ ($j=1,2,3$): if $\\nu\\ge0$, $\\|\\xi\\|=1$, $\\langle\\xi,d\\xi_j\\rangle=0$, $d\\omega_j=d\\rho_j\\,\\xi+\\rho\\,d\\xi_j$, $d^2h_j=\\|d\\omega_j\\|^2+\\langle\\omega,d^2\\omega_j\\rangle$, $d\\rho_j=0$ for each $j$, and $\\sum_jd^2h_j\\le0$, then $\\nu\\langle\\omega,\\sum_jd^2\\omega_j\\rangle\\le-\\nu\\rho^2\\sum_j\\|d\\xi_j\\|^2$. (d) For real $\\nu,C_{\\mathrm{near}},C,r,M,G,\\kappa'',S,S_{\\mathrm{near}},S_{\\mathrm{far}},L$: if $\\nu>0$, $S\\le S_{\\mathrm{near}}+S_{\\mathrm{far}}$, $S_{\\mathrm{near}}\\le C_{\\mathrm{near}}rM^3G$, $S_{\\mathrm{far}}\\le CM^3$, $\\nu L\\le-\\nu M^2G^2$, $C_{\\mathrm{near}}^2r^2/(2\\nu)\\le\\kappa''/2$ and $\\kappa''M^2\\le\\frac{\\nu}{2}G^2$, then $S+\\nu L\\le CM^3-\\frac{\\kappa''}{2}M^4$. \\textbf{(P$_4$, \\texttt{P4\\_UnconditionalLyapunovCeiling})} For $C,\\kappa''>0$, every $y:\\mathbb{R}\\to\\mathbb{R}$ differentiable at every $s\\ge0$ with $y'(s)\\le Cy(s)^2-\\kappa''y(s)^3$ for $s\\ge0$ satisfies $y(t)\\le\\max(y(0),C/\\kappa'')$ for all $t\\ge0$. This is a scalar comparison fact; that the vorticity of a Navier--Stokes flow obeys this inequality is not proved.",
+   "paper_sha256": "8fe74a1afcf4cd6d4d8410ec9f8c28272b435b23c29bad5e0c0fc3b44902130a",
    "class": "PROVED",
    "reasons": [],
    "details": {
@@ -72,13 +72,13 @@
       "words": [
        "not proved"
       ],
-      "text": "[Master Product Theorem: <ID> ] Fix $\\kappa>0$. Points $x$ range over Lean's <ID> , which is $\\mathbb{R}^3$ with Lebesgue measure; all integrals are over <ID> . An orbit point $\\omega$ is a field $\\omega: <ID> \\to\\mathbb{R}^3$ with $\\operatorname{div}\\omega=0$ everywhere ( <ID> ); a functional is a map $F$ from orbit points to $\\mathbb{R}$, and $F+G$ is the pointwise sum. Write $\\delta F(\\omega)$ ",
+      "text": "[Master Product Theorem: <ID> ] Fix $\\kappa>0$. Points $x$ range over Lean's <ID> , which is $\\mathbb{R}^3$ with Lebesgue measure; all integrals are over <ID> . An orbit point $\\omega$ is a field $\\omega: <ID> \\to\\mathbb{R}^3$ whose coordinates are differentiable at every point, with $\\operatorname{div}\\omega=0$ everywhere ( <ID> ); a functional is a map $F$ from orbit points to $\\mathbb{R}$, and ",
       "reason": "'not proved' is about applying P4 to Navier-Stokes vorticity, which the theorem does not claim; P4 itself (the scalar comparison fact y' <= C y^2 - kappa'' y^3 implies y(t) <= max(y(0), C/kappa'')) is what Lean proves and what the paper states. The sentence marks scope, it does not retract P4."
      }
     ],
     "retraction_mentions": []
    },
-   "note": "Locked by the main Truth Gate lock (Semantics.lean): paper_claim is an independent transcription of this environment and intended_correspondence (non-rfl) proves it equivalent to formal_claim. The environment's closing sentence says that applying P4 to Navier-Stokes vorticity is not proved; that is a scope statement, acknowledged in reviewed_status_sentences.",
+   "note": "Locked by the main Truth Gate lock (Semantics.lean): paper_claim is an independent transcription of this environment and intended_correspondence (non-rfl) proves it equivalent to formal_claim. The environment's closing sentence says that applying P4 to Navier-Stokes vorticity is not proved; that is a scope statement, acknowledged in reviewed_status_sentences. (2026-12-02: (C1) is rigid-motion equivariance with the real action; orbit points have differentiable coordinates.)",
    "disposition": "proved",
    "relation": "exact",
    "lean_decls": [
@@ -125,7 +125,7 @@
     },
     "retraction_mentions": []
    },
-   "note": "Locked by additional lock remaining-theorems, claim p1class. For every kappa in R, as in Lean. Nonemptiness or emptiness of the class is NOT claimed; C1 uses the stand-in coadjoint action (Remark rem:c1-open).",
+   "note": "Locked by additional lock remaining-theorems, claim p1class. For every kappa in R, as in Lean. Nonemptiness or emptiness of the class is NOT claimed; C1 is rigid-motion equivariance with the real action (Remark rem:c1-open).",
    "disposition": "proved",
    "relation": "exact",
    "lean_decls": [
@@ -135,29 +135,67 @@
    "fix_route": ""
   },
   {
+   "id": "prop:pol-zero",
+   "kind": "proposition",
+   "title": "\\texttt{p1\\_class\\_and\\_polarization}",
+   "where": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex:116",
+   "statement": "[\\texttt{p1\\_class\\_and\\_polarization}] For every $\\kappa\\in\\mathbb{R}$: $\\mathcal{T}_\\kappa$ satisfies (Pol) if and only if $\\mathcal{T}_\\kappa(\\omega,F,G)=0$ for all $\\omega,F,G$; and there is a map $B$ satisfying all hypotheses of (P$_1$)(a) if and only if $\\mathcal{T}_\\kappa(\\omega,F,G)=0$ for all $\\omega,F,G$.",
+   "paper_sha256": "f476590c9070b1e5f7e0b286515b4c9013e827298fac3d1d76ed77b52083c85f",
+   "class": "PROVED",
+   "reasons": [],
+   "details": {
+    "lean": {
+     "TruthGateRest.paper_claim_polzero_holds": {
+      "name": "TruthGateRest.paper_claim_polzero_holds",
+      "type": "TruthGateRest.paper_claim_polzero",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ],
+      "kind": "theorem",
+      "certified": true,
+      "problem": ""
+     },
+     "FrohmanianSymplecticTether.P1ClassEmptiness.p1_class_and_polarization": {
+      "name": "FrohmanianSymplecticTether.P1ClassEmptiness.p1_class_and_polarization",
+      "type": "∀ {kappa : ℝ}, (FrohmanianTether.Polarizes (FrohmanianTether.TetherKernel kappa) ↔ FrohmanianTether.TetherKernel kappa = 0) ∧ ((∃ B, (∀ (ω : ArnoldGeometric.CoadjointOrbit) (F G : FrohmanianTether.Functional), B ω F G = B ω G F) ∧ FrohmanianTether.InvariantUnderCoadjointAction B ∧ FrohmanianTether.DegenerateWRTKineticEnergy B ∧ FrohmanianTether.ProducesControllableNegativeFeedback kappa B ∧ FrohmanianTether.SaturatesTetherQuadratic kappa B ∧ FrohmanianTether.Polarizes B ∧ FrohmanianTether.Polarizes (FrohmanianTether.TetherKernel kappa)) ↔ FrohmanianTether.TetherKernel kappa = 0)",
+      "axioms": [
+       "propext",
+       "Classical.choice",
+       "Quot.sound"
+      ],
+      "kind": "theorem",
+      "certified": true,
+      "problem": ""
+     }
+    },
+    "retraction_mentions": []
+   },
+   "note": "Locked by additional lock remaining-theorems, claim polzero. For every kappa in R: T_kappa satisfies (Pol) iff T_kappa = 0, and the class of (P1)(a) (equivariant rigid-motion (C1)) is nonempty iff T_kappa = 0. Neither T_kappa = 0 nor T_kappa != 0 is proved or claimed.",
+   "disposition": "proved",
+   "relation": "exact",
+   "lean_decls": [
+    "TruthGateRest.paper_claim_polzero_holds",
+    "FrohmanianSymplecticTether.P1ClassEmptiness.p1_class_and_polarization"
+   ],
+   "fix_route": ""
+  },
+  {
    "id": "rem:c1-open",
    "kind": "remark",
-   "title": "Open item: the coadjoint action in (C1)",
-   "where": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex:116",
-   "statement": "[Open item: the coadjoint action in (C1)] This item is open. In the Lean development \\texttt{CoadjointAction}~$g$~$\\omega$ is defined to be $\\omega$ for every $g$. It is a stand-in, not the coadjoint action of $\\mathrm{SDiff}$. With this definition (C1) reads $B(\\omega,F,G)=B(\\omega,F,G)$ and holds for every $B$, so (C1) carries no content in (P$_1$)(a) (hence none in Proposition~\\ref{prop:p1-class}). Which invariance (C1) is meant to state, for example invariance under the rigid motions of $\\mathbb{R}^3$ or under every volume-preserving map, remains open: the author has not fixed it. For a genuine coadjoint action, whether the hypothesis class of (P$_1$)(a) is empty or nonempty is not decided in Lean and is not claimed here. The Lean development also contains no theorem that $\\mathcal{T}_\\kappa$ satisfies (C2) and (Pol), and none that it fails them, so nonemptiness for the stand-in action is not decided either (Proposition~\\ref{prop:p1-class} is an equivalence, not an existence statement).",
-   "paper_sha256": "615d738988a0b93892c60a19c720659c6c98816477db1870aefe54cd4a904f76",
+   "title": "Status of (C1) and of the hypothesis class of (P$_1$)(a)",
+   "where": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex:119",
+   "statement": "[Status of (C1) and of the hypothesis class of (P$_1$)(a)] (C1) is equivariance under the rigid motions of $\\mathbb{R}^3$, $g\\cdot\\omega(x)=R\\,\\omega(R^{-1}(x-a))$ with $R\\in SO(3)$; this is the coadjoint action of $\\mathrm{SDiff}$ restricted to the rigid motions, and the action of all of $\\mathrm{SDiff}$ is not formalized. Orbit points are required to have differentiable coordinates so that rigid motions map orbit points to orbit points. The Lean development contains no proof that $\\mathcal{T}_\\kappa(\\omega,F,G)=0$ for all $\\omega,F,G$ and none that $\\mathcal{T}_\\kappa(\\omega,F,G)\\neq0$ for some $\\omega,F,G$: $\\delta F(\\omega)$ is chosen by \\texttt{Classical.choose} among G\\^ateaux representatives, which are not unique. So, by Proposition~\\ref{prop:pol-zero}, whether the hypothesis class of (P$_1$)(a) is empty or nonempty is not decided, and neither is claimed here.",
+   "paper_sha256": "cc16d6cc377622bbe15d8a98c7a82042119baf8df09b017fa0842f6e17624b39",
    "class": "NOT-CLAIMED",
    "reasons": [],
    "details": {
     "lean": {},
-    "retraction_mentions": [
-     {
-      "at": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex:116",
-      "words": [
-       "is open",
-       "remains open"
-      ],
-      "text": "[Open item: the coadjoint action in (C1)] This item is open. In the Lean development <ID> ~$g$~$\\omega$ is defined to be $\\omega$ for every $g$. It is a stand-in, not the coadjoint action of $\\mathrm{SDiff}$. With this definition (C1) reads $B(\\omega,F,G)=B(\\omega,F,G)$ and holds for every $B$, so (C1) carries no content in (P$_1$)(a) (hence none in <REF> ). Which invariance (C1) is meant to state"
-     }
-    ]
+    "retraction_mentions": []
    },
-   "note": "Open item stated by the author-facing paper: the intended meaning of the coadjoint action in (C1) is undecided; nothing here is claimed proved.",
-   "disposition": "open",
+   "note": "Status remark: (C1) is rigid-motion equivariance (the SDiff coadjoint action restricted to rigid motions; all of SDiff is not formalized); neither T_kappa = 0 nor T_kappa != 0 is proved, so emptiness or nonemptiness of the (P1)(a) class is not claimed. Claims nothing proved.",
+   "disposition": "commentary",
    "relation": "unjudged",
    "lean_decls": [],
    "fix_route": ""
@@ -166,7 +204,7 @@
    "id": "thm:casimir",
    "kind": "theorem",
    "title": "Casimir non-degeneracy of $\\mathcal{K}_{\\mathrm{FT}}$",
-   "where": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex:200",
+   "where": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex:203",
    "statement": "[Casimir non-degeneracy of $\\mathcal{K}_{\\mathrm{FT}}$] Let $\\kappa>0$. Points $x$ range over \\texttt{T3}, which is $\\mathbb{R}^3$ with Lebesgue measure, and all integrals are over \\texttt{T3}. For fields $\\omega,v,w:\\texttt{T3}\\to\\mathbb{R}^3$ write $P_{\\delta C}^\\perp v(x)=v(x)-\\frac{\\langle v(x),\\omega(x)\\rangle}{\\|\\omega(x)\\|^2}\\,\\omega(x)$ if $\\omega(x)\\neq0$ and $P_{\\delta C}^\\perp v(x)=v(x)$ if $\\omega(x)=0$; $\\mathcal{K}_{\\mathrm{FT}}(v,w;\\omega)=\\int\\|\\omega(x)\\|^2\\langle P_{\\delta C}^\\perp v(x),P_{\\delta C}^\\perp w(x)\\rangle\\,dx$; $d_{\\mathrm{FT}}(\\kappa,\\omega,v,x)=-\\kappa\\|\\omega(x)\\|^2\\|P_{\\delta C}^\\perp v(x)\\|^2$; and $\\omega_{\\mathrm{KKS}}(\\omega)(v,w)=\\int\\langle\\omega(x),v(x)\\times w(x)\\rangle\\,dx$. Then for all fields $\\omega,v,w,c$: \\begin{enumerate} \\item \\textbf{Projection (\\texttt{casimirPerp\\_idem}, \\texttt{casimirPerp\\_inner\\_comm}, \\texttt{casimirPerp\\_of\\_parallel}):} $P_{\\delta C}^\\perp(P_{\\delta C}^\\perp v)=P_{\\delta C}^\\perp v$; $\\langle P_{\\delta C}^\\perp v(x),w(x)\\rangle=\\langle v(x),P_{\\delta C}^\\perp w(x)\\rangle$ for all $x$; and if $c(x)=\\lambda(x)\\,\\omega(x)$ for all $x$, for some $\\lambda:\\texttt{T3}\\to\\mathbb{R}$, then $P_{\\delta C}^\\perp c=0$. \\item \\textbf{Diagonal non-positivity (\\texttt{casimirDensity\\_nonpos}, \\texttt{casimirKernel\\_diag\\_neg\\_nonpos}):} $d_{\\mathrm{FT}}(\\kappa,\\omega,v,x)\\le0$ for all $x$, and $-\\kappa\\,\\mathcal{K}_{\\mathrm{FT}}(v,v;\\omega)\\le0$. \\item \\textbf{Casimir invariance (\\texttt{casimir\\_bracket\\_of\\_parallel}):} if $c(x)=\\lambda(x)\\,\\omega(x)$ for all $x$, for some $\\lambda:\\texttt{T3}\\to\\mathbb{R}$, then $\\omega_{\\mathrm{KKS}}(\\omega)(v,c)-\\kappa\\,\\mathcal{K}_{\\mathrm{FT}}(v,c;\\omega)=\\omega_{\\mathrm{KKS}}(\\omega)(v,c)$ and $\\omega_{\\mathrm{KKS}}(\\omega)(v,c)=0$. \\item \\textbf{Strict negativity (\\texttt{casimirDensity\\_neg}, \\texttt{casimirKernel\\_diag\\_neg\\_of\\_defect\\_pos}):} if $\\omega(x)\\neq0$ and $P_{\\delta C}^\\perp v(x)\\neq0$, then $d_{\\mathrm{FT}}(\\kappa,\\omega,v,x)<0$; and if $\\int\\|\\omega(x)\\|^2\\|P_{\\delta C}^\\perp v(x)\\|^2\\,dx>0$, then $-\\kappa\\,\\mathcal{K}_{\\mathrm{FT}}(v,v;\\omega)<0$. \\end{enumerate}",
    "paper_sha256": "fdfa9513817e221eb1b4750b110932482962578b2501e0e545f47e949b024714",
    "class": "PROVED",
@@ -213,9 +251,9 @@
    "id": "thm:polarization",
    "kind": "theorem",
    "title": "Polarization from diagonal agreement: \\texttt{uniqueness\\_of\\_tether\\_by\\_polarization}",
-   "where": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex:215",
-   "statement": "[Polarization from diagonal agreement: \\texttt{uniqueness\\_of\\_tether\\_by\\_polarization}] Let $\\kappa\\in\\mathbb{R}$. If $B$ agrees with $T=\\texttt{TetherKernel}\\,\\kappa$ on the diagonal ($B(\\omega,F,F)=T(\\omega,F,F)$ for every $\\omega,F$) and both $B$ and $T$ satisfy the polarization identity $2B(\\omega,F,G)=B(\\omega,F+G,F+G)-B(\\omega,F,F)-B(\\omega,G,G)$ (and likewise for $T$), then $B(\\omega,F,G)=T(\\omega,F,G)$ for every $\\omega,F,G$. The class of forms satisfying symmetry, C1--C3, saturation and polarization (with polarization of \\texttt{TetherKernel}\\,$\\kappa$) is nonempty if and only if \\texttt{TetherKernel}\\,$\\kappa$ satisfies C2 and polarizes (\\texttt{p1\\_hypothesis\\_class\\_nonempty\\_iff}); here C1 uses the stand-in action of Remark~\\ref{rem:c1-open}. Separately, if $B$ is given by a kernel density $\\alpha$ equal pointwise to $-\\kappa\\|\\omega(x)\\|^2$, then $B=\\texttt{TetherKernel}\\,\\kappa$ (\\texttt{uniqueness\\_of\\_kernel\\_density}).",
-   "paper_sha256": "31d32f977e7cd39a1a19ec22083827c911128e96419693c1d744c5a853c3e14d",
+   "where": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex:218",
+   "statement": "[Polarization from diagonal agreement: \\texttt{uniqueness\\_of\\_tether\\_by\\_polarization}] Let $\\kappa\\in\\mathbb{R}$. If $B$ agrees with $T=\\texttt{TetherKernel}\\,\\kappa$ on the diagonal ($B(\\omega,F,F)=T(\\omega,F,F)$ for every $\\omega,F$) and both $B$ and $T$ satisfy the polarization identity $2B(\\omega,F,G)=B(\\omega,F+G,F+G)-B(\\omega,F,F)-B(\\omega,G,G)$ (and likewise for $T$), then $B(\\omega,F,G)=T(\\omega,F,G)$ for every $\\omega,F,G$. The class of forms satisfying symmetry, C1--C3, saturation and polarization (with polarization of \\texttt{TetherKernel}\\,$\\kappa$) is nonempty if and only if \\texttt{TetherKernel}\\,$\\kappa$ satisfies C2 and polarizes (\\texttt{p1\\_hypothesis\\_class\\_nonempty\\_iff}); here C1 is the rigid-motion equivariance (C1) of the Master Product Theorem. Separately, if $B$ is given by a kernel density $\\alpha$ equal pointwise to $-\\kappa\\|\\omega(x)\\|^2$, then $B=\\texttt{TetherKernel}\\,\\kappa$ (\\texttt{uniqueness\\_of\\_kernel\\_density}).",
+   "paper_sha256": "513cb88613b6b5504f3791cfa63240a04d744a1373a6217e8ffd183758b8adc7",
    "class": "PROVED",
    "reasons": [],
    "details": {
@@ -247,7 +285,7 @@
     },
     "retraction_mentions": []
    },
-   "note": "Locked by additional lock remaining-theorems, claim polarization. For every kappa in R, as in Lean.",
+   "note": "Locked by additional lock remaining-theorems, claim polarization. For every kappa in R, as in Lean. The added clause 'here C1 is the rigid-motion equivariance (C1)' matches InvariantUnderCoadjointAction (real rigid-motion action), 2026-12-02.",
    "disposition": "proved",
    "relation": "exact",
    "lean_decls": [
@@ -260,7 +298,7 @@
    "id": "thm:young",
    "kind": "theorem",
    "title": "Young absorption step, \\texttt{youngs\\_absorption\\_elimination}",
-   "where": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex:222",
+   "where": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex:225",
    "statement": "[Young absorption step, \\texttt{youngs\\_absorption\\_elimination}] Let $C_{\\mathrm{CZ}}=\\texttt{CalderonZygmundConstant3D}$, which equals $3/2$ (\\texttt{CalderonZygmundConstant3D\\_eq\\_three\\_halves}), and let $\\kappa\\in\\mathbb{R}$. For real $M, I_4, I_6, \\|\\phi\\|, C_{\\mathrm{abs}}$ with $I_6\\ge0$, if $4C_{\\mathrm{CZ}}MI_4\\le\\frac{\\kappa}{4}I_6+C_{\\mathrm{abs}}M^3\\|\\phi\\|^{3/2}$ then \\begin{equation} 4C_{\\mathrm{CZ}}MI_4-\\kappa I_6\\le C_{\\mathrm{abs}}M^3\\|\\phi\\|^{3/2}-\\tfrac34\\kappa I_6. \\end{equation} The Young bound itself is a hypothesis; no Navier--Stokes estimate is derived from it here.",
    "paper_sha256": "10a66835806d9f5c804792344e810cfb980c40aa9491a21548f6102cba6e16ee",
    "class": "PROVED",
