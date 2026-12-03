@@ -12,9 +12,7 @@
     "FrohmanianSymplecticTether",
     "FrohmanianSymplecticTether.lean"
   ],
-  "certifying": false,
-  "reopened_reason": "New lock pending the author's sign-off. (C1) is now equivariance under the rigid motions of R^3 with the real action CoadjointAction g ω, (g·ω)(x) = R ω(R⁻¹(x − a)), R ∈ SO(3); orbit points (CoadjointOrbit) now have differentiable coordinates, without which rigid motions do not act (rotation_not_div_free); remaining-theorems adds Proposition prop:pol-zero. The author's instruction of 2026-12-02 (\"Replace coadjoint with the real thing\") orders the replacement; the new lock text and the changed CoadjointOrbit definition await his sign-off in his own words (see TRUTH_GATE.md, Update 2026-12-02). Every other check passes.",
-  "reopened_on": "2026-12-02",
+  "certifying": true,
   "additional_locks": [
     {
       "name": "remaining-theorems",
@@ -66,8 +64,17 @@
         "p1_class_nonempty_iff_tetherKernel_eq_zero"
       ],
       "lock_region_sha256": "f9e9c105d804138f7971806775ab1c69bc4c1f4081ca7c3531f6f80e17e40887",
-      "certifying": false,
-      "reopened_reason": "New lock pending the author's sign-off. (C1) is now equivariance under the rigid motions of R^3 with the real action CoadjointAction g ω, (g·ω)(x) = R ω(R⁻¹(x − a)), R ∈ SO(3); orbit points (CoadjointOrbit) now have differentiable coordinates, without which rigid motions do not act (rotation_not_div_free); remaining-theorems adds Proposition prop:pol-zero. The author's instruction of 2026-12-02 (\"Replace coadjoint with the real thing\") orders the replacement; the new lock text and the changed CoadjointOrbit definition await his sign-off in his own words (see TRUTH_GATE.md, Update 2026-12-02). Every other check passes."
+      "certifying": true,
+      "author_signoff": {
+        "by": "Benjamin Stanley Frohman",
+        "on": "2026-12-03T00:30-06:00",
+        "words": "I approve the new (C1) lock and the differentiable CoadjointOrbit"
+      }
     }
-  ]
+  ],
+  "author_signoff": {
+    "by": "Benjamin Stanley Frohman",
+    "on": "2026-12-03T00:30-06:00",
+    "words": "I approve the new (C1) lock and the differentiable CoadjointOrbit"
+  }
 }

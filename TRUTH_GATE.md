@@ -346,3 +346,9 @@ paper sha256 were updated to the new text.
 earlier `CoadjointOrbit`. The new lock text and the changed `CoadjointOrbit` definition have no
 sign-off in his own words yet, so both locks carry `"certifying": false` with that reason, and the
 truth gate stays red until he approves or changes them.
+
+**Author's sign-off (December 3, 2026, 12:30 AM CT).** Benjamin Stanley Frohman, in his words: "I approve
+the new (C1) lock and the differentiable CoadjointOrbit". This covers the main lock with (C1) as
+rigid-motion equivariance under the real action, the changed `CoadjointOrbit` (differentiable
+coordinates), and the lock `remaining-theorems` with the claim `polzero`, as stated in the update of
+2026-12-02 above. Both locks now carry `"certifying": true`. No check of the gate was changed.
