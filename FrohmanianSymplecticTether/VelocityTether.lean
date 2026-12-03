@@ -102,9 +102,6 @@ theorem velPointwiseDensity_strict_neg (hκ : 0 < kappa) (ω : CoadjointOrbit) (
   have := mul_pos (mul_pos hκ h1) h2
   linarith
 
-theorem tetherKernelVel_C1 : InvariantUnderCoadjointAction (TetherKernelVel kappa) := by
-  intro g F G ω; simp [CoadjointAction]
-
 /-- C3 for the velocity slot. -/
 def ProducesControllableNegativeFeedbackVel (kappa : ℝ)
     (B : CoadjointOrbit → Functional → Functional → ℝ) : Prop :=
@@ -209,8 +206,9 @@ theorem uniqueness_vel (B : CoadjointOrbit → Functional → Functional → ℝ
   linarith
 
 /-- **C1–C3 alone do not determine the tether.** `2 · TetherKernelVel` is symmetric, C1, C2, C3
-whenever C2 holds for `TetherKernelVel` (e.g. from `tetherKernelVel_degenerate`). -/
+whenever C1 and C2 hold for `TetherKernelVel` (C2 e.g. from `tetherKernelVel_degenerate`). -/
 theorem c1_c3_not_unique_vel (hκ : 0 < kappa)
+    (hC1 : InvariantUnderCoadjointAction (TetherKernelVel kappa))
     (hC2 : DegenerateWRTKineticEnergy (TetherKernelVel kappa))
     (hne : ∃ ω F, TetherKernelVel kappa ω F F ≠ 0) :
     ∃ B : CoadjointOrbit → Functional → Functional → ℝ,
@@ -220,7 +218,7 @@ theorem c1_c3_not_unique_vel (hκ : 0 < kappa)
   obtain ⟨ω₀, F₀, hF₀⟩ := hne
   refine ⟨fun ω F G => 2 * TetherKernelVel kappa ω F G, fun ω F G => by
     simp only [tetherKernelVel_comm ω F G], fun g F G ω => by
-    simp [CoadjointAction], fun F ω => by simp only [hC2 F ω, mul_zero], fun F ω => ?_,
+    show 2 * _ = 2 * _; rw [hC1 g F G ω], fun F ω => by simp only [hC2 F ω, mul_zero], fun F ω => ?_,
     ω₀, F₀, F₀, fun h => hF₀ (by linarith)⟩
   have h := tetherKernelVel_diag_nonpos hκ F ω
   have := tetherKernelVel_quadratic_form (kappa := kappa) F ω
@@ -229,6 +227,7 @@ theorem c1_c3_not_unique_vel (hκ : 0 < kappa)
 
 /-- The C2 + C1–C3 non-uniqueness with C2 discharged from its hypotheses. -/
 theorem c1_c3_not_unique_vel_of_curl (hκ : 0 < kappa)
+    (hC1 : InvariantUnderCoadjointAction (TetherKernelVel kappa))
     (hcurl : ∀ ω, KineticEnergyCurlIdentity ω)
     (hInt : ∀ ω, Integrable (fun y => ‖velocity_from_vorticity ω y‖ ^ 2) NavierStokes3D.volume)
     (hne : ∃ ω F, TetherKernelVel kappa ω F F ≠ 0) :
@@ -236,7 +235,7 @@ theorem c1_c3_not_unique_vel_of_curl (hκ : 0 < kappa)
       (∀ ω F G, B ω F G = B ω G F) ∧ InvariantUnderCoadjointAction B ∧
       DegenerateWRTKineticEnergy B ∧ ProducesControllableNegativeFeedbackVel kappa B ∧
       ∃ ω F G, B ω F G ≠ TetherKernelVel kappa ω F G :=
-  c1_c3_not_unique_vel hκ (tetherKernelVel_degenerate hcurl hInt) hne
+  c1_c3_not_unique_vel hκ hC1 (tetherKernelVel_degenerate hcurl hInt) hne
 
 /-! ## Degree 2 and Step 5 -/
 

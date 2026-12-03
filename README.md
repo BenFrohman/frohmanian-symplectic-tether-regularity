@@ -1,4 +1,4 @@
-# `frohmanian-symplectic-tether-regularity` — The Frohmanian Symplectic Tether: Canonical 5-Step Uniqueness on $\mathrm{SDiff}(\mathbb{T}^3)^*$, Metriplectic Structure, and Conditional Global Regularity in Lean 4
+# `frohmanian-symplectic-tether-regularity` — The Frohmanian Symplectic Tether: Canonical 5-Step Uniqueness on Divergence-Free Vorticity Fields on $\mathbb{R}^3$, Metriplectic Structure, and Conditional Global Regularity in Lean 4
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24144856.svg)](https://doi.org/10.5281/zenodo.24144856) [![Lean certificate](https://github.com/BenFrohman/./actions/workflows/certify.yml/badge.svg?branch=main)](https://github.com/BenFrohman/./actions/workflows/certify.yml) [![Kernel certificate](https://github.com/BenFrohman/./actions/workflows/kernel-certificate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/./actions/workflows/kernel-certificate.yml) [![Layout and headers](https://github.com/BenFrohman/./actions/workflows/layout.yml/badge.svg?branch=main)](https://github.com/BenFrohman/./actions/workflows/layout.yml) [![Lean header](https://github.com/BenFrohman/./actions/workflows/lean-header.yml/badge.svg?branch=main)](https://github.com/BenFrohman/./actions/workflows/lean-header.yml) [![truth-gate](https://github.com/BenFrohman/./actions/workflows/truth-gate.yml/badge.svg?branch=main)](https://github.com/BenFrohman/./actions/workflows/truth-gate.yml) [![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) [![ORCID](https://img.shields.io/badge/ORCID-0009--0006--7068--3718-brightgreen.svg)](https://orcid.org/0009-0006-7068-3718)
 
@@ -12,7 +12,7 @@ Author: [Benjamin Stanley Frohman](https://orcid.org/0009-0006-7068-3718) (ORCID
 **Author:** Benjamin Stanley Frohman ([ORCID: 0009-0006-7068-3718](https://orcid.org/0009-0006-7068-3718))  
 **Zenodo DOI (v1.3.0):** [`10.5281/zenodo.24144856`](https://doi.org/10.5281/zenodo.24144856) | **Concept DOI:** [`10.5281/zenodo.23652842`](https://doi.org/10.5281/zenodo.23652842) | **v1.0.0 DOI:** [`10.5281/zenodo.23652843`](https://doi.org/10.5281/zenodo.23652843)  
 **License:** Apache-2.0 (`Copyright (c) 2026 Benjamin Stanley Frohman`)  
-**Toolchain:** `leanprover/lean4:v4.30.0-rc1` + Mathlib 4 (`2743` build jobs; **547 `theorem`/`lemma` declarations in source across 23 modules** (comment-aware count); `AxiomAudit.lean` reports 614 compiled theorem constants, all using only `[propext, Classical.choice, Quot.sound]`; **0 `sorry`**)  
+**Toolchain:** `leanprover/lean4:v4.30.0-rc1` + Mathlib 4 (`2775` build jobs; **573 `theorem`/`lemma` declarations in source across 26 modules** (comment-aware count); `AxiomAudit.lean` reports 650 compiled theorem constants, all using only `[propext, Classical.choice, Quot.sound]`; **0 `sorry`**)  
 **Paper PDF:** [`Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.pdf`](Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.pdf)
 
 ---
@@ -22,11 +22,11 @@ Author: [Benjamin Stanley Frohman](https://orcid.org/0009-0006-7068-3718) (ORCID
 The tether is `TetherKernelVel`: it projects the velocity slot $\operatorname{curl}(\delta F/\delta\omega)$ transverse to $u$. The older ψ-slot forms (`TetherKernel` and results built on it) are scaffolding: C2 fails for them (`shear_C2_fails`). They still compile and are marked as scaffolding in their docstrings. `FieldMetriplectic.lean` already uses the velocity slot.
 
 Assumptions of each result:
-- Unconditional: symmetry `tetherKernelVel_comm`, quadratic form `tetherKernelVel_quadratic_form`, sign `tetherKernelVel_diag_nonpos` (κ ≥ 0), `velPointwiseDensity_strict_neg`, C1 `tetherKernelVel_C1`, C3 `tetherKernelVel_C3`, `tetherKernelVel_feedbackAtMost`, `metriplecticPairingVel_diag`, `tetheredBracketVel_energy`.
+- Unconditional: symmetry `tetherKernelVel_comm`, quadratic form `tetherKernelVel_quadratic_form`, sign `tetherKernelVel_diag_nonpos` (κ ≥ 0), `velPointwiseDensity_strict_neg`, C3 `tetherKernelVel_C3`, `tetherKernelVel_feedbackAtMost`, `metriplecticPairingVel_diag`, `tetheredBracketVel_energy`.
 - C2 (`tetherKernelVel_C2_at`, `tetherKernelVel_degenerate`): assumes `KineticEnergyCurlIdentity` (hcurl: $\operatorname{curl}(\delta H/\delta\omega)=u$) and integrability.
 - Polarization (`tetherKernelVel_polarizes_at`, `tetherKernelVel_polarizes`): assumes additivity of the projected slot and integrability.
 - Uniqueness (`uniqueness_vel`): C1–C3 with `FeedbackAtMostVel`, plus polarization hypotheses.
-- Non-uniqueness (`c1_c3_not_unique_vel`, `c1_c3_not_unique_vel_of_curl`): assumes C2 (or hcurl) and `hne` (some $\omega,F$ with nonzero pairing).
+- Non-uniqueness (`c1_c3_not_unique_vel`, `c1_c3_not_unique_vel_of_curl`): assumes C1 of `TetherKernelVel`, C2 (or hcurl) and `hne` (some $\omega,F$ with nonzero pairing).
 - Scaling (`velSlot_scale`, `step2_degree_vel`, `step5_tetherKernelVel`): assume scale invariance of $\delta F/\delta\omega$.
 - Product theorem `velocity_tether_product_theorem`: assumes κ ≥ 0; gives P1Vel ∧ P2Vel ∧ P3 ∧ P4.
 
@@ -40,7 +40,7 @@ Attained-maximum ⇒ `BddAbove` and sup-norm equality; Bochner and polar Pythago
 
 The theorem `frohmanian_metriplectic_system_canonical_uniqueness_and_global_regularity_product_theorem` proves `P₁ ∧ P₂ ∧ P₃ ∧ P₄` with `0 sorry` and only the standard axioms `[propext, Classical.choice, Quot.sound]`. The tether strength $\kappa$ is a parameter. The theorem takes the single hypothesis $0<\kappa$. Each conjunct says exactly the following.
 
-**P₁ (the tether kernel from saturation and polarization).** (a) A form $B$ that satisfies symmetry, (C1)–(C3), quadratic saturation $B(\omega,F,F)=\mathcal{T}_\kappa(\omega,F,F)$ and polarization, with $\mathcal{T}_\kappa$ = `TetherKernel κ` also polarizing, equals $\mathcal{T}_\kappa$. (b) The same holds from saturation and polarization alone (`uniqueness_of_saturation_and_polarization`), so (Sym) and (C1)–(C3) are not used in (a). (c) A form given by a kernel density $\alpha(\omega,x)=-\kappa\|\omega(x)\|^2$ equals $\mathcal{T}_\kappa$. (d) If $c\neq0$, $\omega'(x)=c\,\omega(x)$ and $\delta F$, $\delta G$ take the same value at $\omega'$ and $\omega$, then $\mathcal{T}_\kappa(\omega',F,G)=c^2\mathcal{T}_\kappa(\omega,F,G)$. The class of forms in (a) is nonempty if and only if $\mathcal{T}_\kappa$ satisfies (C2) and polarizes (`p1_hypothesis_class_nonempty_iff`). (C1) holds for every form because `CoadjointAction g ω` is defined to be `ω`, a stand-in for the coadjoint action of SDiff. **Open item:** which invariance (C1) is meant to state is not fixed by the author, and whether the class in (a) is empty or nonempty is not decided in Lean and is not claimed. The Master Product Theorem (P₁)–(P₄) is the main Truth Gate lock; the paper's other theorems (Casimir non-degeneracy, polarization, the (P₁)(a) class proposition, Young absorption) are the additional lock `remaining-theorems` in `SemanticsRest.lean` (`TRUTH_GATE.md`).
+**P₁ (the tether kernel from saturation and polarization).** (a) A form $B$ that satisfies symmetry, (C1)–(C3), quadratic saturation $B(\omega,F,F)=\mathcal{T}_\kappa(\omega,F,F)$ and polarization, with $\mathcal{T}_\kappa$ = `TetherKernel κ` also polarizing, equals $\mathcal{T}_\kappa$. (b) The same holds from saturation and polarization alone (`uniqueness_of_saturation_and_polarization`), so (Sym) and (C1)–(C3) are not used in (a). (c) A form given by a kernel density $\alpha(\omega,x)=-\kappa\|\omega(x)\|^2$ equals $\mathcal{T}_\kappa$. (d) If $c\neq0$, $\omega'(x)=c\,\omega(x)$ and $\delta F$, $\delta G$ take the same value at $\omega'$ and $\omega$, then $\mathcal{T}_\kappa(\omega',F,G)=c^2\mathcal{T}_\kappa(\omega,F,G)$. The class of forms in (a) is nonempty if and only if $\mathcal{T}_\kappa$ satisfies (C2) and polarizes (`p1_hypothesis_class_nonempty_iff`). (C1) is equivariance under the rigid motions $g=(R,a)$ of $\mathbb{R}^3$, $R\in SO(3)$: $B(g\cdot\omega,g_*F,g_*G)=B(\omega,F,G)$ with $(g\cdot\omega)(x)=R\,\omega(R^{-1}(x-a))$ (`CoadjointAction`) and $(g_*F)(\eta)=F(g^{-1}\cdot\eta)$; orbit points have differentiable coordinates so that rigid motions act on them. The action of all of SDiff is not formalized. The class in (a) is nonempty if and only if $\mathcal{T}_\kappa=0$ (`p1_class_and_polarization`); neither $\mathcal{T}_\kappa=0$ nor $\mathcal{T}_\kappa\neq0$ is proved, so whether the class is empty or nonempty is not decided and is not claimed. The Master Product Theorem (P₁)–(P₄) is the main Truth Gate lock; the paper's other theorems (Casimir non-degeneracy, polarization, the two (P₁)(a) class propositions, Young absorption) are the additional lock `remaining-theorems` in `SemanticsRest.lean` (`TRUTH_GATE.md`).
 
 **P₂ (metriplectic structure).** The tethered bracket is metriplectic, not Lie–Poisson. Its antisymmetric KKS part is skew and satisfies the cyclic Jacobi identity (`kksSymplecticForm_skew`, `kksPointwise_cyclic_jacobi_identity`; on trigonometric-polynomial fields, `jacF_eq_zero` in `FieldMetriplectic.lean`). Its tether part is symmetric (`tetF_symm`), degenerate in the energy direction $dH=u$ (`tetF_energy_left`, `tetF_energy_right`), and nonpositive on every real field when $\kappa w\ge0$ (`dissF_nonpos`). It is strictly negative at points where $\omega\neq0$ and the transverse projection is nonzero. The full bracket does not satisfy Jacobi. At $u=(\sin x,0,0)$ the mixed cyclic sum has coefficient $\tfrac32\kappa w\neq0$ (`shearX_mixed_ne_zero`). At $u=(\sin y,0,0)$ with the divergence-free triple $(0,0,\sin x)$ the coefficient is $\tfrac{3i}{8}\kappa w\neq0$ (`shearY_transverse_ne_zero`). The lemma `tethered_jacobi_identity_conditional` derives Jacobi from its hypotheses `hident` and `hvanish` and does not prove them. A Casimir/entropy degeneracy for the classical part is not proved.
 
@@ -74,13 +74,13 @@ These hypotheses are discharged only at $u_0\equiv0$. **Model caveat:** the spat
 
 ---
 
-## Modules (614 compiled theorem constants as reported by `AxiomAudit.lean`, `0 sorry`)
+## Modules (650 compiled theorem constants as reported by `AxiomAudit.lean`, `0 sorry`)
 
 | Module | Key Declarations | Status | Mathematical Content |
 |---|---|---|---|
 | `FinalProductTheorem.lean` | `frohmanian_metriplectic_system_canonical_uniqueness_and_global_regularity_product_theorem`, `vorticity_sup_norm_eq_of_isSpatialMax`, `polar_pythagoras_3d_sum`, `bochner_laplacian_3d_identity`, `concrete_bochner_polar_viscous_damping_at_max`, `beltrami_casimir_projection_zero`, `nonzero_smooth_ns_solution_exists`, `near_field_stretching_absorbed_by_viscous_direction_damping`, `constantin_fefferman_near_far_cutoff_bridge` | **PROVED (Unconditional, 26 theorems)** | Master 4-conjunct product theorem ($P_1 \wedge P_2 \wedge P_3 \wedge P_4$), KKS skew-symmetry and cyclic Jacobi identity for the classical part, Stage 2 `BddAbove`/`sSup` pinning, Stage 3 concrete 3D vector Bochner–polar identities, Stage 4 Beltrami Casimir projection vanishing & non-zero smooth NS flow inhabitation (`u_0 = c \neq 0`), and Stage 5 Constantin–Fefferman near/far cutoff bridge. |
 | `ForMathlib/Projection.lean` | `orthogonalProjectionOrthogonal`, idempotence, self-adjointness, kernel characterization | **PROVED (Unconditional, 7 theorems)** | Pointwise orthogonal projection $P_w^\perp v = v - \frac{\langle v,w\rangle}{\|w\|^2}w$ onto $w^\perp$. |
-| `ArnoldGeometric.lean` | `BiotSavart`, `KineticEnergyHamiltonian`, `classical_bracket_reproduces_Euler` | **PROVED (Unconditional, 43 theorems)** | Lie–Poisson bracket on $\mathrm{SDiff}(\mathbb{T}^3)^*$ and Biot–Savart Gâteaux derivative. |
+| `ArnoldGeometric.lean` | `BiotSavart`, `KineticEnergyHamiltonian`, `classical_bracket_reproduces_Euler`, `RigidMotion`, `CoadjointAction`, `div_rigidVal` | **PROVED (Unconditional, 62 theorems)** | Lie–Poisson bracket on divergence-free vorticity fields on $\mathbb{R}^3$ and Biot–Savart Gâteaux derivative. |
 | `SymplecticTether.lean` | `CalderonZygmundConstant3D_eq_three_halves`, `kappa_pos_of_eq_CZ`, `tetherPointwiseDensity_nonpos`, `tetherPointwiseDensity_strict_neg_of_noncasimir`, `tetherKernel_diagonal_nonpos`, `tetherKernel_strict_neg_of_orthogonal_component`, `tetherKernel_nondegenerate_on_casimir_defect` | **PROVED (Unconditional, 37 theorems)** | Construction of $\mathcal{K}_{\mathrm{FT}}$, exact Casimir conservation ($P_{\delta C}^\perp \omega = 0$), diagonal non-positivity, and **strict negativity on every non-Casimir transverse perturbation** $P_{\delta C}^\perp v \neq 0$ where $\omega \neq 0$. |
 | `Uniqueness.lean` | `uniqueness_of_minimal_tether`, `uniqueness_of_minimal_symmetric_tether`, `uniqueness_of_kernel_density`, `uniqueness_of_kernel_density_fun`, `tetherKernel_has_canonical_density`, `step2_degree_of_ne_zero`, `step5_higher_order` | **PROVED (Unconditional, 19 theorems)** | 5-step canonical classification proving $\mathcal{K}_{\mathrm{FT}}$ is the unique minimal-degree (degree 2 in $\omega$) Casimir-preserving symmetric metriplectic kernel up to $\kappa > 0$. |
 | `AnalyticPipeline.lean` | `youngs_absorption_elimination`, `holder_I4`, `comparison_ode_stability`, `comparison_ode_nonneg` | **PROVED (Unconditional, 14 theorems)** | Quartic $4 = 4$ Young absorption ($p = 4/3, q = 4$) cancelling $C_{\mathrm{CZ}}|\omega|^3$ into $-\frac{\nu}{3}|\omega|^2 - \frac{\kappa}{4}|\omega|^6$, and ODE comparison ceiling. |
@@ -91,12 +91,15 @@ These hypotheses are discharged only at $u_0\equiv0$. **Model caveat:** the spat
 | `FieldMetriplectic.lean` | `jacF_eq_zero`, `tetF_symm`, `tetF_energy_left`, `tetF_energy_right`, `dissF_nonpos`, `shearX_mixed_ne_zero`, `shearY_transverse_ne_zero` | **PROVED (Unconditional, 100 theorems)** | Metriplectic bracket on trigonometric-polynomial fields: Jacobi for the KKS part, symmetric energy-degenerate nonpositive tether part, explicit Jacobi failure of the full bracket. |
 | `ForMathlib/PiUL2.lean` | `PiL2`, `PiL2_apply`, `PiL2_idem`, `PiL2_selfAdjoint`, `PiL2_norm_le`, `PiL2_ker`, `PiL2_range`, `Pi_u_ae_eq_PiL2` | **PROVED** | $\Pi_u$ on $L^2(\mathbb{R}^3;\mathbb{R}^3)$ is Mathlib's orthogonal projection onto $(\mathrm{span}\{u\})^\perp$: linear, idempotent, self-adjoint, norm $\le1$, kernel $\mathrm{span}\{u\}$, range $(\mathrm{span}\{u\})^\perp$; equal a.e. to the pointwise `Pi_u`. |
 | `ForMathlib/Leray.lean` | `LerayProj.ofSubspace`, `divFreeL2`, `lerayL2`, `lerayL2_fixes_test` | **PROVED** | Leray projection built from the orthogonal projection onto the closure of smooth, compactly supported, divergence-free fields; self-adjointness and idempotence are theorems. |
-| `UniquenessC123.lean` | `c1_c3_not_unique`, `uniqueness_of_two_sided_feedback`, `step5_higher_order_vanishes`, `step5_tetherKernel` | **PROVED** | C1–C3 and symmetry do not determine `TetherKernel`: if it satisfies C2 and is nonzero somewhere, `2·TetherKernel` also satisfies C1–C3. Adding the minimality bound $B(F,F)\ge-\kappa\int|\omega|^2\|\Pi_u\delta F\|^2$ forces the quadratic form, and polarization gives uniqueness. A degree $n\ge3$ homogeneous remainder of a degree-2 kernel vanishes; for `TetherKernel` this gives $B=$ `TetherKernel`. |
+| `UniquenessC123.lean` | `c1_c3_not_unique`, `uniqueness_of_two_sided_feedback`, `step5_higher_order_vanishes`, `step5_tetherKernel` | **PROVED** | C1–C3 and symmetry do not determine `TetherKernel`: if it satisfies C1 and C2 and is nonzero somewhere, `2·TetherKernel` also satisfies C1–C3. Adding the minimality bound $B(F,F)\ge-\kappa\int|\omega|^2\|\Pi_u\delta F\|^2$ forces the quadratic form, and polarization gives uniqueness. A degree $n\ge3$ homogeneous remainder of a degree-2 kernel vanishes; for `TetherKernel` this gives $B=$ `TetherKernel`. |
 | `ForMathlib/LeibnizGaussian.lean` | `hasDerivAt_inner_curve`, `hasDerivAt_norm_sq_curve`, `hasDerivAt_norm_pow_four_curve`, `integral_heatKernel1D` | **PROVED** | Product rules for $\langle f,g\rangle$, $\|f\|^2$, $\|f\|^4$ along curves; the 1D heat kernel is positive with unit mass. |
-| `VelocityTether.lean` | `velocity_tether_product_theorem`, `uniqueness_vel`, `tetherKernelVel_polarizes`, `step5_tetherKernelVel` | **PROVED (assumptions as listed above, 28 theorems)** | The model tether: the velocity-slot redo of symmetry, sign, polarization, C1–C3 uniqueness, non-uniqueness, scaling, metriplectic and product results. |
+| `VelocityTether.lean` | `velocity_tether_product_theorem`, `uniqueness_vel`, `tetherKernelVel_polarizes`, `step5_tetherKernelVel` | **PROVED (assumptions as listed above, 27 theorems)** | The model tether: the velocity-slot redo of symmetry, sign, polarization, C1–C3 uniqueness, non-uniqueness, scaling, metriplectic and product results. |
 | `C2Analysis.lean` | `tetherKernel_C2_of_parallel`, `shear_C2_fails`, `tetherKernelVel_C2` | **PROVED** | C2 for `TetherKernel` is not true in general. $\delta H/\delta\omega$ is the stream function $\psi$, not $u$. C2 holds when $\psi\parallel u$ (Beltrami). It fails on the shear $u=(\sin z+\sin 2z,\cos z+\cos 2z,0)$, where $\operatorname{curl}\psi=u$, $\operatorname{curl}u=\omega$ and the $H$–$H$ tether pairing is $-\tfrac34\kappa\pi\neq0$. Projecting the velocity slot $\operatorname{curl}(\delta F/\delta\omega)$ (`TetherKernelVel`) restores C2. |
 | `CasimirCoupling.lean` | `casimirPerp`, `casimirKernel`, `casimirDensity`, `kksForm`, `casimirPerp_inner_omega`, `casimirPerp_idem`, `casimirKernel_diag`, `casimirKernel_diag_neg_nonpos`, `casimirKernel_diag_neg_of_defect_pos`, `casimir_bracket_of_parallel` | **PROVED (Unconditional, 11 theorems)** | The paper's Casimir coupling: $P_{\delta C}^\perp v=v-\frac{\langle v,\omega\rangle}{\|\omega\|^2}\omega$ (identity where $\omega=0$), $\mathcal{K}_{\mathrm{FT}}(\omega)(v,w)=\int\|\omega\|^2\langle P_{\delta C}^\perp v,P_{\delta C}^\perp w\rangle$, its nonpositive diagonal, strict negativity on a Casimir defect, and vanishing of the KKS form on fields parallel to $\omega$. It is not identified in Lean with the $\Pi_{u_\omega}$-based $\mathcal{T}_\kappa$ of the Master Product Theorem. |
 | `PaperStatements.lean` | `casimir_nondegeneracy`, `polarization_from_diagonal_agreement` | **PROVED (2 theorems)** | The paper's Casimir and polarization theorems as single Lean statements; locked to the paper in `SemanticsRest.lean`. |
+| `RigidMotionDivergence.lean` | `div_omega0`, `div_omegaRot_zero`, `rotation_not_div_free` | **PROVED** | Why orbit points have differentiable coordinates: with `div` written with `fderiv` (which is $0$ where a coordinate is not differentiable), $\omega_0(x)=(x_2+|x_3|,|x_3|,0)$ has $\operatorname{div}\omega_0=0$ everywhere, but $x\mapsto R\,\omega_0(R^{-1}x)$ for the rotation $R$ by $\pi/4$ about the $x_3$-axis has divergence $-1/2$ at the origin. |
+| `TetherPolarization.lean` | `polarizes_tetherKernel_iff`, `tetherKernel_C1_of_polarizes` | **PROVED** | $\mathcal{T}_\kappa$ satisfies (Pol) if and only if $\mathcal{T}_\kappa=0$: the functional $N(\eta)=|\eta(0)_1-\omega(0)_1|$ has no Gâteaux representative at $\omega$, and (Pol) for $H=kN+(H-kN)$ ($k=1$ or $2$) gives $\mathcal{T}_\kappa(\omega,H,H)=0$. |
+| `P1ClassEmptiness.lean` | `p1_class_nonempty_iff_tetherKernel_eq_zero`, `p1_class_plain_invariant_nonempty_iff`, `p1_class_and_polarization` | **PROVED** | With (C1) the rigid-motion equivariance $B(g\cdot\omega,g_*F,g_*G)=B(\omega,F,G)$, and also with plain invariance $B(g\cdot\omega,F,G)=B(\omega,F,G)$, the hypothesis class of (P$_1$)(a) is nonempty if and only if $\mathcal{T}_\kappa=0$. Neither $\mathcal{T}_\kappa=0$ nor $\mathcal{T}_\kappa\neq0$ is proved (both depend on the field `Classical.choose` picks in `FunctionalDerivative`), so the class is not shown empty and not shown nonempty. |
 
 ---
 
@@ -105,18 +108,30 @@ These hypotheses are discharged only at $u_0\equiv0$. **Model caveat:** the spat
 ```text
 FrohmanianSymplecticTether.ForMathlib.Projection: theorems=7 nonstandard=0
 FrohmanianSymplecticTether.IndependentMajorant: theorems=2 nonstandard=0
-FrohmanianSymplecticTether.GlobalRegularity: theorems=11 nonstandard=0
-FrohmanianSymplecticTether.NS_Equations: theorems=143 nonstandard=0
-FrohmanianSymplecticTether.ArnoldGeometric: theorems=43 nonstandard=0
-FrohmanianSymplecticTether.FinalProductTheorem: theorems=26 nonstandard=0
-FrohmanianSymplecticTether.AnalyticPipeline: theorems=14 nonstandard=0
-FrohmanianSymplecticTether.Uniqueness: theorems=16 nonstandard=0
-FrohmanianSymplecticTether.TetheredLyapunov: theorems=45 nonstandard=0
-FrohmanianSymplecticTether.SymplecticTether: theorems=38 nonstandard=0
-FrohmanianSymplecticTether.Stage6Calculus: theorems=35 nonstandard=0
+FrohmanianSymplecticTether.TetheredLyapunov: theorems=58 nonstandard=0
+FrohmanianSymplecticTether.Uniqueness: theorems=18 nonstandard=0
+FrohmanianSymplecticTether.Stage6Calculus: theorems=16 nonstandard=0
+FrohmanianSymplecticTether.ForMathlib.PiUL2: theorems=11 nonstandard=0
 FrohmanianSymplecticTether.ClosureBlueprint: theorems=22 nonstandard=0
+FrohmanianSymplecticTether.ForMathlib.Leray: theorems=9 nonstandard=0
 FrohmanianSymplecticTether.FieldMetriplectic: theorems=100 nonstandard=0
-TOTAL theorems=502 nonstandard=0
+FrohmanianSymplecticTether.TetherPolarization: theorems=6 nonstandard=0
+FrohmanianSymplecticTether.P1ClassEmptiness: theorems=3 nonstandard=0
+FrohmanianSymplecticTether.RigidMotionDivergence: theorems=10 nonstandard=0
+FrohmanianSymplecticTether.GlobalRegularity: theorems=11 nonstandard=0
+FrohmanianSymplecticTether.ArnoldGeometric: theorems=62 nonstandard=0
+FrohmanianSymplecticTether.NS_Equations: theorems=148 nonstandard=0
+FrohmanianSymplecticTether.UniquenessC123: theorems=7 nonstandard=0
+FrohmanianSymplecticTether.FinalProductTheorem: theorems=29 nonstandard=0
+FrohmanianSymplecticTether.VelocityTether: theorems=27 nonstandard=0
+FrohmanianSymplecticTether.AnalyticPipeline: theorems=14 nonstandard=0
+FrohmanianSymplecticTether.SymplecticTether: theorems=37 nonstandard=0
+FrohmanianSymplecticTether.C2Analysis: theorems=18 nonstandard=0
+FrohmanianSymplecticTether.GateauxRepresentative: theorems=17 nonstandard=0
+FrohmanianSymplecticTether.PaperStatements: theorems=2 nonstandard=0
+FrohmanianSymplecticTether.ForMathlib.LeibnizGaussian: theorems=5 nonstandard=0
+FrohmanianSymplecticTether.CasimirCoupling: theorems=11 nonstandard=0
+TOTAL theorems=650 nonstandard=0
 'FrohmanianSymplecticTether.FinalProductTheorem.frohmanian_metriplectic_system_canonical_uniqueness_and_global_regularity_product_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 

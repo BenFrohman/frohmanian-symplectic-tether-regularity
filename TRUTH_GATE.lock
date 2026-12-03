@@ -2,19 +2,17 @@
   "semantics_file": "FrohmanianSymplecticTether/Semantics.lean",
   "semantics_module": "FrohmanianSymplecticTether.Semantics",
   "paper_path": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex",
-  "paper_sha256": "19a91dbb4b7fa8fda6ce0461bbcf4e6a6bed9cc47e9b33c56c7302634bd74132",
+  "paper_sha256": "5edeafdc257f42234df4dfa3507317a68bcdb8aa49214e52d52c68ce8ff9c950",
   "main_theorems": [
     "FrohmanianSymplecticTether.FinalProductTheorem.frohmanian_metriplectic_system_canonical_uniqueness_and_global_regularity_product_theorem"
   ],
-  "lock_region_sha256": "0afec892f22c1bad72931f57a27dd5da8cb769569da9e6b98f66ae0e28957aa9",
+  "lock_region_sha256": "a99021f378f4eee294c456712aac3b71015a0571e6255073b8b791aabf9a015e",
   "draft_dirs": [],
   "lean_roots": [
     "FrohmanianSymplecticTether",
     "FrohmanianSymplecticTether.lean"
   ],
-  "certifying": false,
-  "reopened_reason": "CoadjointAction g ω is defined to be ω, a stand-in for the coadjoint action of SDiff, so (C1) carries no content; the rule of 2026-11-16 rejects stand-ins. The intended meaning of (C1) is the author's open decision (see TRUTH_GATE.md, Update 2026-12-01). Every other check passes.",
-  "reopened_on": "2026-12-01",
+  "certifying": true,
   "additional_locks": [
     {
       "name": "remaining-theorems",
@@ -22,17 +20,19 @@
       "semantics_module": "FrohmanianSymplecticTether.SemanticsRest",
       "audit_file": "scripts/TruthGateAuditRest.lean",
       "paper_path": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex",
-      "paper_sha256": "19a91dbb4b7fa8fda6ce0461bbcf4e6a6bed9cc47e9b33c56c7302634bd74132",
+      "paper_sha256": "5edeafdc257f42234df4dfa3507317a68bcdb8aa49214e52d52c68ce8ff9c950",
       "claims": [
         "casimir",
         "polarization",
         "p1class",
+        "polzero",
         "young"
       ],
       "main_theorems": [
         "FrohmanianSymplecticTether.PaperStatements.casimir_nondegeneracy",
         "FrohmanianSymplecticTether.PaperStatements.polarization_from_diagonal_agreement",
         "FrohmanianSymplecticTether.FinalProductTheorem.p1_hypothesis_class_nonempty_iff",
+        "FrohmanianSymplecticTether.P1ClassEmptiness.p1_class_and_polarization",
         "AnalyticPipeline.youngs_absorption_elimination"
       ],
       "paper_forbidden_names": [
@@ -54,11 +54,27 @@
         "p1_hypothesis_class_nonempty_iff",
         "youngs_absorption_elimination",
         "uniqueness_of_tether_by_polarization",
-        "uniqueness_of_kernel_density"
+        "uniqueness_of_kernel_density",
+        "CoadjointAction",
+        "RigidMotion",
+        "pushforward",
+        "invariantUnderCoadjointAction_iff",
+        "polarizes_tetherKernel_iff",
+        "p1_class_and_polarization",
+        "p1_class_nonempty_iff_tetherKernel_eq_zero"
       ],
-      "lock_region_sha256": "258d551f32fa50182d773cd2d7f0cb048476002ded43b132253f433be622125a",
-      "certifying": false,
-      "reopened_reason": "CoadjointAction g ω is defined to be ω, a stand-in for the coadjoint action of SDiff, so (C1) carries no content; the rule of 2026-11-16 rejects stand-ins. The intended meaning of (C1) is the author's open decision (see TRUTH_GATE.md, Update 2026-12-01). Every other check passes."
+      "lock_region_sha256": "f9e9c105d804138f7971806775ab1c69bc4c1f4081ca7c3531f6f80e17e40887",
+      "certifying": true,
+      "author_signoff": {
+        "by": "Benjamin Stanley Frohman",
+        "on": "2026-12-03T00:30-06:00",
+        "words": "I approve the new (C1) lock and the differentiable CoadjointOrbit"
+      }
     }
-  ]
+  ],
+  "author_signoff": {
+    "by": "Benjamin Stanley Frohman",
+    "on": "2026-12-03T00:30-06:00",
+    "words": "I approve the new (C1) lock and the differentiable CoadjointOrbit"
+  }
 }

@@ -5,16 +5,17 @@ Authors: Benjamin Stanley Frohman
 -/
 
 import FrohmanianSymplecticTether.PaperStatements
+import FrohmanianSymplecticTether.P1ClassEmptiness
 
 /-!
 # Truth Gate: semantics lock for the paper's remaining theorems (see `TRUTH_GATE.md`)
 
 PAPER_PATH: paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex
-PAPER_SHA256: 19a91dbb4b7fa8fda6ce0461bbcf4e6a6bed9cc47e9b33c56c7302634bd74132
-PAPER_SECTION: Section 1 Proposition prop:p1-class; Section 2 Theorem thm:casimir; Section 3 Theorem thm:polarization; Section 4 Theorem thm:young
+PAPER_SHA256: 5edeafdc257f42234df4dfa3507317a68bcdb8aa49214e52d52c68ce8ff9c950
+PAPER_SECTION: Section 1 Propositions prop:p1-class and prop:pol-zero; Section 2 Theorem thm:casimir; Section 3 Theorem thm:polarization; Section 4 Theorem thm:young
 
 Locked paper claims, quoted verbatim (one quote per claim: `casimir`, `polarization`,
-`p1class`, `young`, in the order below):
+`p1class`, `polzero`, `young`, in the order below):
 
 PAPER_QUOTE_BEGIN
 \begin{theorem}[Casimir non-degeneracy of $\mathcal{K}_{\mathrm{FT}}$]\label{thm:casimir}
@@ -30,13 +31,19 @@ PAPER_QUOTE_END
 
 PAPER_QUOTE_BEGIN
 \begin{theorem}[Polarization from diagonal agreement: \texttt{uniqueness\_of\_tether\_by\_polarization}]\label{thm:polarization}
-Let $\kappa\in\mathbb{R}$. If $B$ agrees with $T=\texttt{TetherKernel}\,\kappa$ on the diagonal ($B(\omega,F,F)=T(\omega,F,F)$ for every $\omega,F$) and both $B$ and $T$ satisfy the polarization identity $2B(\omega,F,G)=B(\omega,F+G,F+G)-B(\omega,F,F)-B(\omega,G,G)$ (and likewise for $T$), then $B(\omega,F,G)=T(\omega,F,G)$ for every $\omega,F,G$. The class of forms satisfying symmetry, C1--C3, saturation and polarization (with polarization of \texttt{TetherKernel}\,$\kappa$) is nonempty if and only if \texttt{TetherKernel}\,$\kappa$ satisfies C2 and polarizes (\texttt{p1\_hypothesis\_class\_nonempty\_iff}); here C1 uses the stand-in action of Remark~\ref{rem:c1-open}. Separately, if $B$ is given by a kernel density $\alpha$ equal pointwise to $-\kappa\|\omega(x)\|^2$, then $B=\texttt{TetherKernel}\,\kappa$ (\texttt{uniqueness\_of\_kernel\_density}).
+Let $\kappa\in\mathbb{R}$. If $B$ agrees with $T=\texttt{TetherKernel}\,\kappa$ on the diagonal ($B(\omega,F,F)=T(\omega,F,F)$ for every $\omega,F$) and both $B$ and $T$ satisfy the polarization identity $2B(\omega,F,G)=B(\omega,F+G,F+G)-B(\omega,F,F)-B(\omega,G,G)$ (and likewise for $T$), then $B(\omega,F,G)=T(\omega,F,G)$ for every $\omega,F,G$. The class of forms satisfying symmetry, C1--C3, saturation and polarization (with polarization of \texttt{TetherKernel}\,$\kappa$) is nonempty if and only if \texttt{TetherKernel}\,$\kappa$ satisfies C2 and polarizes (\texttt{p1\_hypothesis\_class\_nonempty\_iff}); here C1 is the rigid-motion equivariance (C1) of the Master Product Theorem. Separately, if $B$ is given by a kernel density $\alpha$ equal pointwise to $-\kappa\|\omega(x)\|^2$, then $B=\texttt{TetherKernel}\,\kappa$ (\texttt{uniqueness\_of\_kernel\_density}).
 \end{theorem}
 PAPER_QUOTE_END
 
 PAPER_QUOTE_BEGIN
 \begin{proposition}[\texttt{p1\_hypothesis\_class\_nonempty\_iff}]\label{prop:p1-class}
 For every $\kappa\in\mathbb{R}$, there is a map $B$ satisfying all hypotheses of (P$_1$)(a) if and only if $\mathcal{T}_\kappa$ satisfies (C2) and (Pol).
+\end{proposition}
+PAPER_QUOTE_END
+
+PAPER_QUOTE_BEGIN
+\begin{proposition}[\texttt{p1\_class\_and\_polarization}]\label{prop:pol-zero}
+For every $\kappa\in\mathbb{R}$: $\mathcal{T}_\kappa$ satisfies (Pol) if and only if $\mathcal{T}_\kappa(\omega,F,G)=0$ for all $\omega,F,G$; and there is a map $B$ satisfying all hypotheses of (P$_1$)(a) if and only if $\mathcal{T}_\kappa(\omega,F,G)=0$ for all $\omega,F,G$.
 \end{proposition}
 PAPER_QUOTE_END
 
@@ -58,8 +65,13 @@ Reading of the paper's terms (fixed here, once):
   Theorem thm:casimir; "for some `λ`" is an existential over `λ : T3 → ℝ`;
 * `T = TetherKernel κ` and `𝒯_κ` are the displayed integral of the Master Product Theorem,
   `-κ ∫ ‖ω(x)‖² ⟨Π_{u_ω} δF(ω)(x), Π_{u_ω} δG(ω)(x)⟩ dx`; "orbit point", "functional", `δF(ω)`,
-  `u_ω`, `Π_u`, `H`, `g·ω` are `CoadjointOrbit`, `Functional`, `FunctionalDerivative F ω`,
-  `velocity_from_vorticity ω`, `Pi_u`, `KineticEnergyHamiltonian`, `CoadjointAction g ω`;
+  `u_ω`, `Π_u`, `H` are `CoadjointOrbit`, `Functional`, `FunctionalDerivative F ω`,
+  `velocity_from_vorticity ω`, `Pi_u`, `KineticEnergyHamiltonian`;
+* (C1) is written out as in the Master Product Theorem: for `R : T3 ≃ₗᵢ[ℝ] T3` with
+  `LinearMap.det R = 1` and `a : T3`, the orbit point `gω` with `gω(x) = R ω(R⁻¹(x - a))` stands
+  for `g·ω`, and `gF`, `gG` with `gF(η) = F(ζ)`, `gG(η) = G(ζ)` whenever
+  `ζ(x) = R⁻¹ η(R x + a)` stand for `g_*F`, `g_*G`;
+* "`𝒯_κ(ω,F,G) = 0` for all `ω,F,G`" is `∀ ω F G, 𝒯_κ ω F G = 0`;
 * symmetry, (C1), (C2), (C3), saturation (Sat) and polarization (Pol) are the conditions as
   stated in the Master Product Theorem; "the hypotheses of (P1)(a)" are (Sym), (C1), (C2),
   (C3), (Sat) and (Pol) of `B` together with (Pol) of `𝒯_κ`;
@@ -68,11 +80,13 @@ Reading of the paper's terms (fixed here, once):
 
 `formal_claim_X` is the statement of the corresponding library theorem:
 `PaperStatements.casimir_nondegeneracy`, `PaperStatements.polarization_from_diagonal_agreement`,
-`FinalProductTheorem.p1_hypothesis_class_nonempty_iff`, `AnalyticPipeline.youngs_absorption_elimination`.
+`FinalProductTheorem.p1_hypothesis_class_nonempty_iff`, `P1ClassEmptiness.p1_class_and_polarization`,
+`AnalyticPipeline.youngs_absorption_elimination`.
 
-Scope: `CoadjointAction` is a stand-in (it is the identity), so (C1) carries no content; what (C1)
-is meant to state is open (Remark rem:c1-open) and nothing here says the hypothesis class of
-(P1)(a) is empty or nonempty. No Navier--Stokes regularity is claimed, and no Clay Millennium
+Scope: (C1) is equivariance under the rigid motions of `ℝ³`, not under all of `SDiff`.
+Proposition prop:pol-zero says the hypothesis class of (P1)(a) is nonempty if and only if
+`𝒯_κ = 0`; neither `𝒯_κ = 0` nor `𝒯_κ ≠ 0` is proved, so nothing here says the class is empty
+or nonempty (Remark rem:c1-open). No Navier--Stokes regularity is claimed, and no Clay Millennium
 claim is made.
 -/
 
@@ -201,7 +215,12 @@ def paper_Pol (B : CoadjointOrbit → Functional → Functional → ℝ) : Prop 
 and (Pol) of `𝒯_κ`. -/
 def paper_P1a_hyps (κ : ℝ) (B : CoadjointOrbit → Functional → Functional → ℝ) : Prop :=
   (∀ ω F G, B ω F G = B ω G F) ∧
-  (∀ (g : T3 → T3) ω F G, B (CoadjointAction g ω) F G = B ω F G) ∧
+  (∀ (R : T3 ≃ₗᵢ[ℝ] T3) (a : T3), LinearMap.det (R.toLinearEquiv : T3 →ₗ[ℝ] T3) = 1 →
+    ∀ (ω gω : CoadjointOrbit) (F G gF gG : Functional),
+      (∀ x, gω.val x = R (ω.val (R.symm (x - a)))) →
+      (∀ η ζ : CoadjointOrbit, (∀ x, ζ.val x = R.symm (η.val (R x + a))) →
+        gF η = F ζ ∧ gG η = G ζ) →
+      B gω gF gG = B ω F G) ∧
   (∀ ω F, B ω F KineticEnergyHamiltonian = 0) ∧
   (∀ ω F, B ω F F ≤ -κ * ∫ x, ‖ω.val x‖ ^ 2 *
       ‖Pi_u (velocity_from_vorticity ω) (FunctionalDerivative F ω) x‖ ^ 2 ∂NavierStokes3D.volume) ∧
@@ -231,10 +250,10 @@ theorem paper_P1a_hyps_iff (κ : ℝ) (B : CoadjointOrbit → Functional → Fun
         SaturatesTetherQuadratic κ B ∧ Polarizes B ∧ Polarizes (TetherKernel κ)) := by
   constructor
   · rintro ⟨hs, h1, h2, h3, hsat, hpB, hpT⟩
-    exact ⟨hs, fun g F G ω => h1 g ω F G, fun F ω => h2 ω F, fun F ω => h3 ω F,
+    exact ⟨hs, (invariantUnderCoadjointAction_iff B).mpr h1, fun F ω => h2 ω F, fun F ω => h3 ω F,
       fun F ω => hsat ω F, hpB, hpT⟩
   · rintro ⟨hs, h1, h2, h3, hsat, hpB, hpT⟩
-    exact ⟨hs, fun g ω F G => h1 g F G ω, fun ω F => h2 F ω, fun ω F => h3 F ω,
+    exact ⟨hs, (invariantUnderCoadjointAction_iff B).mp h1, fun ω F => h2 F ω, fun ω F => h3 F ω,
       fun ω F => hsat F ω, hpB, hpT⟩
 
 /-- The fixed correspondence for Theorem thm:polarization. -/
@@ -300,6 +319,66 @@ theorem intended_correspondence_p1class : formal_claim_p1class ↔ paper_claim_p
       obtain ⟨B, hB⟩ := (hp kappa).mpr ⟨fun ω F => h2 F ω, hpT⟩
       exact ⟨B, (paper_P1a_hyps_iff kappa B).mp hB⟩
 
+/-- Lean statement of Proposition prop:pol-zero: `P1ClassEmptiness.p1_class_and_polarization`. -/
+def formal_claim_polzero : Prop :=
+  ∀ {kappa : ℝ},
+    (Polarizes (TetherKernel kappa) ↔ TetherKernel kappa = 0) ∧
+    ((∃ B : CoadjointOrbit → Functional → Functional → ℝ,
+      (∀ ω F G, B ω F G = B ω G F) ∧ InvariantUnderCoadjointAction B ∧
+      DegenerateWRTKineticEnergy B ∧ ProducesControllableNegativeFeedback kappa B ∧
+      SaturatesTetherQuadratic kappa B ∧ Polarizes B ∧ Polarizes (TetherKernel kappa)) ↔
+    TetherKernel kappa = 0)
+
+/-- Proposition prop:pol-zero, written out from its English. -/
+def paper_claim_polzero : Prop :=
+  ∀ κ : ℝ,
+    (paper_Pol (paper_T κ) ↔ ∀ ω F G, paper_T κ ω F G = 0) ∧
+    ((∃ B : CoadjointOrbit → Functional → Functional → ℝ, paper_P1a_hyps κ B) ↔
+      ∀ ω F G, paper_T κ ω F G = 0)
+
+/-- `𝒯_κ = 0` as a function is `𝒯_κ(ω,F,G) = 0` for all `ω,F,G`. -/
+theorem tetherKernel_eq_zero_iff (κ : ℝ) :
+    TetherKernel κ = 0 ↔ ∀ ω F G, paper_T κ ω F G = 0 := by
+  constructor
+  · intro h ω F G
+    show TetherKernel κ ω F G = 0
+    rw [h]; rfl
+  · intro h
+    funext ω F G
+    exact h ω F G
+
+/-- The fixed correspondence for Proposition prop:pol-zero. -/
+theorem intended_correspondence_polzero : formal_claim_polzero ↔ paper_claim_polzero := by
+  constructor
+  · intro hf κ
+    obtain ⟨h1, h2⟩ := @hf κ
+    refine ⟨?_, ?_⟩
+    · constructor
+      · intro hP
+        exact (tetherKernel_eq_zero_iff κ).mp (h1.mp hP)
+      · intro hz
+        exact h1.mpr ((tetherKernel_eq_zero_iff κ).mpr hz)
+    · constructor
+      · rintro ⟨B, hB⟩
+        exact (tetherKernel_eq_zero_iff κ).mp (h2.mp ⟨B, (paper_P1a_hyps_iff κ B).mp hB⟩)
+      · intro hz
+        obtain ⟨B, hB⟩ := h2.mpr ((tetherKernel_eq_zero_iff κ).mpr hz)
+        exact ⟨B, (paper_P1a_hyps_iff κ B).mpr hB⟩
+  · intro hp kappa
+    obtain ⟨h1, h2⟩ := hp kappa
+    refine ⟨?_, ?_⟩
+    · constructor
+      · intro hP
+        exact (tetherKernel_eq_zero_iff kappa).mpr (h1.mp hP)
+      · intro hz
+        exact h1.mpr ((tetherKernel_eq_zero_iff kappa).mp hz)
+    · constructor
+      · rintro ⟨B, hB⟩
+        exact (tetherKernel_eq_zero_iff kappa).mpr (h2.mp ⟨B, (paper_P1a_hyps_iff kappa B).mpr hB⟩)
+      · intro hz
+        obtain ⟨B, hB⟩ := h2.mpr ((tetherKernel_eq_zero_iff kappa).mp hz)
+        exact ⟨B, (paper_P1a_hyps_iff kappa B).mp hB⟩
+
 /-- Lean statement of Theorem thm:young: `AnalyticPipeline.youngs_absorption_elimination`. -/
 def formal_claim_young : Prop :=
   ∀ {kappa : ℝ} (M I₄ I₆ phi_norm C_abs : ℝ), 0 ≤ I₆ →
@@ -354,6 +433,14 @@ theorem formal_claim_p1class_holds : formal_claim_p1class :=
 /-- Proposition prop:p1-class, transported across the correspondence. -/
 theorem paper_claim_p1class_holds : paper_claim_p1class :=
   intended_correspondence_p1class.mp formal_claim_p1class_holds
+
+/-- `P1ClassEmptiness.p1_class_and_polarization` proves `formal_claim_polzero`. -/
+theorem formal_claim_polzero_holds : formal_claim_polzero :=
+  FrohmanianSymplecticTether.P1ClassEmptiness.p1_class_and_polarization
+
+/-- Proposition prop:pol-zero, transported across the correspondence. -/
+theorem paper_claim_polzero_holds : paper_claim_polzero :=
+  intended_correspondence_polzero.mp formal_claim_polzero_holds
 
 /-- `AnalyticPipeline.youngs_absorption_elimination` proves `formal_claim_young`. -/
 theorem formal_claim_young_holds : formal_claim_young :=

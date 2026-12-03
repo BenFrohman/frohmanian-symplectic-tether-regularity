@@ -11,9 +11,9 @@ public import FrohmanianSymplecticTether.Uniqueness
 /-!
 # C1–C3 alone do not determine the tether kernel; two-sided feedback does
 
-* `scaled_tether_admissible`: for `c ≥ 1`, `c · TetherKernel` is symmetric and satisfies C1, C3,
-  and C2 whenever `TetherKernel` does.
-* `c1_c3_not_unique`: if `TetherKernel` satisfies C2 and is nonzero somewhere on the diagonal,
+* `scaled_tether_admissible`: for `c ≥ 1`, `c · TetherKernel` is symmetric and satisfies C3,
+  and C1 and C2 whenever `TetherKernel` does.
+* `c1_c3_not_unique`: if `TetherKernel` satisfies C1 and C2 and is nonzero somewhere on the diagonal,
   then `2 · TetherKernel` is a symmetric C1–C3 correction different from `TetherKernel`.
   So uniqueness needs an extra condition.
 * `uniqueness_of_two_sided_feedback`: replace saturation by the minimality bound
@@ -29,14 +29,15 @@ namespace FrohmanianTether
 
 variable {kappa : ℝ}
 
-/-- `c · TetherKernel` with `c ≥ 1` is symmetric, C1, C3, and C2 when `TetherKernel` is. -/
+/-- `c · TetherKernel` with `c ≥ 1` is symmetric and C3, and C1 and C2 when `TetherKernel` is. -/
 public theorem scaled_tether_admissible (hκ : 0 < kappa) (c : ℝ) (hc : 1 ≤ c)
+    (hC1T : InvariantUnderCoadjointAction (TetherKernel kappa))
     (hC2T : DegenerateWRTKineticEnergy (TetherKernel kappa)) :
     let B := fun ω F G => c * TetherKernel kappa ω F G
     (∀ ω F G, B ω F G = B ω G F) ∧ InvariantUnderCoadjointAction B ∧
       DegenerateWRTKineticEnergy B ∧ ProducesControllableNegativeFeedback kappa B := by
   refine ⟨fun ω F G => by show c * _ = c * _; rw [tetherKernel_comm], fun g F G ω => by
-    simp only [tetherKernel_C1 g F G ω], fun F ω => by simp only [hC2T F ω, mul_zero],
+    show c * _ = c * _; rw [hC1T g F G ω], fun F ω => by simp only [hC2T F ω, mul_zero],
     fun F ω => ?_⟩
   show c * _ ≤ _
   rw [tetherKernel_quadratic_form]
@@ -50,13 +51,14 @@ public theorem scaled_tether_admissible (hκ : 0 < kappa) (c : ℝ) (hc : 1 ≤ 
 
 /-- **Scaffolding (ψ-slot).** C2 fails for this form (`shear_C2_fails`); the model is `TetherKernelVel` (VelocityTether.lean). C1–C3 and symmetry do not single out `TetherKernel`. -/
 public theorem c1_c3_not_unique (hκ : 0 < kappa)
+    (hC1T : InvariantUnderCoadjointAction (TetherKernel kappa))
     (hC2T : DegenerateWRTKineticEnergy (TetherKernel kappa))
     (hne : ∃ ω F, TetherKernel kappa ω F F ≠ 0) :
     ∃ B : CoadjointOrbit → Functional → Functional → ℝ,
       (∀ ω F G, B ω F G = B ω G F) ∧ InvariantUnderCoadjointAction B ∧
       DegenerateWRTKineticEnergy B ∧ ProducesControllableNegativeFeedback kappa B ∧
       ∃ ω F G, B ω F G ≠ TetherKernel kappa ω F G := by
-  obtain ⟨h1, h2, h3, h4⟩ := scaled_tether_admissible hκ 2 (by norm_num) hC2T
+  obtain ⟨h1, h2, h3, h4⟩ := scaled_tether_admissible hκ 2 (by norm_num) hC1T hC2T
   obtain ⟨ω, F, hF⟩ := hne
   refine ⟨_, h1, h2, h3, h4, ω, F, F, ?_⟩
   intro h
@@ -118,7 +120,7 @@ public theorem step5_higher_order_vanishes {X : Type*} (scale : X → X) (c : �
 
 /-- Orbit scaling `ω ↦ c • ω`. -/
 @[expose] public def scaleOrbit (c : ℝ) (ω : CoadjointOrbit) : CoadjointOrbit :=
-  ⟨fun x => c • ω.val x, fun x => by rw [NavierStokes3D.div_smul, ω.property x, mul_zero]⟩
+  ⟨fun x => c • ω.val x, fun x => by rw [NavierStokes3D.div_smul, ω.property x, mul_zero], orbit_smul_differentiable c ω⟩
 
 /-- **Scaffolding (ψ-slot).** C2 fails for this form (`shear_C2_fails`); the model is `TetherKernelVel` (VelocityTether.lean). **Step 5 for `TetherKernel`.** Fix `F, G` whose functional derivatives are invariant under
 `ω ↦ c • ω` (`|c| > 1`). If a correction `B = TetherKernel + R` is degree 2 under this scaling

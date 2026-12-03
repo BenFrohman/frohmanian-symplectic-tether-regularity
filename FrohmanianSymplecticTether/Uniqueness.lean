@@ -238,23 +238,23 @@ public theorem step2_degree_of_canonical_density
     (F G : Functional) (ω : CoadjointOrbit) (c : ℝ)
     (hFD_F : FunctionalDerivative F
         ⟨fun x => c • ω.val x, fun x => by
-          rw [div_smul, ω.property x, mul_zero]⟩ =
+          rw [div_smul, ω.property x, mul_zero], orbit_smul_differentiable c ω⟩ =
       FunctionalDerivative F ω)
     (hFD_G : FunctionalDerivative G
         ⟨fun x => c • ω.val x, fun x => by
-          rw [div_smul, ω.property x, mul_zero]⟩ =
+          rw [div_smul, ω.property x, mul_zero], orbit_smul_differentiable c ω⟩ =
       FunctionalDerivative G ω)
     (hPi : Pi_u (velocity_from_vorticity
         ⟨fun x => c • ω.val x, fun x => by
-          rw [div_smul, ω.property x, mul_zero]⟩) =
+          rw [div_smul, ω.property x, mul_zero], orbit_smul_differentiable c ω⟩) =
       Pi_u (velocity_from_vorticity ω)) :
     B ⟨fun x => c • ω.val x, fun x => by
-          rw [div_smul, ω.property x, mul_zero]⟩ F G =
+          rw [div_smul, ω.property x, mul_zero], orbit_smul_differentiable c ω⟩ F G =
       c ^ 2 * B ω F G := by
   have hB := uniqueness_of_kernel_density B α h_repr hα
   set ωc : CoadjointOrbit :=
     ⟨fun x => c • ω.val x, fun x => by
-      rw [div_smul, ω.property x, mul_zero]⟩
+      rw [div_smul, ω.property x, mul_zero], orbit_smul_differentiable c ω⟩
   have hTc : B ωc F G = TetherKernel kappa ωc F G := hB ωc F G
   have hT : B ω F G = TetherKernel kappa ω F G := hB ω F G
   have hfun :
@@ -325,7 +325,7 @@ public theorem Pi_u_smul_of_ne_zero (c : ℝ) (hc : c ≠ 0) (u : VelocityField)
 public theorem hPi_of_ne_zero (ω : CoadjointOrbit) (c : ℝ) (hc : c ≠ 0) :
     Pi_u (velocity_from_vorticity
         ⟨fun x => c • ω.val x, fun x => by
-          rw [div_smul, ω.property x, mul_zero]⟩) =
+          rw [div_smul, ω.property x, mul_zero], orbit_smul_differentiable c ω⟩) =
       Pi_u (velocity_from_vorticity ω) := by
   simp only [velocity_from_vorticity_eq_BiotSavart]
   rw [BiotSavart_smul]
@@ -338,18 +338,18 @@ public theorem step2_degree
     (F G : Functional) (ω : CoadjointOrbit) (c : ℝ)
     (hFD_F : FunctionalDerivative F
         ⟨fun x => c • ω.val x, fun x => by
-          rw [div_smul, ω.property x, mul_zero]⟩ =
+          rw [div_smul, ω.property x, mul_zero], orbit_smul_differentiable c ω⟩ =
       FunctionalDerivative F ω)
     (hFD_G : FunctionalDerivative G
         ⟨fun x => c • ω.val x, fun x => by
-          rw [div_smul, ω.property x, mul_zero]⟩ =
+          rw [div_smul, ω.property x, mul_zero], orbit_smul_differentiable c ω⟩ =
       FunctionalDerivative G ω)
     (hPi : Pi_u (velocity_from_vorticity
         ⟨fun x => c • ω.val x, fun x => by
-          rw [div_smul, ω.property x, mul_zero]⟩) =
+          rw [div_smul, ω.property x, mul_zero], orbit_smul_differentiable c ω⟩) =
       Pi_u (velocity_from_vorticity ω)) :
     TetherKernel kappa ⟨fun x => c • ω.val x, fun x => by
-          rw [div_smul, ω.property x, mul_zero]⟩ F G =
+          rw [div_smul, ω.property x, mul_zero], orbit_smul_differentiable c ω⟩ F G =
       c ^ 2 * TetherKernel kappa ω F G :=
   step2_degree_of_canonical_density (TetherKernel kappa) (canonicalTetherDensity kappa)
     tetherKernel_has_canonical_density (fun _ _ => rfl) F G ω c hFD_F hFD_G hPi
@@ -361,19 +361,19 @@ public theorem step5_higher_order
     (F G : Functional) (ω : CoadjointOrbit) (c : ℝ)
     (hFD_F : FunctionalDerivative F
         ⟨fun x => c • ω.val x, fun x => by
-          rw [div_smul, ω.property x, mul_zero]⟩ =
+          rw [div_smul, ω.property x, mul_zero], orbit_smul_differentiable c ω⟩ =
       FunctionalDerivative F ω)
     (hFD_G : FunctionalDerivative G
         ⟨fun x => c • ω.val x, fun x => by
-          rw [div_smul, ω.property x, mul_zero]⟩ =
+          rw [div_smul, ω.property x, mul_zero], orbit_smul_differentiable c ω⟩ =
       FunctionalDerivative G ω)
     (hPi : Pi_u (velocity_from_vorticity
         ⟨fun x => c • ω.val x, fun x => by
-          rw [div_smul, ω.property x, mul_zero]⟩) =
+          rw [div_smul, ω.property x, mul_zero], orbit_smul_differentiable c ω⟩) =
       Pi_u (velocity_from_vorticity ω))
     {n : Nat} (_hn : 3 ≤ n) :
     TetherKernel kappa ⟨fun x => c • ω.val x, fun x => by
-          rw [div_smul, ω.property x, mul_zero]⟩ F G =
+          rw [div_smul, ω.property x, mul_zero], orbit_smul_differentiable c ω⟩ F G =
       c ^ 2 * TetherKernel kappa ω F G :=
   step2_degree F G ω c hFD_F hFD_G hPi
 
@@ -382,14 +382,14 @@ public theorem step2_degree_of_ne_zero
     (F G : Functional) (ω : CoadjointOrbit) (c : ℝ) (hc : c ≠ 0)
     (hFD_F : FunctionalDerivative F
         ⟨fun x => c • ω.val x, fun x => by
-          rw [div_smul, ω.property x, mul_zero]⟩ =
+          rw [div_smul, ω.property x, mul_zero], orbit_smul_differentiable c ω⟩ =
       FunctionalDerivative F ω)
     (hFD_G : FunctionalDerivative G
         ⟨fun x => c • ω.val x, fun x => by
-          rw [div_smul, ω.property x, mul_zero]⟩ =
+          rw [div_smul, ω.property x, mul_zero], orbit_smul_differentiable c ω⟩ =
       FunctionalDerivative G ω) :
     TetherKernel kappa ⟨fun x => c • ω.val x, fun x => by
-          rw [div_smul, ω.property x, mul_zero]⟩ F G =
+          rw [div_smul, ω.property x, mul_zero], orbit_smul_differentiable c ω⟩ F G =
       c ^ 2 * TetherKernel kappa ω F G :=
   step2_degree F G ω c hFD_F hFD_G (hPi_of_ne_zero ω c hc)
 

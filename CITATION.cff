@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this Lean 4 formalization or paper, please cite it as below."
-title: "The Frohmanian Symplectic Tether: Canonical Uniqueness on Coadjoint Orbits of SDiff(T^3), Non-Degenerate Casimir Coupling, and Conditional Global Regularity via Quartic Young Absorption in Lean 4"
+title: "The Frohmanian Symplectic Tether: Canonical Uniqueness on Divergence-Free Vorticity Fields on R^3, Non-Degenerate Casimir Coupling, and Conditional Global Regularity via Quartic Young Absorption in Lean 4"
 authors:
   - family-names: "Frohman"
     given-names: "Benjamin Stanley"

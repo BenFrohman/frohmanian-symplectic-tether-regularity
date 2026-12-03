@@ -11,17 +11,17 @@ import FrohmanianSymplecticTether.FinalProductTheorem
 
 PAPER_PATH: paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex
 PAPER_SECTION: Section 1 "Introduction and Single-Sentence Final Product Form", Theorem "Master Product Theorem", all four conjuncts (P1)-(P4)
-PAPER_SHA256: 19a91dbb4b7fa8fda6ce0461bbcf4e6a6bed9cc47e9b33c56c7302634bd74132
+PAPER_SHA256: 5edeafdc257f42234df4dfa3507317a68bcdb8aa49214e52d52c68ce8ff9c950
 
 Locked paper claim, quoted verbatim:
 
 PAPER_QUOTE_BEGIN
 \begin{theorem}[Master Product Theorem: \texttt{frohmanian\_metriplectic\_system\_canonical\_uniqueness\_and\_global\_regularity\_product\_theorem}]
-Fix $\kappa>0$. Points $x$ range over Lean's \texttt{T3}, which is $\mathbb{R}^3$ with Lebesgue measure; all integrals are over \texttt{T3}. An orbit point $\omega$ is a field $\omega:\texttt{T3}\to\mathbb{R}^3$ with $\operatorname{div}\omega=0$ everywhere (\texttt{CoadjointOrbit}); a functional is a map $F$ from orbit points to $\mathbb{R}$, and $F+G$ is the pointwise sum. Write $\delta F(\omega)$ for \texttt{FunctionalDerivative}~$F$~$\omega$, $u_\omega$ for \texttt{velocity\_from\_vorticity}~$\omega$, $\Pi_u v=v-\bigl(\int\langle v,u\rangle\big/\int\|u\|^2\bigr)u$ for \texttt{Pi\_u}, $H$ for \texttt{KineticEnergyHamiltonian}, $g\cdot\omega$ for \texttt{CoadjointAction}~$g$~$\omega$ (defined to be $\omega$), $\{F,G\}(\omega)$ for \texttt{ClassicalBracket}~$F$~$G$~$\omega$, and
+Fix $\kappa>0$. Points $x$ range over Lean's \texttt{T3}, which is $\mathbb{R}^3$ with Lebesgue measure; all integrals are over \texttt{T3}. An orbit point $\omega$ is a field $\omega:\texttt{T3}\to\mathbb{R}^3$ whose coordinates are differentiable at every point, with $\operatorname{div}\omega=0$ everywhere (\texttt{CoadjointOrbit}); a functional is a map $F$ from orbit points to $\mathbb{R}$, and $F+G$ is the pointwise sum. Write $\delta F(\omega)$ for \texttt{FunctionalDerivative}~$F$~$\omega$, $u_\omega$ for \texttt{velocity\_from\_vorticity}~$\omega$, $\Pi_u v=v-\bigl(\int\langle v,u\rangle\big/\int\|u\|^2\bigr)u$ for \texttt{Pi\_u}, $H$ for \texttt{KineticEnergyHamiltonian}, and $\{F,G\}(\omega)$ for \texttt{ClassicalBracket}~$F$~$G$~$\omega$. A rigid motion $g=(R,a)$ is a pair of $R\in SO(3)$, a linear isometry of $\mathbb{R}^3$ with $\det R=1$, and $a\in\mathbb{R}^3$; $g\cdot\omega$ is the orbit point $(g\cdot\omega)(x)=R\,\omega(R^{-1}(x-a))$ (\texttt{CoadjointAction}~$g$~$\omega$), and $g_*F$ is the functional $(g_*F)(\eta)=F(g^{-1}\cdot\eta)$, where $(g^{-1}\cdot\eta)(x)=R^{-1}\eta(Rx+a)$. Write
 \[
 \mathcal{T}_\kappa(\omega,F,G)=-\kappa\int\|\omega(x)\|^2\,\bigl\langle\Pi_{u_\omega}\delta F(\omega)(x),\,\Pi_{u_\omega}\delta G(\omega)(x)\bigr\rangle\,dx
 \]
-for \texttt{TetherKernel}~$\kappa$. For a map $B$ sending an orbit point and two functionals to a real number, consider the conditions: (Sym) $B(\omega,F,G)=B(\omega,G,F)$; (C1) $B(g\cdot\omega,F,G)=B(\omega,F,G)$ for every $g:\texttt{T3}\to\texttt{T3}$; (C2) $B(\omega,F,H)=0$; (C3) $B(\omega,F,F)\le-\kappa\int\|\omega(x)\|^2\|\Pi_{u_\omega}\delta F(\omega)(x)\|^2\,dx$; (Sat) $B(\omega,F,F)=\mathcal{T}_\kappa(\omega,F,F)$; (Pol) $2B(\omega,F,G)=B(\omega,F+G,F+G)-B(\omega,F,F)-B(\omega,G,G)$; each for all $\omega,F,G$. Then the following hold.
+for \texttt{TetherKernel}~$\kappa$. For a map $B$ sending an orbit point and two functionals to a real number, consider the conditions: (Sym) $B(\omega,F,G)=B(\omega,G,F)$; (C1) $B(g\cdot\omega,g_*F,g_*G)=B(\omega,F,G)$ for every rigid motion $g$; (C2) $B(\omega,F,H)=0$; (C3) $B(\omega,F,F)\le-\kappa\int\|\omega(x)\|^2\|\Pi_{u_\omega}\delta F(\omega)(x)\|^2\,dx$; (Sat) $B(\omega,F,F)=\mathcal{T}_\kappa(\omega,F,F)$; (Pol) $2B(\omega,F,G)=B(\omega,F+G,F+G)-B(\omega,F,F)-B(\omega,G,G)$; each for all $\omega,F,G$. Then the following hold.
 
 \textbf{(P$_1$)} (a) If $B$ satisfies (Sym), (C1), (C2), (C3), (Sat) and (Pol), and $\mathcal{T}_\kappa$ satisfies (Pol), then $B(\omega,F,G)=\mathcal{T}_\kappa(\omega,F,G)$ for all $\omega,F,G$. (b) If $B$ satisfies (Sat) and (Pol), and $\mathcal{T}_\kappa$ satisfies (Pol), then $B(\omega,F,G)=\mathcal{T}_\kappa(\omega,F,G)$ for all $\omega,F,G$. (c) If $\alpha$ maps an orbit point and a point of \texttt{T3} to a real number, $B(\omega,F,G)=\int\alpha(\omega,x)\langle\Pi_{u_\omega}\delta F(\omega)(x),\Pi_{u_\omega}\delta G(\omega)(x)\rangle\,dx$ for all $\omega,F,G$, and $\alpha(\omega,x)=-\kappa\|\omega(x)\|^2$ for all $\omega,x$, then $B(\omega,F,G)=\mathcal{T}_\kappa(\omega,F,G)$ for all $\omega,F,G$. (d) If $c\neq0$, $\omega'$ is an orbit point with $\omega'(x)=c\,\omega(x)$ for all $x$, $\delta F(\omega')=\delta F(\omega)$ and $\delta G(\omega')=\delta G(\omega)$, then $\mathcal{T}_\kappa(\omega',F,G)=c^2\,\mathcal{T}_\kappa(\omega,F,G)$.
 
@@ -34,9 +34,14 @@ for \texttt{TetherKernel}~$\kappa$. For a map $B$ sending an orbit point and two
 PAPER_QUOTE_END
 
 Reading of the paper's terms (fixed here, once):
-* "orbit point", "functional", `δF(ω)`, `u_ω`, `Π_u`, `H`, `g·ω` and `{F,G}` are the Lean objects
+* "orbit point", "functional", `δF(ω)`, `u_ω`, `Π_u`, `H` and `{F,G}` are the Lean objects
   `CoadjointOrbit`, `Functional`, `FunctionalDerivative F ω`, `velocity_from_vorticity ω`, `Pi_u`,
-  `KineticEnergyHamiltonian`, `CoadjointAction g ω` and `ClassicalBracket F G ω` named in the theorem;
+  `KineticEnergyHamiltonian` and `ClassicalBracket F G ω` named in the theorem;
+* "`R ∈ SO(3)`, a linear isometry of `ℝ³` with `det R = 1`" is `R : T3 ≃ₗᵢ[ℝ] T3` with
+  `LinearMap.det R = 1`; (C1) for the rigid motion `g = (R, a)` is written with the orbit point
+  `gω`, `gω(x) = R ω(R⁻¹(x - a))`, for `g·ω` and the functionals `gF`, `gG` with
+  `gF(η) = F(ζ)`, `gG(η) = G(ζ)` whenever `ζ(x) = R⁻¹ η(R x + a)`, for `g_*F`, `g_*G`
+  (`ζ` is `g⁻¹·η`);
 * `𝒯_κ` is written out as the displayed integral; `ω'` is any orbit point with `ω'(x) = c • ω(x)`;
 * (Sym), (C1), (C2), (C3), (Sat), (Pol), the kernel-density hypothesis, `ω_KKS`, the
   Frohmanian pairing, the tethered bracket, the pointwise tether density and `sup_x` are
@@ -85,7 +90,12 @@ def paper_claim : Prop :=
     -- (P1)
     ((∀ B : CoadjointOrbit → Functional → Functional → ℝ,
         ((∀ ω F G, B ω F G = B ω G F) ∧
-          (∀ (g : T3 → T3) ω F G, B (CoadjointAction g ω) F G = B ω F G) ∧
+          (∀ (R : T3 ≃ₗᵢ[ℝ] T3) (a : T3), LinearMap.det (R.toLinearEquiv : T3 →ₗ[ℝ] T3) = 1 →
+            ∀ (ω gω : CoadjointOrbit) (F G gF gG : Functional),
+              (∀ x, gω.val x = R (ω.val (R.symm (x - a)))) →
+              (∀ η ζ : CoadjointOrbit, (∀ x, ζ.val x = R.symm (η.val (R x + a))) →
+                gF η = F ζ ∧ gG η = G ζ) →
+              B gω gF gG = B ω F G) ∧
           (∀ ω F, B ω F KineticEnergyHamiltonian = 0) ∧
           (∀ ω F, B ω F F ≤ -κ * ∫ x, ‖ω.val x‖ ^ 2 *
             ‖Pi_u (velocity_from_vorticity ω) (FunctionalDerivative F ω) x‖ ^ 2
@@ -158,7 +168,7 @@ theorem intended_correspondence : formal_claim ↔ paper_claim := by
       ⟨p3a, p3b, p3c, p3d⟩, p4⟩ := hf hκ
     refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩, ?_⟩
     · intro B h
-      exact p1a B h.1 (fun g F G ω => h.2.1 g ω F G) (fun F ω => h.2.2.1 ω F)
+      exact p1a B h.1 ((invariantUnderCoadjointAction_iff B).mpr h.2.1) (fun F ω => h.2.2.1 ω F)
         (fun F ω => h.2.2.2.1 ω F) (fun F ω => h.2.2.2.2.1 ω F) h.2.2.2.2.2.1 h.2.2.2.2.2.2
     · intro B h
       exact p1b B (fun F ω => h.1 ω F) h.2.1 h.2.2
@@ -167,7 +177,7 @@ theorem intended_correspondence : formal_claim ↔ paper_claim := by
     · intro c F G ω ω' h
       obtain ⟨hc, hω', hF, hG⟩ := h
       cases ω' with
-      | mk v p =>
+      | mk v p d =>
         have hv : v = fun x => c • ω.val x := funext hω'
         subst hv
         exact p1d F G ω c hc hF hG
@@ -199,7 +209,7 @@ theorem intended_correspondence : formal_claim ↔ paper_claim := by
       ⟨p3a, p3b, p3c, p3d⟩, p4⟩ := hp kappa hκ
     refine ⟨⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_⟩, ?_⟩
     · intro B hs h1 h2 h3 hsat hpB hpT
-      exact p1a B ⟨hs, fun g ω F G => h1 g F G ω, fun ω F => h2 F ω, fun ω F => h3 F ω,
+      exact p1a B ⟨hs, (invariantUnderCoadjointAction_iff B).mp h1, fun ω F => h2 F ω, fun ω F => h3 F ω,
         fun ω F => hsat F ω, hpB, hpT⟩
     · intro B hsat hpB hpT
       exact p1b B ⟨fun ω F => hsat F ω, hpB, hpT⟩
@@ -207,7 +217,8 @@ theorem intended_correspondence : formal_claim ↔ paper_claim := by
       exact p1c B α ⟨hd, hα⟩
     · intro F G ω c hc hF hG
       exact p1d c F G ω ⟨fun x => c • ω.val x, fun x => by
-        rw [div_smul, ω.property x, mul_zero]⟩ ⟨hc, fun _ => rfl, hF, hG⟩
+        rw [div_smul, ω.property x, mul_zero], orbit_smul_differentiable c ω⟩
+        ⟨hc, fun _ => rfl, hF, hG⟩
     · exact p2a
     · exact p2b
     · intro ω F
