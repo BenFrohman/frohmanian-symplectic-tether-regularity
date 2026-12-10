@@ -5,6 +5,17 @@
 Author: [Benjamin Stanley Frohman](https://orcid.org/0009-0006-7068-3718) (ORCID 0009-0006-7068-3718). Licensed under [Apache-2.0](LICENSE); see [NOTICE](NOTICE) and [CITATION.cff](CITATION.cff). Zenodo DOI: [10.5281/zenodo.24144856](https://doi.org/10.5281/zenodo.24144856).
 
 
+## Current official CI kernel certificate
+
+[certificates/kernel-certificate-run48290161936-02ecd5ac/](certificates/kernel-certificate-run48290161936-02ecd5ac/) holds the unmodified CI artifact from [run 48290161936](https://github.com/BenFrohman/frohmanian-symplectic-tether-regularity/actions/runs/48290161936) on commit `02ecd5ac` (main), whose Lean sources match this branch. Quoted from its files:
+- `lean-toolchain: leanprover/lean4:v4.30.0-rc1`
+- `Build completed successfully (2775 jobs).`
+- `RESULT: 0 hits`
+- `AUDIT PASS: 650 theorems in 25 modules depend only on propext, Classical.choice, Quot.sound (or on no axioms)`
+- `RESULT: 27 of 27 modules replayed through the kernel, 0 failures`
+
+The earlier certificate files in `certificates/` (run 43937880141) are kept unchanged as history.
+
 ## Kernel certificate
 
 [certificates/CERTIFICATE.md](certificates/CERTIFICATE.md): commit `c75337f`, `leanprover/lean4:v4.30.0-rc1`. `lake build` passes; the sorry/axiom scan finds 0 hits; **595 theorems depend only on `propext`, `Classical.choice`, `Quot.sound`**; 22 of 22 modules replayed through the kernel, 0 failures ([CI run](https://github.com/BenFrohman/frohmanian-symplectic-tether-regularity/actions/runs/43937880141)).
@@ -177,3 +188,19 @@ Grok (xAI), via the Grok Bot assistant, provided scaffolding, drafting, and coll
 ## Zenodo archive
 
 - [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23867486.svg)](https://doi.org/10.5281/zenodo.23867486) The Frohmanian Symplectic Tether: Canonical Uniqueness on Coadjoint Orbits of SDiff(T3), Non-Degenerate Casimir Coupling, and Conditional Global Regularity via Quartic Young Absorption in Lean 4 — all versions: [10.5281/zenodo.23867486](https://doi.org/10.5281/zenodo.23867486); latest version: [10.5281/zenodo.23867487](https://doi.org/10.5281/zenodo.23867487)
+
+## Zenodo records: current versions
+
+Zenodo records cited above or linking to this repository, with their concept DOI and the current version on Zenodo. Version DOIs cited elsewhere in this README for a specific earlier version are left as they were.
+
+- The Frohmanian Tether for 3D Navier-Stokes: Part I, Geometry on Coadjoint Orbits; Part II, Conditional Regularity and an Audit: concept DOI (all versions) [10.5281/zenodo.23629498](https://doi.org/10.5281/zenodo.23629498); current version 2.0.1 (2026-12-03) [10.5281/zenodo.24810517](https://doi.org/10.5281/zenodo.24810517).
+- A Conditional Reduction of 3D Navier–Stokes Regularity to a Uniform Vorticity Bound: Lean 4 Formalization: concept DOI (all versions) [10.5281/zenodo.23627609](https://doi.org/10.5281/zenodo.23627609); current version 2.6.0 (2026-11-17) [10.5281/zenodo.24302372](https://doi.org/10.5281/zenodo.24302372).
+- Conditional Reduction of Periodic 3D Navier-Stokes Regularity to a Single High-Set Direction-Curvature Bound in Lean 4: concept DOI (all versions) [10.5281/zenodo.23749844](https://doi.org/10.5281/zenodo.23749844); current version (2026-11-11) [10.5281/zenodo.24144852](https://doi.org/10.5281/zenodo.24144852).
+- Homological Certificate Topologies on Conflict-Clause Poset Lattices: A Lean 4–Verified Step-Counting Framework for Sub-Exponential 3-SAT Cost Bounds (ConflictClauseLattice v1.1.1): concept DOI (all versions) [10.5281/zenodo.23747591](https://doi.org/10.5281/zenodo.23747591); current version (2026-10-31) [10.5281/zenodo.23845207](https://doi.org/10.5281/zenodo.23845207).
+- The Frohmanian Symplectic Tether: A Canonical Minimal Metric Correction to the Arnold Lie–Poisson Bracket on the Coadjoint Orbit: concept DOI (all versions) [10.5281/zenodo.21856429](https://doi.org/10.5281/zenodo.21856429); current version 1.0.0 (2026-08-19) [10.5281/zenodo.21856430](https://doi.org/10.5281/zenodo.21856430).
+- Dyadic Littlewood-Paley Projections, Bony Paraproduct Decomposition, and Calderon-Zygmund Riccati Closure in the Frohmanian Navier-Stokes Formalization (v2): concept DOI (all versions) [10.5281/zenodo.23632787](https://doi.org/10.5281/zenodo.23632787); current version 1.0.0 (2026-08-18) [10.5281/zenodo.23632788](https://doi.org/10.5281/zenodo.23632788).
+- The Frohman Symplectic and Holographic Dual Regularization Conjecture: Master Functional Reduction and Metriplectic Enstrophy Control: concept DOI (all versions) [10.5281/zenodo.23632785](https://doi.org/10.5281/zenodo.23632785); current version 1.0.0 (2026-06-01) [10.5281/zenodo.23632786](https://doi.org/10.5281/zenodo.23632786).
+- A Cubic Source for the Vorticity Maximum, the Unmodified-to-Tether Pairing Reduction, and the Recorded Analytical Gap in 3D Navier-Stokes: concept DOI (all versions) [10.5281/zenodo.23632783](https://doi.org/10.5281/zenodo.23632783); current version 1.0.0 (2026-10-07) [10.5281/zenodo.23632784](https://doi.org/10.5281/zenodo.23632784).
+- What Is Actually Proved in Lean 4, and What Fefferman's Clay Statements (A) and (B) Ask: Conditional Regularity Routes on R^3 and T^3: concept DOI (all versions) [10.5281/zenodo.23632781](https://doi.org/10.5281/zenodo.23632781); current version 1.0.0 (2026-10-07) [10.5281/zenodo.23632782](https://doi.org/10.5281/zenodo.23632782).
+- Direction of vorticity on the high set: what is closed, what is false, and the remaining Campanato bound: concept DOI (all versions) [10.5281/zenodo.22240548](https://doi.org/10.5281/zenodo.22240548); current version 1.0.0 (2026-09-01) [10.5281/zenodo.22240549](https://doi.org/10.5281/zenodo.22240549).
+- Direction of vorticity in 3D Navier–Stokes: closed identities, a geometric reduction, and a scale-sharp remaining estimate: concept DOI (all versions) [10.5281/zenodo.22240167](https://doi.org/10.5281/zenodo.22240167); current version 1.0.0 (2026-09-01) [10.5281/zenodo.22240168](https://doi.org/10.5281/zenodo.22240168).
