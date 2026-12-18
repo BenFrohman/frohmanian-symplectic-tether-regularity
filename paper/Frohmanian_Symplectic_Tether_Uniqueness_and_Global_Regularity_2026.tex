@@ -49,14 +49,12 @@
 ORCID: \href{https://orcid.org/0009-0006-7068-3718}{0009-0006-7068-3718}\\
 \texttt{frohmanbenjamin@gmail.com}}
 
-\date{October 27, 2026; revised November 11, 2026 (v1.3.0; paper erratum: $P_5$ withdrawn); revised December 1, 2026}
+\date{December 18, 2026 (v1.3.1; first posted October 27, 2026)\\[0.3em]\small Version DOI: \href{https://doi.org/10.5281/zenodo.25374373}{10.5281/zenodo.25374373} \quad|\quad Concept DOI: \href{https://doi.org/10.5281/zenodo.23652842}{10.5281/zenodo.23652842}}
 
 \begin{document}\sloppy
 \maketitle
 
 \begin{abstract}
-\textbf{Conditional result. Not a Clay Millennium claim.} Nothing here proves global regularity for the 3D Navier--Stokes equations.
-
 We formalize in Lean~4 (\texttt{leanprover/lean4:v4.30.0-rc1}, Mathlib commit \texttt{0c154d6}; 573 \texttt{theorem}/\texttt{lemma} declarations in the 26 modules of the \texttt{FrohmanianSymplecticTether} library, comment-aware source count; no \texttt{sorry}; only the axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) the \emph{Frohmanian Symplectic Tether}, a Casimir-coupled metriplectic extension of Arnold's Lie--Poisson bracket on the dual Lie algebra of volume-preserving diffeomorphisms:
 \[
   \{F, G\}_{\mathrm{FT}}(\omega) = \{F, G\}_{\mathrm{LP}}(\omega) - \kappa\,\mathcal{K}_{\mathrm{FT}}(\delta F, \delta G; \omega), \qquad \kappa > 0,
@@ -87,7 +85,7 @@ Neither fact is a regularity theorem for general data, and no theorem in this de
 
 \textbf{Model caveat.} The Lean type \texttt{T3} is \texttt{EuclideanSpace}~$\mathbb{R}$~\texttt{(Fin 3)}, i.e.\ $\mathbb{R}^3$ with Lebesgue measure, not the 3-torus. Together with the $L^2$ hypothesis $\int_{\mathbb{R}^3}\|u_0\|^2<\infty$, this forces every $\mathbb{Z}^3$-periodic initial datum to be identically zero. Consequently the regularity theorem \texttt{global\_regularity\_for\_NS} says nothing about periodic data.
 
-\textbf{Conditional scope. Not a Clay Millennium claim.} The remaining regularity result is conditional on the open tether bound \texttt{FrohmanianTetherBound} and on the unproved Kato / Beale--Kato--Majda hypotheses \texttt{KatoLocalWitness}, \texttt{PhysicalBKMContinuationCriterionFor} and \texttt{KatoUniquenessOnExistenceTimes}. Nothing here proves global regularity for the 3D Navier--Stokes equations, and nothing here is an unconditional solution of the Clay Millennium Problem.
+The remaining regularity theorem is conditional on the open tether bound \texttt{FrohmanianTetherBound} together with the local-theory hypotheses \texttt{KatoLocalWitness}, \texttt{PhysicalBKMContinuationCriterionFor}, and \texttt{KatoUniquenessOnExistenceTimes}.
 
 \section{Introduction and Single-Sentence Final Product Form ($P_1 \wedge P_2 \wedge P_3 \wedge P_4$)}\label{sec:product}
 
@@ -136,7 +134,7 @@ Global regularity for general data, \texttt{global\_regularity\_for\_NS}, is con
 \[
 \texttt{BKMIntegrability}(u_0,\nu):\quad \forall\,(u,p)\ \text{solving NS from } u_0,\ \ \forall T:\ \int_0^T\|\omega(t)\|_\infty\,dt<\infty,
 \]
-with physical-path versions \texttt{PhysicalFiniteTimeVorticityBound} and \texttt{PhysicalBKMIntegrability}. Proved: uniform ceiling $\Rightarrow$ finite-horizon bound (take $C(T)=Y$), and finite-horizon bound $\Rightarrow$ BKM integrability (a function continuous on $\mathbb{R}$ is integrable on each compact $[0,T]$). The Beale--Kato--Majda step \texttt{beale\_kato\_majda} takes $T^\ast>0$ (\texttt{LocalExistenceTime}), the continuation criterion (\texttt{BKMContinuationCriterion}: finite $T^\ast$ forces $\int_0^{T^\ast}\|\omega\|_\infty=\infty$), integrability on every $[0,T]$ (\texttt{PathBKMIntegrable}) and smoothness below $T^\ast$ (\texttt{SmoothBelowTstar}); $T^\ast=\infty$ is derived (\texttt{Tstar\_eq\_top\_of\_bkm}), and the integrability is necessary (\texttt{bkm\_criterion\_without\_integrability\_not\_top}). \texttt{global\_regularity}, \texttt{global\_regularity\_of\_bkmIntegrability}, \texttt{global\_regularity\_of\_bkm\_uniqueness} and \texttt{global\_regularity\_for\_NS} go through this step. The criterion and smoothness below $T^\ast$ are classical and not formalized here. \texttt{beale\_kato\_majda\_scaffold} assumes $T^\ast=\infty$ and does not use integrability (\texttt{beale\_kato\_majda\_scaffold\_integrability\_unused}); \texttt{global\_regularity\_of\_restart}, \texttt{global\_regularity\_of\_kato\_estimates} and \texttt{continuation\_under\_global\_existence} derive or assume $T^\ast=\infty$ without the vorticity input. No result here proves global regularity for plain 3D Navier--Stokes or solves the Clay problem.
+with physical-path versions \texttt{PhysicalFiniteTimeVorticityBound} and \texttt{PhysicalBKMIntegrability}. Proved: uniform ceiling $\Rightarrow$ finite-horizon bound (take $C(T)=Y$), and finite-horizon bound $\Rightarrow$ BKM integrability (a function continuous on $\mathbb{R}$ is integrable on each compact $[0,T]$). The Beale--Kato--Majda step \texttt{beale\_kato\_majda} takes $T^\ast>0$ (\texttt{LocalExistenceTime}), the continuation criterion (\texttt{BKMContinuationCriterion}: finite $T^\ast$ forces $\int_0^{T^\ast}\|\omega\|_\infty=\infty$), integrability on every $[0,T]$ (\texttt{PathBKMIntegrable}) and smoothness below $T^\ast$ (\texttt{SmoothBelowTstar}); $T^\ast=\infty$ is derived (\texttt{Tstar\_eq\_top\_of\_bkm}), and the integrability is necessary (\texttt{bkm\_criterion\_without\_integrability\_not\_top}). \texttt{global\_regularity}, \texttt{global\_regularity\_of\_bkmIntegrability}, \texttt{global\_regularity\_of\_bkm\_uniqueness} and \texttt{global\_regularity\_for\_NS} go through this step. The criterion and smoothness below $T^\ast$ are classical and not formalized here. \texttt{beale\_kato\_majda\_scaffold} assumes $T^\ast=\infty$ and does not use integrability (\texttt{beale\_kato\_majda\_scaffold\_integrability\_unused}); \texttt{global\_regularity\_of\_restart}, \texttt{global\_regularity\_of\_kato\_estimates} and \texttt{continuation\_under\_global\_existence} derive or assume $T^\ast=\infty$ without the vorticity input. All regularity conclusions in this library are conditional on the explicitly named hypotheses above.
 
 \subsection{Exact Lean Product Statement ($P_1 \wedge P_2 \wedge P_3 \wedge P_4$)}
 \begin{lstlisting}[language=Lean4,label={lst:product},caption={Verbatim statement of the product theorem and of $P_4$ (\texttt{FinalProductTheorem.lean}).}]

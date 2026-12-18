@@ -11,7 +11,7 @@ import FrohmanianSymplecticTether.FinalProductTheorem
 
 PAPER_PATH: paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex
 PAPER_SECTION: Section 1 "Introduction and Single-Sentence Final Product Form", Theorem "Master Product Theorem", all four conjuncts (P1)-(P4)
-PAPER_SHA256: 5edeafdc257f42234df4dfa3507317a68bcdb8aa49214e52d52c68ce8ff9c950
+PAPER_SHA256: 8a5b34c2e4462a1738a35ce73c7a4eaf518518eba7a69e89898aa3143e2f9e80
 
 Locked paper claim, quoted verbatim:
 

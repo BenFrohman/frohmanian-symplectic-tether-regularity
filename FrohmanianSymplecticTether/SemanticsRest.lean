@@ -11,7 +11,7 @@ import FrohmanianSymplecticTether.P1ClassEmptiness
 # Truth Gate: semantics lock for the paper's remaining theorems (see `TRUTH_GATE.md`)
 
 PAPER_PATH: paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex
-PAPER_SHA256: 5edeafdc257f42234df4dfa3507317a68bcdb8aa49214e52d52c68ce8ff9c950
+PAPER_SHA256: 8a5b34c2e4462a1738a35ce73c7a4eaf518518eba7a69e89898aa3143e2f9e80
 PAPER_SECTION: Section 1 Propositions prop:p1-class and prop:pol-zero; Section 2 Theorem thm:casimir; Section 3 Theorem thm:polarization; Section 4 Theorem thm:young
 
 Locked paper claims, quoted verbatim (one quote per claim: `casimir`, `polarization`,
