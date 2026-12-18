@@ -140,7 +140,7 @@ python3 -m unittest discover -s scripts/tests -p 'test_truth_gate_classify.py' -
 ## The locked claim of this repository
 
 * Paper: `paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex`
-* sha256: `5edeafdc257f42234df4dfa3507317a68bcdb8aa49214e52d52c68ce8ff9c950`
+* sha256: `8a5b34c2e4462a1738a35ce73c7a4eaf518518eba7a69e89898aa3143e2f9e80`
 * Section: Section 1 "Introduction and Single-Sentence Final Product Form", Theorem "Master Product Theorem", all four parts (P1)-(P4)
 * Main theorem(s): `FrohmanianSymplecticTether.FinalProductTheorem.frohmanian_metriplectic_system_canonical_uniqueness_and_global_regularity_product_theorem`
 * Lock file: `TRUTH_GATE.lock`; semantics: `FrohmanianSymplecticTether/Semantics.lean`; lint vocabulary: `TRUTH_GATE.vocabulary.json`
@@ -220,7 +220,7 @@ Locked main theorems of `remaining-theorems`:
 `FrohmanianSymplecticTether.PaperStatements.polarization_from_diagonal_agreement`,
 `FrohmanianSymplecticTether.FinalProductTheorem.p1_hypothesis_class_nonempty_iff`,
 `AnalyticPipeline.youngs_absorption_elimination`.
-Paper `paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex`, sha256 `5edeafdc257f42234df4dfa3507317a68bcdb8aa49214e52d52c68ce8ff9c950`.
+Paper `paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex`, sha256 `8a5b34c2e4462a1738a35ce73c7a4eaf518518eba7a69e89898aa3143e2f9e80`.
 
 The Casimir theorem now matches Lean because the missing objects were formalized, not because the
 paper was weakened: `CasimirCoupling.lean` defines the paper's $P_{\delta C}^\perp$ (`casimirPerp`),

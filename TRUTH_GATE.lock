@@ -2,7 +2,7 @@
   "semantics_file": "FrohmanianSymplecticTether/Semantics.lean",
   "semantics_module": "FrohmanianSymplecticTether.Semantics",
   "paper_path": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex",
-  "paper_sha256": "5edeafdc257f42234df4dfa3507317a68bcdb8aa49214e52d52c68ce8ff9c950",
+  "paper_sha256": "8a5b34c2e4462a1738a35ce73c7a4eaf518518eba7a69e89898aa3143e2f9e80",
   "main_theorems": [
     "FrohmanianSymplecticTether.FinalProductTheorem.frohmanian_metriplectic_system_canonical_uniqueness_and_global_regularity_product_theorem"
   ],
@@ -20,7 +20,7 @@
       "semantics_module": "FrohmanianSymplecticTether.SemanticsRest",
       "audit_file": "scripts/TruthGateAuditRest.lean",
       "paper_path": "paper/Frohmanian_Symplectic_Tether_Uniqueness_and_Global_Regularity_2026.tex",
-      "paper_sha256": "5edeafdc257f42234df4dfa3507317a68bcdb8aa49214e52d52c68ce8ff9c950",
+      "paper_sha256": "8a5b34c2e4462a1738a35ce73c7a4eaf518518eba7a69e89898aa3143e2f9e80",
       "claims": [
         "casimir",
         "polarization",
